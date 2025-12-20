@@ -1,0 +1,70 @@
+        :root {
+          --primary-olive: #51491E;
+          --accent-orange: #E67E22;
+          --bg-cream: #FDF7EB;
+          --hero-overlay: rgba(45, 52, 38, 0.85);
+          --light-olive: #6B6130;
+          --dark-cream: #F5EED9;
+        }
+        
+        body { 
+            font-family: 'Yantramanav', 'Poppins', sans-serif; 
+            background-color: var(--bg-cream); 
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        
+        .text-olive { color: var(--primary-olive); }
+        .bg-olive { background-color: var(--primary-olive); }
+        .bg-orange-custom { background-color: var(--accent-orange); }
+        .text-orange { color: var(--accent-orange); }
+        
+        /* Navigation Styles */
+        .nav-item { position: relative; }
+        
+        .nav-item:hover .dropdown-menu {
+            display: block;
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .dropdown-menu {
+            display: none;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            position: absolute;
+            background-color: white;
+            min-width: 280px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            z-index: 1000;
+            top: 100%;
+            left: 0;
+            transition: all 0.3s ease;
+            border-radius: 0 0 8px 8px;
+            border-top: 3px solid var(--accent-orange);
+            overflow: hidden;
+        }
+        
+        .dropdown-menu a {
+            color: var(--primary-olive);
+            padding: 12px 20px;
+            display: block;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+        
+        .dropdown-menu a:hover { 
+            background-color: var(--dark-cream); 
+            padding-left: 25px;
+        }
+        
+        .dropdown-menu a i {
+            margin-right: 8px;
+            color: var(--accent-orange);
+        }
+
+
+        /* footer */

@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ग्रामपंचायत संपर्क साधा</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+
+<style>
+/* ===== RESET & GLOBAL STYLES ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #2a7c3e;
+    --primary-dark: #1e5a2e;
+    --primary-light: #4da65c;
+    --accent: #f6b21a;
+    --accent-light: #ffd166;
+    --text-dark: #1a1a1a;
+    --text-medium: #444;
+    --text-light: #666;
+    --bg-light: #f9fdfa;
+    --bg-card: #ffffff;
+    --border: #e0e0e0;
+    --success: #4caf50;
+    --shadow: 0 8px 30px rgba(42, 124, 62, 0.12);
+    --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.05);
+    --radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Poppins', 'Segoe UI', 'Nirmala UI', sans-serif;
+    background: linear-gradient(135deg, #f9fdfa 0%, #e8f5e9 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.contact-container {
+    width: 100%;
+    max-width: 480px;
+    background: var(--bg-card);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    position: relative;
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== HEADER SECTION ===== */
+.contact-header {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    color: white;
+    padding: 30px 25px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-header::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.3;
+    z-index: 0;
+}
+
+.header-content {
+    position: relative;
+    z-index: 1;
+}
+
+.header-icon {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    border: 3px solid var(--accent);
+    font-size: 32px;
+    color: var(--accent-light);
+}
+
+.contact-header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.contact-header p {
+    font-size: 14px;
+    opacity: 0.9;
+    max-width: 90%;
+    margin: 0 auto;
+}
+
+/* ===== MAIN CONTENT ===== */
+.contact-content {
+    padding: 35px 30px;
+}
+
+/* Section Title */
+.section-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 25px;
+    text-align: center;
+    position: relative;
+    padding-bottom: 12px;
+}
+
+.section-title::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+}
+
+/* ===== FORM STYLES ===== */
+.contact-form {
+    margin-bottom: 35px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+    position: relative;
+}
+
+.form-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-medium);
+    margin-bottom: 8px;
+    transition: var(--transition);
+}
+
+.form-control {
+    width: 100%;
+    padding: 14px 45px 14px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: inherit;
+    background: var(--bg-light);
+    transition: var(--transition);
+    color: var(--text-dark);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(42, 124, 62, 0.15);
+    background: white;
+}
+
+.form-control::placeholder {
+    color: #aaa;
+}
+
+.form-icon {
+    position: absolute;
+    right: 16px;
+    top: 40px;
+    color: var(--primary);
+    font-size: 16px;
+    transition: var(--transition);
+}
+
+.form-group:focus-within .form-icon {
+    color: var(--primary-dark);
+}
+
+textarea.form-control {
+    min-height: 100px;
+    resize: vertical;
+    padding-top: 14px;
+    line-height: 1.5;
+}
+
+/* Submit Button */
+.submit-btn {
+    width: 100%;
+    background: linear-gradient(to right, var(--primary), var(--primary-light));
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: var(--transition);
+    margin-top: 10px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(42, 124, 62, 0.25);
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(42, 124, 62, 0.35);
+    background: linear-gradient(to right, var(--primary-dark), var(--primary));
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+.submit-btn i {
+    font-size: 17px;
+}
+
+/* ===== SUCCESS MESSAGE ===== */
+.success-message {
+    display: none;
+    background: linear-gradient(to right, var(--success), #66bb6a);
+    color: white;
+    padding: 16px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 25px;
+    animation: slideDown 0.5s ease-out;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.25);
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.success-message i {
+    font-size: 20px;
+    margin-right: 8px;
+}
+
+/* ===== CONTACT CARDS ===== */
+.contact-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.contact-card {
+    background: var(--bg-light);
+    border-radius: 10px;
+    padding: 18px 12px;
+    text-align: center;
+    transition: var(--transition);
+    border: 1px solid rgba(42, 124, 62, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(to right, var(--primary), var(--primary-light));
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-light);
+    border-color: rgba(42, 124, 62, 0.2);
+}
+
+.contact-card:hover::before {
+    opacity: 1;
+}
+
+.card-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    color: white;
+    font-size: 20px;
+    box-shadow: 0 4px 10px rgba(42, 124, 62, 0.2);
+}
+
+.contact-card h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+}
+
+.contact-card p {
+    font-size: 11px;
+    color: var(--primary-dark);
+    line-height: 1.4;
+}
+
+/* ===== FOOTER ===== */
+.contact-footer {
+    text-align: center;
+    padding: 20px 0 0;
+    margin-top: 30px;
+    border-top: 1px solid var(--border);
+    color: var(--text-light);
+    font-size: 13px;
+}
+
+.contact-footer a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.contact-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 520px) {
+    .contact-container {
+        max-width: 100%;
+        border-radius: 16px;
+    }
+    
+    .contact-header {
+        padding: 25px 20px;
+    }
+    
+    .contact-content {
+        padding: 25px 20px;
+    }
+    
+    .contact-cards {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .contact-card {
+        display: flex;
+        align-items: center;
+        text-align: left;
+        padding: 15px;
+    }
+    
+    .card-icon {
+        margin: 0 15px 0 0;
+        flex-shrink: 0;
+        width: 45px;
+        height: 45px;
+    }
+    
+    .contact-card h3 {
+        margin-bottom: 2px;
+    }
+}
+
+@media (max-width: 380px) {
+    .contact-header h1 {
+        font-size: 22px;
+    }
+    
+    .header-icon {
+        width: 70px;
+        height: 70px;
+        font-size: 28px;
+    }
+    
+    .contact-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .card-icon {
+        margin: 0 auto 10px;
+    }
+}
+
+/* ===== LOADING STATE ===== */
+.submit-btn.loading {
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+.submit-btn.loading i {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="contact-container">
+    <!-- HEADER -->
+    <div class="contact-header">
+        <div class="header-content">
+            <div class="header-icon">
+                <i class="fas fa-phone-alt"></i>
+            </div>
+            <h1>संपर्क साधा</h1>
+            <p>ग्रामपंचायतशी संपर्क साधण्यासाठी खालील फॉर्म भरा किंवा थेट संपर्क करा</p>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="contact-content">
+        <!-- Success Message -->
+        <div id="successMessage" class="success-message">
+            <i class="fas fa-check-circle"></i> तुमचा संदेश यशस्वीरीत्या पाठवला गेला आहे! आम्ही लवकरच तुमच्याशी संपर्क करू.
+        </div>
+
+        <!-- Form Title -->
+        <h2 class="section-title">तुमची माहिती पाठवा</h2>
+
+        <!-- Contact Form -->
+        <form id="contactForm" class="contact-form">
+            <div class="form-group">
+                <label class="form-label" for="name">नाव</label>
+                <input type="text" id="name" class="form-control" placeholder="तुमचे पूर्ण नाव" required>
+                <i class="fas fa-user form-icon"></i>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="phone">मोबाईल नंबर</label>
+                <input type="tel" id="phone" class="form-control" placeholder="१०-अंकी मोबाईल नंबर" maxlength="10" required>
+                <i class="fas fa-mobile-alt form-icon"></i>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="message">संदेश</label>
+                <textarea id="message" class="form-control" placeholder="तुमचा प्रश्न, सुचना किंवा संदेश येथे लिहा..." rows="4"></textarea>
+                <i class="fas fa-comment-dots form-icon"></i>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                <i class="fas fa-paper-plane"></i> संदेश पाठवा
+            </button>
+        </form>
+
+        <!-- Contact Cards -->
+        <h2 class="section-title">थेट संपर्क</h2>
+        <div class="contact-cards">
+            <div class="contact-card">
+                <div class="card-icon">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="card-content">
+                    <h3>सरपंच</h3>
+                    <p>श्री. राजेंद्र पाटील<br>ग्रामपंचायत</p>
+                </div>
+            </div>
+
+            <div class="contact-card">
+                <div class="card-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="card-content">
+                    <h3>ई-मेल</h3>
+                    <p>grampanchayat@email.in<br>sarpach.gp@email.in</p>
+                </div>
+            </div>
+
+            <div class="contact-card">
+                <div class="card-icon">
+                    <i class="fas fa-phone-alt"></i>
+                </div>
+                <div class="card-content">
+                    <h3>दूरध्वनी</h3>
+                    <p>+९१ ९८७६५४३२१०<br>०२२-२७८९४५६१</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="contact-footer">
+            <p>© २०२३ ग्रामपंचायत. सर्व हक्क राखीव.</p>
+            <p>कार्यालयीन वेळ: सोम-शनि, सकाळ १० वा. ते संध्याकाळ ५ वा.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const contactForm = document.getElementById('contactForm');
+    const successMessage = document.getElementById('successMessage');
+    const submitBtn = document.getElementById('submitBtn');
+    
+    // Phone number validation
+    const phoneInput = document.getElementById('phone');
+    phoneInput.addEventListener('input', function() {
+        // Allow only numbers
+        this.value = this.value.replace(/\D/g, '');
+        
+        // Limit to 10 digits
+        if (this.value.length > 10) {
+            this.value = this.value.slice(0, 10);
+        }
+    });
+    
+    // Form submission
+    contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Get form values
+        const name = document.getElementById('name').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const message = document.getElementById('message').value.trim();
+        
+        // Validation
+        if (!name) {
+            showError('कृपया तुमचे नाव प्रविष्ट करा.');
+            return;
+        }
+        
+        if (!phone || phone.length !== 10) {
+            showError('कृपया वैध १०-अंकी मोबाईल नंबर प्रविष्ट करा.');
+            return;
+        }
+        
+        if (!message) {
+            showError('कृपया संदेश प्रविष्ट करा.');
+            return;
+        }
+        
+        // Show loading state
+        submitBtn.classList.add('loading');
+        submitBtn.innerHTML = '<i class="fas fa-spinner"></i> पाठवत आहे...';
+        
+        // Simulate API call
+        setTimeout(() => {
+            // Show success message
+            successMessage.style.display = 'block';
+            
+            // Scroll to success message
+            successMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            
+            // Reset form
+            contactForm.reset();
+            
+            // Reset button
+            submitBtn.classList.remove('loading');
+            submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> संदेश पाठवला गेला';
+            
+            // Change button to success state temporarily
+            submitBtn.style.background = 'linear-gradient(to right, #4CAF50, #66bb6a)';
+            
+            // After 3 seconds, hide success message and reset button
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> संदेश पाठवा';
+                submitBtn.style.background = 'linear-gradient(to right, var(--primary), var(--primary-light))';
+                
+                // Log the submission (in a real app, this would be an API call)
+                console.log('Contact Form Submission:', {
+                    name: name,
+                    phone: phone,
+                    message: message,
+                    timestamp: new Date().toLocaleString('mr-IN')
+                });
+            }, 5000);
+        }, 1500);
+    });
+    
+    // Error display function
+    function showError(message) {
+        // Remove any existing error
+        const existingError = document.querySelector('.error-message');
+        if (existingError) existingError.remove();
+        
+        // Create error element
+        const errorDiv = document.createElement('div');
+        errorDiv.className = 'success-message error-message';
+        errorDiv.style.background = 'linear-gradient(to right, #f44336, #e53935)';
+        errorDiv.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${message}`;
+        
+        // Insert before form
+        contactForm.parentNode.insertBefore(errorDiv, contactForm);
+        
+        // Auto remove after 4 seconds
+        setTimeout(() => {
+            errorDiv.remove();
+        }, 4000);
+    }
+    
+    // Add focus effects to form inputs
+    const formControls = document.querySelectorAll('.form-control');
+    formControls.forEach(control => {
+        control.addEventListener('focus', function() {
+            this.parentElement.classList.add('focused');
+        });
+        
+        control.addEventListener('blur', function() {
+            this.parentElement.classList.remove('focused');
+        });
+    });
+    
+    // Add animation to cards on load
+    const cards = document.querySelectorAll('.contact-card');
+    cards.forEach((card, index) => {
+        card.style.animationDelay = `${index * 0.1}s`;
+        card.style.animation = 'fadeIn 0.5s ease-out forwards';
+        card.style.opacity = '0';
+    });
+});
+</script>
+</body>
+</html>

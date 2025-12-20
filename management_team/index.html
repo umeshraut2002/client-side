@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>व्यवस्थापन समिती - ग्रामपंचायत</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* ===== VARIABLES & RESET ===== */
+:root {
+    --primary: #2a7c3e;
+    --primary-dark: #1e5a2e;
+    --primary-light: #4da65c;
+    --secondary: #f6b21a;
+    --accent: #4361ee;
+    --accent2: #e63946;
+    --accent3: #7209b7;
+    --text-dark: #1a1a1a;
+    --text-medium: #333;
+    --text-light: #555;
+    --bg-light: #f9fdfa;
+    --bg-card: #ffffff;
+    --border: #e0e0e0;
+    --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.12);
+    --radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", "Nirmala UI", sans-serif;
+}
+
+/* ===== BODY & BASE ===== */
+body {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e8f5e9 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: var(--text-dark);
+    line-height: 1.5;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.team-container {
+    width: 100%;
+    max-width: 1000px;
+    background: var(--bg-card);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+/* ===== HEADER ===== */
+.team-header {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    color: white;
+    padding: 35px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.team-header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.1;
+    z-index: 0;
+}
+
+.header-content {
+    position: relative;
+    z-index: 1;
+}
+
+.header-icon {
+    width: 70px;
+    height: 70px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    border: 3px solid var(--secondary);
+    font-size: 28px;
+    color: var(--secondary);
+}
+
+.team-header h1 {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.team-header p {
+    font-size: 15px;
+    opacity: 0.9;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* ===== STATS BAR ===== */
+.stats-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+}
+
+.total-count {
+    font-size: 15px;
+    color: var(--text-medium);
+    font-weight: 500;
+}
+
+.total-count span {
+    background: var(--primary);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-left: 8px;
+    font-weight: 600;
+}
+
+.search-box {
+    position: relative;
+    width: 300px;
+}
+
+.search-box i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary);
+    font-size: 16px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 15px 10px 45px;
+    border: 1.5px solid var(--border);
+    border-radius: 25px;
+    font-size: 14px;
+    background: white;
+    transition: var(--transition);
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(42, 124, 62, 0.1);
+}
+
+/* ===== FILTER BAR ===== */
+.filter-bar {
+    background: var(--bg-light);
+    padding: 20px 30px;
+    display: flex;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.filter-btn {
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 25px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-medium);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.filter-btn:hover {
+    background: var(--primary-light);
+    color: white;
+    border-color: var(--primary-light);
+}
+
+.filter-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/* ===== MAIN CONTENT ===== */
+.team-content {
+    padding: 30px;
+}
+
+/* ===== TEAM CARDS ===== */
+.team-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+@media (max-width: 768px) {
+    .team-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== MEMBER CARD ===== */
+.member-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 25px;
+    transition: var(--transition);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+}
+
+.member-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--primary-light);
+}
+
+.member-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--primary), var(--primary-light));
+}
+
+/* Card Header */
+.card-header {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.member-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    margin-right: 20px;
+    flex-shrink: 0;
+}
+
+.member-info h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 5px;
+    line-height: 1.3;
+}
+
+.member-role {
+    font-size: 14px;
+    color: var(--primary);
+    font-weight: 600;
+    padding: 4px 12px;
+    background: rgba(42, 124, 62, 0.1);
+    border-radius: 20px;
+    display: inline-block;
+}
+
+/* Card Body */
+.member-description {
+    font-size: 14.5px;
+    color: var(--text-medium);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Member Details */
+.member-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: var(--bg-light);
+    border-radius: 8px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.detail-icon {
+    color: var(--primary);
+    font-size: 14px;
+    width: 20px;
+}
+
+.detail-content h4 {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 3px;
+}
+
+.detail-content p {
+    font-size: 13.5px;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+/* Member Responsibilities */
+.responsibilities {
+    margin-bottom: 20px;
+}
+
+.responsibilities h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.responsibilities ul {
+    list-style: none;
+    padding-left: 20px;
+}
+
+.responsibilities li {
+    font-size: 13.5px;
+    color: var(--text-medium);
+    margin-bottom: 8px;
+    position: relative;
+    line-height: 1.5;
+}
+
+.responsibilities li:before {
+    content: "•";
+    color: var(--primary);
+    font-weight: bold;
+    position: absolute;
+    left: -15px;
+}
+
+/* Card Footer */
+.card-footer {
+    display: flex;
+    gap: 10px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.action-btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    justify-content: center;
+}
+
+.contact-btn {
+    background: var(--primary);
+    color: white;
+}
+
+.contact-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(42, 124, 62, 0.2);
+}
+
+.profile-btn {
+    background: var(--bg-light);
+    color: var(--text-medium);
+    border: 1px solid var(--border);
+}
+
+.profile-btn:hover {
+    background: var(--primary-light);
+    color: white;
+    border-color: var(--primary-light);
+}
+
+/* ===== DETAILS MODAL ===== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.member-modal {
+    background: white;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 800px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: modalSlideIn 0.4s ease-out;
+}
+
+@keyframes modalSlideIn {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-header {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    color: white;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 20px 20px 0 0;
+}
+
+.modal-header-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.modal-icon {
+    width: 70px;
+    height: 70px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+}
+
+.modal-header h2 {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.modal-role {
+    font-size: 14px;
+    opacity: 0.9;
+    margin-top: 5px;
+}
+
+.close-modal {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.close-modal:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.modal-body {
+    padding: 30px;
+}
+
+.modal-description {
+    font-size: 15px;
+    color: var(--text-medium);
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.detail-section {
+    margin-bottom: 25px;
+}
+
+.detail-section h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--bg-light);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+@media (max-width: 576px) {
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.detail-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.detail-row .label {
+    font-size: 13px;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.detail-row .value {
+    font-size: 14px;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.responsibilities-list {
+    list-style: none;
+    padding-left: 20px;
+}
+
+.responsibilities-list li {
+    font-size: 14px;
+    color: var(--text-medium);
+    margin-bottom: 10px;
+    position: relative;
+    line-height: 1.5;
+    padding-left: 10px;
+}
+
+.responsibilities-list li:before {
+    content: "✓";
+    color: var(--primary);
+    font-weight: bold;
+    position: absolute;
+    left: -15px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+/* ===== FOOTER ===== */
+.team-footer {
+    background: var(--bg-light);
+    padding: 20px 30px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-light);
+}
+
+.team-footer a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.team-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+    .team-container {
+        border-radius: 16px;
+    }
+    
+    .team-header {
+        padding: 25px 20px;
+    }
+    
+    .team-content {
+        padding: 20px;
+    }
+    
+    .filter-bar, .stats-bar {
+        padding: 15px 20px;
+    }
+    
+    .team-header h1 {
+        font-size: 22px;
+    }
+    
+    .member-card {
+        padding: 20px;
+    }
+    
+    .card-footer {
+        flex-direction: column;
+    }
+    
+    .stats-bar {
+        flex-direction: column;
+        gap: 15px;
+        align-items: stretch;
+    }
+    
+    .search-box {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .card-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .member-icon {
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+    
+    .filter-btn {
+        padding: 8px 15px;
+        font-size: 13px;
+    }
+    
+    .team-cards {
+        gap: 15px;
+    }
+}
+
+/* ===== NOTIFICATION ===== */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 2000;
+    animation: slideIn 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 300px;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.notification.success {
+    background: #4CAF50;
+}
+
+.notification.error {
+    background: #f44336;
+}
+
+.notification.info {
+    background: #2196F3;
+}
+</style>
+</head>
+
+<body>
+
+<div class="team-container">
+    <!-- HEADER -->
+    <div class="team-header">
+        <div class="header-content">
+            <div class="header-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <h1>व्यवस्थापन समिती</h1>
+            <p>ग्रामपंचायतीच्या कार्यक्षम व्यवस्थापनासाठी नियुक्त करण्यात आलेल्या मान्यवर सदस्यांची संपूर्ण माहिती</p>
+        </div>
+    </div>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+        <div class="total-count">
+            एकूण सदस्य: <span id="totalCount">8</span>
+        </div>
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="सदस्य शोधा...">
+        </div>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+        <button class="filter-btn active" data-role="all">
+            <i class="fas fa-list"></i> सर्व
+        </button>
+        <button class="filter-btn" data-role="sarpanch">
+            <i class="fas fa-crown"></i> सरपंच
+        </button>
+        <button class="filter-btn" data-role="upasarpanch">
+            <i class="fas fa-user-friends"></i> उप-सरपंच
+        </button>
+        <button class="filter-btn" data-role="gramsevak">
+            <i class="fas fa-user-tie"></i> ग्रामसेवक
+        </button>
+        <button class="filter-btn" data-role="member">
+            <i class="fas fa-users"></i> सदस्य
+        </button>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="team-content">
+        <div class="team-cards" id="teamCards">
+            <!-- Team members will be loaded here -->
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="team-footer">
+        <p>© 2023 ग्रामपंचायत प्रशासन. सर्व हक्क राखीव.</p>
+        <p>संपर्कासाठी: <a href="tel:18001234567">हेल्पलाइन: १८००-१२३-४५६७</a></p>
+    </div>
+</div>
+
+<!-- MEMBER DETAILS MODAL -->
+<div class="modal-overlay" id="memberModal">
+    <div class="member-modal">
+        <div class="modal-header">
+            <div class="modal-header-content">
+                <div class="modal-icon" id="modalIcon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div>
+                    <h2 id="modalTitle">सदस्य नाव</h2>
+                    <div class="modal-role" id="modalRole">पद</div>
+                </div>
+            </div>
+            <button class="close-modal" id="closeModal">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body" id="modalBody">
+            <!-- Modal content will be loaded dynamically -->
+        </div>
+    </div>
+</div>
+
+<script>
+// Team Members Data
+const teamMembers = [
+    {
+        id: 1,
+        name: "श्री. राजेंद्र पाटील",
+        role: "सरपंच",
+        roleType: "sarpanch",
+        description: "ग्रामपंचायतीच्या सर्व प्रशासकीय व विकासात्मक कामकाजाचे नेतृत्व करणे. संपूर्ण ग्रामपंचायतीचा प्रमुख कार्यकारी अधिकारी म्हणून सर्व विभागांवर देखरेख ठेवणे.",
+        experience: "१५ वर्षे सार्वजनिक सेवा",
+        education: "एम.ए. (राज्यशास्त्र), एलएलबी",
+        contact: "+९१ ९८७६५४३२१०",
+        email: "sarpanch@grampanchayat.gov.in",
+        tenure: "२०१८ - २०२५",
+        responsibilities: [
+            "ग्रामपंचायतीच्या सर्व बैठकांचे अध्यक्षपद",
+            "वार्षिक बजेट मंजूर करणे",
+            "सर्व विभागांचे निरीक्षण व मार्गदर्शन",
+            "जिल्हा प्रशासनासोबत समन्वय",
+            "नागरिकांच्या समस्यांचे निराकरण"
+        ],
+        icon: "fas fa-crown"
+    },
+    {
+        id: 2,
+        name: "सौ. सुनीता पाटील",
+        role: "उप-सरपंच",
+        roleType: "upasarpanch",
+        description: "सरपंचांना सहाय्य करणे व ग्रामविकास योजनांची प्रभावी अंमलबजावणी करणे. सरपंचांच्या अनुपस्थितीत कार्यभार स्वीकारणे.",
+        experience: "१२ वर्षे सामाजिक कार्य",
+        education: "बी.ए., बी.एड.",
+        contact: "+९१ ९८७६५४३२११",
+        email: "upasarpanch@grampanchayat.gov.in",
+        tenure: "२०१८ - २०२५",
+        responsibilities: [
+            "महिला व बालविकास विभागाचे निरीक्षण",
+            "स्वच्छता अभियानाचे नेतृत्व",
+            "शिक्षण समितीचे अध्यक्षपद",
+            "सामाजिक कार्यक्रमांचे आयोजन",
+            "सरपंचांना सहकार्य"
+        ],
+        icon: "fas fa-user-friends"
+    },
+    {
+        id: 3,
+        name: "श्री. अमोल देशमुख",
+        role: "ग्रामसेवक",
+        roleType: "gramsevak",
+        description: "ग्रामपंचायतीचे दैनंदिन प्रशासकीय कामकाज व नागरिक सेवा व्यवस्थापन. सर्व कागदपत्रांची देखरेख व संचालन.",
+        experience: "८ वर्षे ग्रामसेवक",
+        education: "बी.ए., ग्रामसेवक प्रशिक्षण",
+        contact: "+९१ ९८७६५४३२१२",
+        email: "gramsevak@grampanchayat.gov.in",
+        tenure: "स्थायी",
+        responsibilities: [
+            "दैनंदिन प्रशासकीय कामकाज",
+            "नागरिक प्रमाणपत्रे जारी करणे",
+            "कागदपत्र व्यवस्थापन",
+            "बैठकांचे कार्यवाहीपत्र तयार करणे",
+            "सरकारी योजनांची अंमलबजावणी"
+        ],
+        icon: "fas fa-user-tie"
+    },
+    {
+        id: 4,
+        name: "सौ. वैशाली जाधव",
+        role: "सदस्य",
+        roleType: "member",
+        description: "महिला व बालकल्याण विषयक योजनांची अंमलबजावणी आणि जनजागृती. महिला सक्षमीकरणासाठी कार्यक्रम आयोजित करणे.",
+        experience: "६ वर्षे सामाजिक कार्य",
+        education: "एम.ए. (समाजशास्त्र)",
+        contact: "+९१ ९८७६५४३२१३",
+        email: "member1@grampanchayat.gov.in",
+        tenure: "२०२० - २०२५",
+        responsibilities: [
+            "महिला सक्षमीकरण कार्यक्रम",
+            "बाल संरक्षण योजना अंमलबजावणी",
+            "आरोग्य शिबिरे आयोजित करणे",
+            "शिक्षण प्रसार कार्य",
+            "स्वयंसहायता गटांचे मार्गदर्शन"
+        ],
+        icon: "fas fa-female"
+    },
+    {
+        id: 5,
+        name: "श्री. संजय पवार",
+        role: "सदस्य",
+        roleType: "member",
+        description: "स्वच्छता, पाणीपुरवठा व पायाभूत सुविधांच्या कामांवर देखरेख. ग्रामीण विकास प्रकल्पांची अंमलबजावणी.",
+        experience: "७ वर्षे सार्वजनिक सेवा",
+        education: "बी.ई. (सिव्हिल)",
+        contact: "+९१ ९८७६५४३२१४",
+        email: "member2@grampanchayat.gov.in",
+        tenure: "२०२० - २०२५",
+        responsibilities: [
+            "पाणीपुरवठा व्यवस्थापन",
+            "स्वच्छता अभियान देखरेख",
+            "रस्ते व पूल बांधकाम तपासणी",
+            "वीज व्यवस्थापन",
+            "पर्यावरण संवर्धन कार्य"
+        ],
+        icon: "fas fa-tools"
+    },
+    {
+        id: 6,
+        name: "श्री. रमेश कदम",
+        role: "सदस्य",
+        roleType: "member",
+        description: "कृषी व पशुपालन विभागाचे निरीक्षण. शेतकऱ्यांना सहाय्य व मार्गदर्शन करणे. कृषी योजनांची अंमलबजावणी.",
+        experience: "९ वर्षे कृषी सेवा",
+        education: "बी.एससी. (कृषी)",
+        contact: "+९१ ९८७६५४३२१५",
+        email: "member3@grampanchayat.gov.in",
+        tenure: "२०२१ - २०२६",
+        responsibilities: [
+            "कृषी विस्तार सेवा",
+            "पशुपालन विकास",
+            "कृषी योजना अंमलबजावणी",
+            "बियाणे व खते वितरण",
+            "कृषी शिबिरे आयोजित करणे"
+        ],
+        icon: "fas fa-seedling"
+    },
+    {
+        id: 7,
+        name: "सौ. मधुरा नाईक",
+        role: "सदस्य",
+        roleType: "member",
+        description: "शिक्षण व युवा कल्याण विभागाचे निरीक्षण. विद्यार्थ्यांसाठी कार्यक्रम आयोजित करणे. शैक्षणिक गुणवत्ता सुधारणे.",
+        experience: "५ वर्षे शैक्षणिक सेवा",
+        education: "एम.ए. (मराठी), बी.एड.",
+        contact: "+९१ ९८७६५४३२१६",
+        email: "member4@grampanchayat.gov.in",
+        tenure: "२०२१ - २०२६",
+        responsibilities: [
+            "शाळा व्यवस्थापन",
+            "विद्यार्थी कल्याण कार्यक्रम",
+            "शिक्षक प्रशिक्षण",
+            "पुस्तकालय विकास",
+            "युवा मार्गदर्शन"
+        ],
+        icon: "fas fa-graduation-cap"
+    },
+    {
+        id: 8,
+        name: "श्री. दिलीप शिंदे",
+        role: "सदस्य",
+        roleType: "member",
+        description: "वित्त व कर विभागाचे निरीक्षण. ग्रामपंचायतीच्या आर्थिक व्यवस्थापनावर देखरेख. कर संकलन व बजेट व्यवस्थापन.",
+        experience: "१० वर्षे वित्तीय सेवा",
+        education: "बी.कॉम., एम.कॉम.",
+        contact: "+९१ ९८७६५४३२१७",
+        email: "member5@grampanchayat.gov.in",
+        tenure: "२०१९ - २०२४",
+        responsibilities: [
+            "वित्तीय लेखा व्यवस्थापन",
+            "कर संकलन व नोंदणी",
+            "बजेट तयार करणे",
+            "ऑडिट कामकाज",
+            "आर्थिक अहवाल तयार करणे"
+        ],
+        icon: "fas fa-chart-line"
+    }
+];
+
+// DOM Elements
+const teamCardsContainer = document.getElementById('teamCards');
+const filterButtons = document.querySelectorAll('.filter-btn');
+const searchInput = document.getElementById('searchInput');
+const totalCountElement = document.getElementById('totalCount');
+const memberModal = document.getElementById('memberModal');
+const closeModal = document.getElementById('closeModal');
+const modalBody = document.getElementById('modalBody');
+const modalTitle = document.getElementById('modalTitle');
+const modalIcon = document.getElementById('modalIcon');
+const modalRole = document.getElementById('modalRole');
+
+let currentFilter = 'all';
+let filteredData = [...teamMembers];
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+    renderTeamMembers(teamMembers);
+    
+    // Filter functionality
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const role = this.getAttribute('data-role');
+            
+            // Update active button
+            filterButtons.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            
+            // Apply filter
+            currentFilter = role;
+            filterMembers(role, searchInput.value);
+        });
+    });
+    
+    // Search functionality
+    searchInput.addEventListener('input', function() {
+        filterMembers(currentFilter, this.value);
+    });
+    
+    // Close modal
+    closeModal.addEventListener('click', () => {
+        memberModal.classList.remove('active');
+    });
+    
+    // Close modal on overlay click
+    memberModal.addEventListener('click', (e) => {
+        if (e.target === memberModal) {
+            memberModal.classList.remove('active');
+        }
+    });
+});
+
+// Render team members
+function renderTeamMembers(data) {
+    teamCardsContainer.innerHTML = '';
+    totalCountElement.textContent = data.length;
+    
+    if (data.length === 0) {
+        teamCardsContainer.innerHTML = `
+            <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-light);">
+                <i class="fas fa-search" style="font-size: 48px; margin-bottom: 20px; opacity: 0.3;"></i>
+                <h3 style="margin-bottom: 10px;">कोणतेही सदस्य सापडले नाहीत</h3>
+                <p>कृपया वेगळी शोध क्वेरी किंवा फिल्टर वापरून पहा.</p>
+            </div>
+        `;
+        return;
+    }
+    
+    data.forEach(member => {
+        const card = document.createElement('div');
+        card.className = 'member-card';
+        
+        card.innerHTML = `
+            <div class="card-header">
+                <div class="member-icon">
+                    <i class="${member.icon}"></i>
+                </div>
+                <div class="member-info">
+                    <h3>${member.name}</h3>
+                    <div class="member-role">${member.role}</div>
+                </div>
+            </div>
+            
+            <p class="member-description">
+                ${member.description}
+            </p>
+            
+            <div class="member-details">
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="detail-content">
+                        <h4>अनुभव</h4>
+                        <p>${member.experience}</p>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="detail-content">
+                        <h4>शिक्षण</h4>
+                        <p>${member.education}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="responsibilities">
+                <h4><i class="fas fa-tasks"></i> मुख्य जबाबदाऱ्या</h4>
+                <ul>
+                    ${member.responsibilities.slice(0, 3).map(resp => `<li>${resp}</li>`).join('')}
+                </ul>
+            </div>
+            
+            <div class="card-footer">
+                <button class="action-btn contact-btn" onclick="contactMember(${member.id})">
+                    <i class="fas fa-phone"></i> संपर्क करा
+                </button>
+                <button class="action-btn profile-btn" onclick="showMemberDetails(${member.id})">
+                    <i class="fas fa-user-circle"></i> संपूर्ण प्रोफाईल
+                </button>
+            </div>
+        `;
+        
+        teamCardsContainer.appendChild(card);
+    });
+}
+
+// Filter members
+function filterMembers(role, searchTerm = '') {
+    let result = teamMembers;
+    
+    // Apply role filter
+    if (role !== 'all') {
+        result = result.filter(member => member.roleType === role);
+    }
+    
+    // Apply search filter
+    if (searchTerm) {
+        const term = searchTerm.toLowerCase();
+        result = result.filter(member => 
+            member.name.toLowerCase().includes(term) || 
+            member.role.toLowerCase().includes(term) ||
+            member.description.toLowerCase().includes(term)
+        );
+    }
+    
+    filteredData = result;
+    renderTeamMembers(result);
+}
+
+// Show member details
+function showMemberDetails(id) {
+    const member = teamMembers.find(m => m.id === id);
+    if (!member) return;
+    
+    modalTitle.textContent = member.name;
+    modalRole.textContent = member.role;
+    modalIcon.innerHTML = `<i class="${member.icon}"></i>`;
+    
+    modalBody.innerHTML = `
+        <div class="modal-description">
+            ${member.description}
+        </div>
+        
+        <div class="detail-section">
+            <h3><i class="fas fa-user-graduate"></i> शैक्षणिक पात्रता</h3>
+            <p>${member.education}</p>
+        </div>
+        
+        <div class="detail-section">
+            <h3><i class="fas fa-briefcase"></i> कार्य अनुभव</h3>
+            <p>${member.experience}</p>
+        </div>
+        
+        <div class="detail-section">
+            <h3><i class="fas fa-calendar-alt"></i> कार्यकाल</h3>
+            <p>${member.tenure}</p>
+        </div>
+        
+        <div class="detail-section">
+            <h3><i class="fas fa-tasks"></i> जबाबदाऱ्या</h3>
+            <ul class="responsibilities-list">
+                ${member.responsibilities.map(resp => `<li>${resp}</li>`).join('')}
+            </ul>
+        </div>
+        
+        <div class="detail-section">
+            <h3><i class="fas fa-address-book"></i> संपर्क माहिती</h3>
+            <div class="details-grid">
+                <div class="detail-row">
+                    <span class="label">दूरध्वनी:</span>
+                    <span class="value">${member.contact}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">ई-मेल:</span>
+                    <span class="value">${member.email}</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="modal-actions">
+            <button class="action-btn contact-btn" onclick="contactMember(${member.id})" style="flex: 1;">
+                <i class="fas fa-phone"></i> कॉल करा
+            </button>
+            <button class="action-btn profile-btn" onclick="emailMember('${member.email}', '${member.name}')">
+                <i class="fas fa-envelope"></i> ई-मेल
+            </button>
+        </div>
+    `;
+    
+    memberModal.classList.add('active');
+}
+
+// Contact member
+function contactMember(id) {
+    const member = teamMembers.find(m => m.id === id);
+    if (!member) return;
+    
+    const cleanPhone = member.contact.replace(/\D/g, '');
+    if (confirm(`तुम्हाला ${member.name} (${member.role}) यांना ${member.contact} वर कॉल करायचा आहे का?`)) {
+        window.open(`tel:${cleanPhone}`, '_self');
+    }
+}
+
+// Email member
+function emailMember(email, name) {
+    if (confirm(`तुम्हाला ${name} यांना ई-मेल पाठवायचा आहे का?`)) {
+        window.open(`mailto:${email}`, '_blank');
+    }
+}
+
+// Show notification
+function showNotification(message, type = 'success') {
+    const notification = document.createElement('div');
+    notification.className = `notification ${type}`;
+    notification.innerHTML = `
+        <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'}"></i>
+        <span>${message}</span>
+    `;
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.animation = 'slideOut 0.3s ease';
+        setTimeout(() => {
+            if (notification.parentNode) {
+                notification.parentNode.removeChild(notification);
+            }
+        }, 300);
+    }, 3000);
+}
+
+// Add slideOut animation
+const slideOutStyle = document.createElement('style');
+slideOutStyle.textContent = `
+    @keyframes slideOut {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(100%); opacity: 0; }
+    }
+`;
+document.head.appendChild(slideOutStyle);
+</script>
+
+</body>
+</html>

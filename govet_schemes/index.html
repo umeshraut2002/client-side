@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>शासकीय योजना - ग्रामपंचायत</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* ===== VARIABLES & RESET ===== */
+:root {
+    --primary: #2a7c3e;
+    --primary-dark: #1e5a2e;
+    --primary-light: #4da65c;
+    --secondary: #f6b21a;
+    --accent: #4361ee;
+    --accent2: #e63946;
+    --accent3: #7209b7;
+    --text-dark: #1a1a1a;
+    --text-medium: #333;
+    --text-light: #555;
+    --bg-light: #f9fdfa;
+    --bg-card: #ffffff;
+    --border: #e0e0e0;
+    --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.12);
+    --radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", "Nirmala UI", sans-serif;
+}
+
+/* ===== BODY & BASE ===== */
+body {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e8f5e9 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: var(--text-dark);
+    line-height: 1.5;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.scheme-container {
+    width: 100%;
+    max-width: 900px;
+    background: var(--bg-card);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+/* ===== HEADER ===== */
+.scheme-header {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    color: white;
+    padding: 35px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.scheme-header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.1;
+    z-index: 0;
+}
+
+.header-content {
+    position: relative;
+    z-index: 1;
+}
+
+.header-icon {
+    width: 70px;
+    height: 70px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    border: 3px solid var(--secondary);
+    font-size: 28px;
+    color: var(--secondary);
+}
+
+.scheme-header h1 {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.scheme-header p {
+    font-size: 15px;
+    opacity: 0.9;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* ===== FILTER BAR ===== */
+.filter-bar {
+    background: var(--bg-light);
+    padding: 20px 30px;
+    display: flex;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.filter-btn {
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 25px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-medium);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.filter-btn:hover {
+    background: var(--primary-light);
+    color: white;
+    border-color: var(--primary-light);
+}
+
+.filter-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/* ===== STATS BAR ===== */
+.stats-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+}
+
+.total-count {
+    font-size: 15px;
+    color: var(--text-medium);
+    font-weight: 500;
+}
+
+.total-count span {
+    background: var(--primary);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-left: 8px;
+    font-weight: 600;
+}
+
+.search-box {
+    position: relative;
+    width: 300px;
+}
+
+.search-box i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary);
+    font-size: 16px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 15px 10px 45px;
+    border: 1.5px solid var(--border);
+    border-radius: 25px;
+    font-size: 14px;
+    background: white;
+    transition: var(--transition);
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(42, 124, 62, 0.1);
+}
+
+/* ===== MAIN CONTENT ===== */
+.scheme-content {
+    padding: 30px;
+}
+
+/* ===== SCHEME CARDS ===== */
+.scheme-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: 25px;
+}
+
+@media (max-width: 850px) {
+    .scheme-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+.scheme-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 25px;
+    transition: var(--transition);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+}
+
+.scheme-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--primary-light);
+}
+
+.scheme-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--primary), var(--primary-light));
+}
+
+/* Card Header */
+.card-header {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.scheme-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+    margin-right: 20px;
+    flex-shrink: 0;
+}
+
+.scheme-icon.health { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); }
+.scheme-icon.women { background: linear-gradient(135deg, #e63946 0%, #ff6b6b 100%); }
+.scheme-icon.water { background: linear-gradient(135deg, #4361ee 0%, #4895ef 100%); }
+.scheme-icon.housing { background: linear-gradient(135deg, #7209b7 0%, #9d4edd 100%); }
+.scheme-icon.finance { background: linear-gradient(135deg, #f8961e 0%, #f9c74f 100%); }
+.scheme-icon.tribal { background: linear-gradient(135deg, #2a9d8f 0%, #4cc9f0 100%); }
+.scheme-icon.sanitation { background: linear-gradient(135deg, #457b9d 0%, #a8dadc 100%); }
+
+.scheme-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 5px;
+    line-height: 1.3;
+}
+
+.scheme-department {
+    font-size: 14px;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+/* Card Body */
+.scheme-description {
+    font-size: 14.5px;
+    color: var(--text-medium);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Scheme Details */
+.scheme-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: var(--bg-light);
+    border-radius: 8px;
+}
+
+@media (max-width: 500px) {
+    .scheme-details {
+        grid-template-columns: 1fr;
+    }
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.detail-icon {
+    color: var(--primary);
+    font-size: 14px;
+    width: 20px;
+}
+
+.detail-content h4 {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 3px;
+}
+
+.detail-content p {
+    font-size: 13.5px;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+/* Scheme Tags */
+.scheme-tags {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.tag {
+    background: var(--bg-light);
+    color: var(--primary);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Card Footer */
+.card-footer {
+    display: flex;
+    gap: 10px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.action-btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    justify-content: center;
+}
+
+.info-btn {
+    background: var(--bg-light);
+    color: var(--text-medium);
+    border: 1px solid var(--border);
+}
+
+.info-btn:hover {
+    background: var(--primary-light);
+    color: white;
+    border-color: var(--primary-light);
+}
+
+.apply-btn {
+    background: var(--primary);
+    color: white;
+}
+
+.apply-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(42, 124, 62, 0.2);
+}
+
+/* ===== DETAILS MODAL ===== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.scheme-modal {
+    background: white;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 700px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: modalSlideIn 0.4s ease-out;
+}
+
+@keyframes modalSlideIn {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-header {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    color: white;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 20px 20px 0 0;
+}
+
+.modal-header-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.modal-icon {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.modal-header h2 {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.close-modal {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.close-modal:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.modal-body {
+    padding: 30px;
+}
+
+.modal-description {
+    font-size: 15px;
+    color: var(--text-medium);
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.detail-section {
+    margin-bottom: 25px;
+}
+
+.detail-section h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--bg-light);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+@media (max-width: 576px) {
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.detail-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.detail-row .label {
+    font-size: 13px;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.detail-row .value {
+    font-size: 14px;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.eligibility-list, .documents-list {
+    list-style: none;
+    padding-left: 20px;
+}
+
+.eligibility-list li, .documents-list li {
+    font-size: 14px;
+    color: var(--text-medium);
+    margin-bottom: 8px;
+    position: relative;
+    line-height: 1.5;
+}
+
+.eligibility-list li:before, .documents-list li:before {
+    content: "✓";
+    color: var(--primary);
+    font-weight: bold;
+    position: absolute;
+    left: -20px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+/* ===== FOOTER ===== */
+.scheme-footer {
+    background: var(--bg-light);
+    padding: 20px 30px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-light);
+}
+
+.scheme-footer a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.scheme-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+    .scheme-container {
+        border-radius: 16px;
+    }
+    
+    .scheme-header {
+        padding: 25px 20px;
+    }
+    
+    .scheme-content {
+        padding: 20px;
+    }
+    
+    .filter-bar, .stats-bar {
+        padding: 15px 20px;
+    }
+    
+    .scheme-header h1 {
+        font-size: 22px;
+    }
+    
+    .scheme-card {
+        padding: 20px;
+    }
+    
+    .card-footer {
+        flex-direction: column;
+    }
+    
+    .stats-bar {
+        flex-direction: column;
+        gap: 15px;
+        align-items: stretch;
+    }
+    
+    .search-box {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .scheme-icon {
+        margin-bottom: 15px;
+    }
+    
+    .filter-btn {
+        padding: 8px 15px;
+        font-size: 13px;
+    }
+    
+    .scheme-cards {
+        gap: 15px;
+    }
+}
+
+/* ===== NOTIFICATION ===== */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 2000;
+    animation: slideIn 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 300px;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.notification.success {
+    background: #4CAF50;
+}
+
+.notification.error {
+    background: #f44336;
+}
+
+.notification.info {
+    background: #2196F3;
+}
+</style>
+</head>
+
+<body>
+
+<div class="scheme-container">
+    <!-- HEADER -->
+    <div class="scheme-header">
+        <div class="header-content">
+            <div class="header-icon">
+                <i class="fas fa-landmark"></i>
+            </div>
+            <h1>शासकीय योजना</h1>
+            <p>केंद्र व राज्य शासनाद्वारे राबविण्यात येणाऱ्या महत्त्वाच्या जनकल्याणकारी योजनांची संपूर्ण माहिती</p>
+        </div>
+    </div>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+        <div class="total-count">
+            एकूण योजना: <span id="totalCount">10</span>
+        </div>
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="योजना शोधा...">
+        </div>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+        <button class="filter-btn active" data-category="all">
+            <i class="fas fa-list"></i> सर्व
+        </button>
+        <button class="filter-btn" data-category="health">
+            <i class="fas fa-heartbeat"></i> आरोग्य
+        </button>
+        <button class="filter-btn" data-category="women">
+            <i class="fas fa-female"></i> महिला
+        </button>
+        <button class="filter-btn" data-category="water">
+            <i class="fas fa-water"></i> पाणी
+        </button>
+        <button class="filter-btn" data-category="housing">
+            <i class="fas fa-home"></i> आवास
+        </button>
+        <button class="filter-btn" data-category="finance">
+            <i class="fas fa-rupee-sign"></i> वित्त
+        </button>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="scheme-content">
+        <div class="scheme-cards" id="schemeCards">
+            <!-- All schemes will be loaded here -->
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="scheme-footer">
+        <p>© 2023 ग्रामपंचायत प्रशासन. सर्व हक्क राखीव.</p>
+        <p>अधिक माहितीसाठी: <a href="tel:18001234567">हेल्पलाइन: १८००-१२३-४५६७</a></p>
+    </div>
+</div>
+
+<!-- SCHEME DETAILS MODAL -->
+<div class="modal-overlay" id="schemeModal">
+    <div class="scheme-modal">
+        <div class="modal-header">
+            <div class="modal-header-content">
+                <div class="modal-icon" id="modalIcon">
+                    <i class="fas fa-landmark"></i>
+                </div>
+                <h2 id="modalTitle">योजना तपशील</h2>
+            </div>
+            <button class="close-modal" id="closeModal">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body" id="modalBody">
+            <!-- Modal content will be loaded dynamically -->
+        </div>
+    </div>
+</div>
+
+<script>
+// All Schemes Data
+const schemesData = [
+    {
+        id: 1,
+        name: "जलजीवन मिशन",
+        category: "water",
+        department: "जल शक्ति मंत्रालय",
+        description: "या योजनेअंतर्गत प्रत्येक ग्रामीण घराला २०२४ पर्यंत नळाद्वारे शुद्ध पिण्याचे पाणी पुरवण्याचे उद्दिष्ट आहे. गावांमध्ये पाणीपुरवठा यंत्रणा सुदृढ करण्यावर भर दिला जातो.",
+        benefits: "प्रत्येक ग्रामीण घराला नळ पाणी पुरवठा, पाणी गुणवत्ता तपासणी सुविधा, पाणी संवर्धन प्रकल्प",
+        eligibility: "सर्व ग्रामीण कुटुंबे, विशेषतः पाणीटंचाई असलेले गाव",
+        documents: "आधार कार्ड, रहिवासी दाखला, पत्ता प्रमाणपत्र, बँक पासबुक",
+        helpline: "१८००-११५-५६६",
+        website: "https://jaljeevanmission.gov.in",
+        launched: "२०१९",
+        status: "सक्रिय",
+        icon: "fas fa-water",
+        tags: ["पाणी", "ग्रामीण", "पायाभूत सुविधा"]
+    },
+    {
+        id: 2,
+        name: "आयुष्मान भारत योजना",
+        category: "health",
+        department: "केंद्रीय आरोग्य मंत्रालय",
+        description: "आयुष्मान भारत योजनेअंतर्गत पात्र कुटुंबांना दरवर्षी ₹5 लाखांपर्यंत मोफत आरोग्य विमा संरक्षण देण्यात येते. या योजनेमुळे गरीब व वंचित नागरिकांना दर्जेदार आरोग्य सेवा मिळते.",
+        benefits: "दरवर्षी ₹5 लाखांचे आरोग्य विमा कव्हर, १५००+ प्रक्रिया समाविष्ट, द्वितीय अपायकारक उपचार",
+        eligibility: "आर्थिक दृष्ट्या दुर्बल वर्ग, SEC डेटाबेसमधील कुटुंबे, BPL कार्डधारक",
+        documents: "आधार कार्ड, रेशन कार्ड, आय प्रमाणपत्र, बँक पासबुक, फोटो",
+        helpline: "14555",
+        website: "https://pmjay.gov.in",
+        launched: "२०१८",
+        status: "सक्रिय",
+        icon: "fas fa-heartbeat",
+        tags: ["आरोग्य", "विमा", "मोफत उपचार"]
+    },
+    {
+        id: 3,
+        name: "पेसा ५% अबंध निधी योजना",
+        category: "tribal",
+        department: "आदिवासी कल्याण विभाग",
+        description: "या योजनेअंतर्गत वन अधिकार कायद्याखालील आदिवासी समुदायांना विकास कार्यासाठी ५% अबंध निधी उपलब्ध करून दिली जाते. हा निधी स्थानिक स्वराज्य संस्थांद्वारे वापरला जातो.",
+        benefits: "आदिवासी क्षेत्रांसाठी विशेष विकास निधी, स्थानिक स्वराज्य संस्थांद्वारे व्यवस्थापन",
+        eligibility: "वन अधिकार कायद्याखाली मान्यता प्राप्त आदिवासी समुदाय, ग्रामसभा",
+        documents: "वन अधिकार मान्यता पत्र, ग्रामसभा ठराव, आधार कार्ड, बँक पासबुक",
+        helpline: "१८००-११-६४४६",
+        website: "https://tribal.nic.in",
+        launched: "२००६",
+        status: "सक्रिय",
+        icon: "fas fa-tree",
+        tags: ["आदिवासी", "विकास निधी", "वन अधिकार"]
+    },
+    {
+        id: 4,
+        name: "प्रधानमंत्री मातृ वंदना योजना",
+        category: "women",
+        department: "महिला व बालविकास विभाग",
+        description: "या योजनेअंतर्गत गरोदर व स्तनपान करवणाऱ्या मातांना आर्थिक सहाय्य देण्यात येते. हे सहाय्य मातेच्या आरोग्य व बाळाच्या पोषणासाठी वापरले जाते.",
+        benefits: "प्रथम जिवंत जन्मासाठी ₹५०००, दुसऱ्या जिवंत जन्मासाठी ₹६००० आर्थिक सहाय्य",
+        eligibility: "१९ वर्षांपेक्षा जास्त वयाच्या गरोदर महिला, पहिले दोन जिवंत जन्म",
+        documents: "आधार कार्ड, गरोदरपणाचे प्रमाणपत्र, बँक पासबुक, फोटो",
+        helpline: "१८१",
+        website: "https://wcd.nic.in",
+        launched: "२०१७",
+        status: "सक्रिय",
+        icon: "fas fa-baby",
+        tags: ["माता", "आर्थिक सहाय्य", "बालसंगोपन"]
+    },
+    {
+        id: 5,
+        name: "भाग्यश्री लेक माझी लाडकी योजना",
+        category: "women",
+        department: "महिला व बालविकास विभाग",
+        description: "या योजनेअंतर्गत कन्या जन्माला प्रोत्साहन देण्यासाठी आर्थिक सहाय्य दिले जाते. मुलींचे शिक्षण व आरोग्य सुधारणे हे या योजनेचे उद्दिष्ट आहे.",
+        benefits: "कन्या जन्माला ₹२५,००० आर्थिक सहाय्य, शिक्षणासाठी अतिरिक्त मदत",
+        eligibility: "महाराष्ट्रातील मूळ निवासी, गरीबी रेषेखालील कुटुंब, कन्या जन्म",
+        documents: "आधार कार्ड, जन्म प्रमाणपत्र, आय प्रमाणपत्र, बँक पासबुक",
+        helpline: "१८१",
+        website: "https://mahila.maharashtra.gov.in",
+        launched: "२०१६",
+        status: "सक्रिय",
+        icon: "fas fa-child",
+        tags: ["कन्या", "शिक्षण", "आर्थिक सहाय्य"]
+    },
+    {
+        id: 6,
+        name: "रमाई आवास योजना",
+        category: "housing",
+        department: "ग्रामीण विकास विभाग",
+        description: "या योजनेअंतर्गत गरीबी रेषेखालील दलित समुदायाच्या कुटुंबांना घर बांधकामासाठी आर्थिक मदत दिली जाते. स्वत:चे घर असण्याचे स्वप्न साकार करणे हे उद्दिष्ट आहे.",
+        benefits: "घर बांधकामासाठी ₹२ लाख पर्यंत अनुदान, अतिरिक्त मदत सुविधा",
+        eligibility: "BPL दलित कुटुंब, घर नसलेले, महाराष्ट्रातील मूळ निवासी",
+        documents: "आधार कार्ड, जातीचे प्रमाणपत्र, आय प्रमाणपत्र, जमीन दाखला",
+        helpline: "१८००-२२-१४३३",
+        website: "https://gramvikas.maharashtra.gov.in",
+        launched: "२०१५",
+        status: "सक्रिय",
+        icon: "fas fa-house-user",
+        tags: ["आवास", "दलित", "ग्रामीण विकास"]
+    },
+    {
+        id: 7,
+        name: "लाडकी बहीण योजना",
+        category: "women",
+        department: "महिला व बालविकास विभाग",
+        description: "लाडकी बहीण योजनेद्वारे राज्यातील पात्र महिलांना आर्थिक सहाय्य देण्यात येते. महिलांचे सामाजिक व आर्थिक सक्षमीकरण हे या योजनेचे मुख्य उद्दिष्ट आहे.",
+        benefits: "मासिक ₹१५०० आर्थिक सहाय्य, कौशल्य प्रशिक्षण, रोजगार मार्गदर्शन",
+        eligibility: "१८ ते ६० वर्षे वयोगटातील महिला, आय प्रमाणपत्र, महाराष्ट्रातील मूळ निवासी",
+        documents: "आधार कार्ड, रहिवासी दाखला, आय प्रमाणपत्र, फोटो, बँक पासबुक",
+        helpline: "१८१",
+        website: "https://mahila.maharashtra.gov.in",
+        launched: "२०२१",
+        status: "सक्रिय",
+        icon: "fas fa-female",
+        tags: ["महिला", "आर्थिक सहाय्य", "सक्षमीकरण"]
+    },
+    {
+        id: 8,
+        name: "शबरी आवास योजना",
+        category: "housing",
+        department: "आदिवासी कल्याण विभाग",
+        description: "या योजनेअंतर्गत आदिवासी समुदायाच्या कुटुंबांना घर बांधकामासाठी आर्थिक मदत दिली जाते. आदिवासी भागातील घरनिर्माण प्रक्रिया सुलभ करणे हे उद्दिष्ट आहे.",
+        benefits: "घर बांधकामासाठी ₹२.५ लाख पर्यंत अनुदान, अतिरिक्त मदत सुविधा",
+        eligibility: "आदिवासी कुटुंब, घर नसलेले, महाराष्ट्रातील मूळ निवासी",
+        documents: "आधार कार्ड, आदिवासी प्रमाणपत्र, आय प्रमाणपत्र, जमीन दाखला",
+        helpline: "१८००-११-६४४६",
+        website: "https://tribal.maharashtra.gov.in",
+        launched: "२०१८",
+        status: "सक्रिय",
+        icon: "fas fa-home",
+        tags: ["आवास", "आदिवासी", "ग्रामीण विकास"]
+    },
+    {
+        id: 9,
+        name: "स्वच्छ भारत मिशन",
+        category: "sanitation",
+        department: "पेयजल व स्वच्छता मंत्रालय",
+        description: "स्वच्छ भारत मिशन अंतर्गत स्वच्छता, शौचालय बांधकाम व खुलेत शौचमुक्त गाव निर्मितीवर भर दिला जातो. स्वच्छ व आरोग्यदायी वातावरण निर्माण करणे हा या योजनेचा हेतू आहे.",
+        benefits: "शौचालय बांधकामासाठी ₹१२,००० अनुदान, स्वच्छता किट, जागरूकता कार्यक्रम",
+        eligibility: "शौचालय नसलेले ग्रामीण कुटुंब, BPL/APL दोन्ही पात्र",
+        documents: "आधार कार्ड, जमीन दाखला, बँक पासबुक, फोटो, रहिवासी दाखला",
+        helpline: "१९६९",
+        website: "https://swachhbharatmission.gov.in",
+        launched: "२०१४",
+        status: "सक्रिय",
+        icon: "fas fa-broom",
+        tags: ["स्वच्छता", "शौचालय", "पर्यावरण"]
+    },
+    {
+        id: 10,
+        name: "१५वा वित्त आयोग",
+        category: "finance",
+        department: "वित्त मंत्रालय",
+        description: "या आयोगाद्वारे राज्य सरकार व स्थानिक स्वराज्य संस्थांना वित्तीय अनुदान वाटप केले जाते. सार्वजनिक सेवा सुधारणे व पायाभूत सुविधा विकसित करणे हे उद्दिष्ट आहे.",
+        benefits: "राज्य सरकारला वित्तीय अनुदान, स्थानिक स्वराज्य संस्थांना निधी, विशेष प्रकल्पांसाठी निधी",
+        eligibility: "राज्य सरकार, जिल्हा परिषद, पंचायत समिती, ग्रामपंचायत",
+        documents: "वार्षिक अहवाल, वित्तीय विवरणे, प्रकल्प प्रस्ताव, कामगिरी अहवाल",
+        helpline: "०११-२३०९२६३४",
+        website: "https://fincomindia.nic.in",
+        launched: "२०२०",
+        status: "सक्रिय",
+        icon: "fas fa-chart-line",
+        tags: ["वित्त", "अनुदान", "विकास निधी"]
+    }
+];
+
+// DOM Elements
+const schemeCardsContainer = document.getElementById('schemeCards');
+const filterButtons = document.querySelectorAll('.filter-btn');
+const searchInput = document.getElementById('searchInput');
+const totalCountElement = document.getElementById('totalCount');
+const schemeModal = document.getElementById('schemeModal');
+const closeModal = document.getElementById('closeModal');
+const modalBody = document.getElementById('modalBody');
+const modalTitle = document.getElementById('modalTitle');
+const modalIcon = document.getElementById('modalIcon');
+
+let currentFilter = 'all';
+let filteredData = [...schemesData];
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+    renderSchemes(schemesData);
+    
+    // Filter functionality
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const category = this.getAttribute('data-category');
+            
+            // Update active button
+            filterButtons.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            
+            // Apply filter
+            currentFilter = category;
+            filterSchemes(category, searchInput.value);
+        });
+    });
+    
+    // Search functionality
+    searchInput.addEventListener('input', function() {
+        filterSchemes(currentFilter, this.value);
+    });
+    
+    // Close modal
+    closeModal.addEventListener('click', () => {
+        schemeModal.classList.remove('active');
+    });
+    
+    // Close modal on overlay click
+    schemeModal.addEventListener('click', (e) => {
+        if (e.target === schemeModal) {
+            schemeModal.classList.remove('active');
+        }
+    });
+});
+
+// Render schemes
+function renderSchemes(data) {
+    schemeCardsContainer.innerHTML = '';
+    totalCountElement.textContent = data.length;
+    
+    if (data.length === 0) {
+        schemeCardsContainer.innerHTML = `
+            <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-light);">
+                <i class="fas fa-search" style="font-size: 48px; margin-bottom: 20px; opacity: 0.3;"></i>
+                <h3 style="margin-bottom: 10px;">कोणतीही योजना सापडली नाही</h3>
+                <p>कृपया वेगळी शोध क्वेरी किंवा फिल्टर वापरून पहा.</p>
+            </div>
+        `;
+        return;
+    }
+    
+    data.forEach(scheme => {
+        const card = document.createElement('div');
+        card.className = 'scheme-card';
+        card.setAttribute('data-category', scheme.category);
+        
+        card.innerHTML = `
+            <div class="card-header">
+                <div class="scheme-icon ${scheme.category}">
+                    <i class="${scheme.icon}"></i>
+                </div>
+                <div>
+                    <h3 class="scheme-title">${scheme.name}</h3>
+                    <p class="scheme-department">${scheme.department}</p>
+                </div>
+            </div>
+            
+            <p class="scheme-description">
+                ${scheme.description}
+            </p>
+            
+            <div class="scheme-details">
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <div class="detail-content">
+                        <h4>मुख्य लाभ</h4>
+                        <p>${scheme.benefits.split(',')[0]}</p>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="detail-content">
+                        <h4>स्थिती</h4>
+                        <p>${scheme.status}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="scheme-tags">
+                ${scheme.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+            </div>
+            
+            <div class="card-footer">
+                <button class="action-btn info-btn" onclick="showSchemeDetails(${scheme.id})">
+                    <i class="fas fa-info-circle"></i> अधिक माहिती
+                </button>
+                <button class="action-btn apply-btn" onclick="applyScheme(${scheme.id})">
+                    <i class="fas fa-file-alt"></i> अर्ज करा
+                </button>
+            </div>
+        `;
+        
+        schemeCardsContainer.appendChild(card);
+    });
+}
+
+// Filter schemes
+function filterSchemes(category, searchTerm = '') {
+    let result = schemesData;
+    
+    // Apply category filter
+    if (category !== 'all') {
+        result = result.filter(scheme => scheme.category === category);
+    }
+    
+    // Apply search filter
+    if (searchTerm) {
+        const term = searchTerm.toLowerCase();
+        result = result.filter(scheme => 
+            scheme.name.toLowerCase().includes(term) || 
+            scheme.description.toLowerCase().includes(term) ||
+            scheme.department.toLowerCase().includes(term) ||
+            scheme.tags.some(tag => tag.toLowerCase().includes(term))
+        );
+    }
+    
+    filteredData = result;
+    renderSchemes(result);
+}
+
+// Show scheme details
+function showSchemeDetails(id) {
+    const scheme = schemesData.find(s => s.id === id);
+    if (!scheme) return;
+    
+    modalTitle.textContent = scheme.name;
+    modalIcon.innerHTML = `<i class="${scheme.icon}"></i>`;
+    
+    modalBody.innerHTML = `
+        <div class="modal-description">
+            ${scheme.description}
+        </div>
+        
+        <div class="detail-section">
+            <h3><i class="fas fa-gift"></i> योजना लाभ</h3>
+            <p>${scheme.benefits}</p>
+        </div>
+        
+        <div class="detail-section">
+            <h3><i class="fas fa-user-check"></i> पात्रता निकष</h3>
+            <p>${scheme.eligibility}</p>
+        </div>
+        
+        <div class="detail-section">
+            <h3><i class="fas fa-file-alt"></i> आवश्यक कागदपत्रे</h3>
+            <p>${scheme.documents}</p>
+        </div>
+        
+        <div class="detail-section">
+            <h3><i class="fas fa-info-circle"></i> अधिक माहिती</h3>
+            <div class="details-grid">
+                <div class="detail-row">
+                    <span class="label">विभाग:</span>
+                    <span class="value">${scheme.department}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">सुरू केली:</span>
+                    <span class="value">${scheme.launched}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">स्थिती:</span>
+                    <span class="value">${scheme.status}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">हेल्पलाइन:</span>
+                    <span class="value">${scheme.helpline}</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="modal-actions">
+            <button class="action-btn apply-btn" onclick="applyScheme(${scheme.id})" style="flex: 1;">
+                <i class="fas fa-file-alt"></i> ऑनलाइन अर्ज करा
+            </button>
+            <button class="action-btn info-btn" onclick="window.open('${scheme.website}', '_blank')">
+                <i class="fas fa-external-link-alt"></i> अधिकृत वेबसाइट
+            </button>
+        </div>
+    `;
+    
+    schemeModal.classList.add('active');
+}
+
+// Apply for scheme
+function applyScheme(id) {
+    const scheme = schemesData.find(s => s.id === id);
+    if (!scheme) return;
+    
+    showNotification(`${scheme.name} साठी अर्ज करण्यासाठी पुढील पाऊल उचलले जात आहे...`, 'info');
+    
+    // Simulate redirect to application portal
+    setTimeout(() => {
+        window.open(scheme.website, '_blank');
+    }, 1000);
+}
+
+// Show notification
+function showNotification(message, type = 'success') {
+    const notification = document.createElement('div');
+    notification.className = `notification ${type}`;
+    notification.innerHTML = `
+        <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'}"></i>
+        <span>${message}</span>
+    `;
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.animation = 'slideOut 0.3s ease';
+        setTimeout(() => {
+            if (notification.parentNode) {
+                notification.parentNode.removeChild(notification);
+            }
+        }, 300);
+    }, 3000);
+}
+
+// Add slideOut animation
+const slideOutStyle = document.createElement('style');
+slideOutStyle.textContent = `
+    @keyframes slideOut {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(100%); opacity: 0; }
+    }
+`;
+document.head.appendChild(slideOutStyle);
+</script>
+
+</body>
+</html>

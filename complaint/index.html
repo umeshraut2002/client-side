@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ग्रामपंचायत ऑनलाइन तक्रार नोंदणी प्रणाली</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===== VARIABLES & RESET ===== */
+:root {
+    --primary: #2a7c3e;
+    --primary-dark: #1e5a2e;
+    --primary-light: #4da65c;
+    --secondary: #f6b21a;
+    --accent: #e63946;
+    --text-dark: #1a1a1a;
+    --text-medium: #333;
+    --text-light: #555;
+    --bg-light: #f9fdfa;
+    --bg-card: #ffffff;
+    --border: #e0e0e0;
+    --success: #4caf50;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+    background: #ffffff; /* User requested pure white background */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: var(--text-dark);
+}
+
+/* ===== MAIN CONTAINER ===== */
+.complaint-container {
+    width: 100%;
+    max-width: 700px;
+    background: var(--bg-card);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid #f0f0f0; /* Added subtle border for white bg */
+    overflow: hidden;
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== HEADER ===== */
+.complaint-header {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    color: white;
+    padding: 30px 35px;
+}
+
+.complaint-icon {
+    width: 60px; height: 60px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 15px;
+    border: 2px solid var(--secondary);
+    font-size: 24px; color: var(--secondary);
+}
+
+/* ===== PROGRESS STEPS ===== */
+.progress-steps {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 35px;
+    background: var(--bg-light);
+    position: relative;
+}
+
+.progress-line {
+    position: absolute;
+    top: 38px; left: 50px; right: 50px;
+    height: 2px; background: var(--border);
+    z-index: 0;
+}
+
+.progress-fill {
+    position: absolute;
+    top: 38px; left: 50px;
+    height: 2px; background: var(--primary);
+    z-index: 1;
+    transition: width 0.5s ease;
+    width: 0%;
+}
+
+.step {
+    position: relative; z-index: 2;
+    text-align: center; flex: 1;
+}
+
+.step-number {
+    width: 35px; height: 35px;
+    background: white; border: 2px solid var(--border);
+    border-radius: 50%; margin: 0 auto 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold; transition: 0.3s;
+}
+
+.step.active .step-number { background: var(--primary); color: white; border-color: var(--primary); }
+.step.completed .step-number { background: var(--success); color: white; border-color: var(--success); }
+
+/* ===== FORM STYLES ===== */
+.form-container { padding: 30px; }
+.step-content { display: none; }
+.step-content.active { display: block; animation: slideIn 0.4s ease; }
+
+@keyframes slideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+
+.form-row { display: flex; gap: 15px; margin-bottom: 15px; }
+.form-group { flex: 1; margin-bottom: 15px; }
+.form-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+.form-control {
+    width: 100%; padding: 12px;
+    border: 1px solid var(--border); border-radius: 8px;
+    font-size: 14px;
+}
+
+.btn {
+    padding: 12px 25px; border-radius: 8px; border: none;
+    font-weight: 600; cursor: pointer; transition: 0.3s;
+    display: flex; align-items: center; gap: 8px;
+}
+.btn-primary { background: var(--primary); color: white; }
+.btn-secondary { background: #eee; color: #555; }
+.btn-primary:hover { background: var(--primary-dark); }
+
+.radio-group { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 10px; }
+.radio-option { cursor: pointer; display: flex; align-items: center; gap: 5px; font-size: 14px; }
+
+/* ===== SUCCESS STATE ===== */
+.success-container { text-align: center; display: none; padding: 40px 20px; }
+.success-icon { 
+    font-size: 50px; color: var(--success); margin-bottom: 20px; 
+}
+
+@media (max-width: 600px) {
+    .form-row { flex-direction: column; }
+    .progress-line, .progress-fill { left: 20px; right: 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="complaint-container">
+    <div class="complaint-header">
+        <div class="complaint-icon"><i class="fas fa-file-invoice"></i></div>
+        <h1>तक्रार नोंदणी</h1>
+        <p>आपली समस्या निवडा, आम्ही त्याचे निराकरण करू.</p>
+    </div>
+
+    <div class="progress-steps">
+        <div class="progress-line"></div>
+        <div class="progress-fill" id="progressFill"></div>
+        <div class="step active" data-step="1">
+            <div class="step-number">1</div>
+            <div class="step-label" style="font-size: 10px;">माहिती</div>
+        </div>
+        <div class="step" data-step="2">
+            <div class="step-number">2</div>
+            <div class="step-label" style="font-size: 10px;">तपशील</div>
+        </div>
+        <div class="step" data-step="3">
+            <div class="step-number">3</div>
+            <div class="step-label" style="font-size: 10px;">पूर्ण</div>
+        </div>
+    </div>
+
+    <div class="form-container">
+        <div class="step-content active" id="step1">
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">पूर्ण नाव *</label>
+                    <input type="text" class="form-control" id="fullName" placeholder="उदा. राजेश पाटील">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">मोबाईल नंबर *</label>
+                    <input type="tel" class="form-control" id="mobileNumber" maxlength="10">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">पत्ता *</label>
+                <textarea class="form-control" id="address" rows="2"></textarea>
+            </div>
+            <div style="display: flex; justify-content: flex-end;">
+                <button class="btn btn-primary" onclick="nextStep(2)">पुढे जा <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <div class="step-content" id="step2">
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">विभाग *</label>
+                    <select class="form-control" id="department">
+                        <option value="">निवडा</option>
+                        <option value="water">पाणी पुरवठा</option>
+                        <option value="light">वीज विभाग</option>
+                        <option value="road">रस्ते विभाग</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">तक्रार वर्णन *</label>
+                <textarea class="form-control" id="complaintDetails" rows="4"></textarea>
+            </div>
+            <div class="form-group">
+                <label class="form-label">गंभीरता *</label>
+                <div class="radio-group">
+                    <label class="radio-option"><input type="radio" name="priority" value="कमी"> कमी</label>
+                    <label class="radio-option"><input type="radio" name="priority" value="मध्यम"> मध्यम</label>
+                    <label class="radio-option"><input type="radio" name="priority" value="तातडीची"> तातडीची</label>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-top: 20px;">
+                <button class="btn btn-secondary" onclick="nextStep(1)">मागे</button>
+                <button class="btn btn-primary" onclick="submitForm()">तक्रार नोंदवा</button>
+            </div>
+        </div>
+
+        <div class="success-container" id="step3">
+            <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+            <h2>अभिनंदन!</h2>
+            <p>तुमची तक्रार यशस्वीरीत्या नोंदवण्यात आली आहे.</p>
+            <div id="displayId" style="font-weight: bold; color: var(--primary); margin: 15px 0; font-size: 20px;"></div>
+            <button class="btn btn-primary" style="margin: 0 auto;" onclick="location.reload()">नवीन तक्रार</button>
+        </div>
+    </div>
+
+    <div style="padding: 15px; text-align: center; font-size: 12px; color: #888; border-top: 1px solid #eee;">
+        © 2025 ग्रामपंचायत डिजिटल सेवा
+    </div>
+</div>
+
+<script>
+    function nextStep(step) {
+        if (step === 2) {
+            const name = document.getElementById('fullName').value;
+            const mob = document.getElementById('mobileNumber').value;
+            if(!name || mob.length < 10) {
+                alert("कृपया नाव आणि योग्य मोबाईल नंबर भरा");
+                return;
+            }
+        }
+        
+        document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
+        document.getElementById('step' + step).classList.add('active');
+        
+        // Update Progress Bar
+        const steps = document.querySelectorAll('.step');
+        steps.forEach((s, idx) => {
+            if (idx + 1 < step) s.classList.add('completed');
+            else s.classList.remove('completed');
+            
+            if (idx + 1 === step) s.classList.add('active');
+            else s.classList.remove('active');
+        });
+        
+        const progress = ((step - 1) / 2) * 100;
+        document.getElementById('progressFill').style.width = progress + '%';
+    }
+
+    function submitForm() {
+        const dept = document.getElementById('department').value;
+        const desc = document.getElementById('complaintDetails').value;
+        if(!dept || !desc) {
+            alert("कृपया सर्व माहिती भरा");
+            return;
+        }
+
+        const id = "GP-" + Math.floor(100000 + Math.random() * 900000);
+        document.getElementById('displayId').innerText = "तक्रार क्रमांक: " + id;
+        
+        nextStep(3);
+        document.querySelector('.progress-steps').style.display = 'none';
+        document.querySelector('.complaint-header').style.display = 'none';
+        document.getElementById('step3').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>

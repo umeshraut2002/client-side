@@ -1,0 +1,277 @@
+:root {
+  --primary-olive: #51491e;
+  --accent-orange: #e67e22;
+  --bg-cream: #fdf7eb;
+  --hero-overlay: rgba(45, 52, 38, 0.85);
+  --light-olive: #6b6130;
+  --dark-cream: #f5eed9;
+}
+
+body {
+  font-family: "Yantramanav", "Poppins", sans-serif;
+  background-color: var(--bg-cream);
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+.text-olive {
+  color: var(--primary-olive);
+}
+.bg-olive {
+  background-color: var(--primary-olive);
+}
+.bg-orange-custom {
+  background-color: var(--accent-orange);
+}
+.text-orange {
+  color: var(--accent-orange);
+}
+
+/* Navigation Styles */
+.nav-item {
+  position: relative;
+}
+
+.nav-item:hover .dropdown-menu {
+  display: block;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-menu {
+  display: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  position: absolute;
+  background-color: white;
+  min-width: 280px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  top: 100%;
+  left: 0;
+  transition: all 0.3s ease;
+  border-radius: 0 0 8px 8px;
+  border-top: 3px solid var(--accent-orange);
+  overflow: hidden;
+}
+
+.dropdown-menu a {
+  color: var(--primary-olive);
+  padding: 12px 20px;
+  display: block;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.dropdown-menu a:hover {
+  background-color: var(--dark-cream);
+  padding-left: 25px;
+}
+
+.dropdown-menu a i {
+  margin-right: 8px;
+  color: var(--accent-orange);
+}
+
+.text-olive {
+  color: var(--primary-olive);
+}
+.bg-olive {
+  background-color: var(--primary-olive);
+}
+.bg-orange-custom {
+  background-color: var(--accent-orange);
+}
+
+/* Hero Section Styling */
+.hero-section {
+  background: linear-gradient(var(--hero-overlay), var(--hero-overlay)),
+    url("https://images.unsplash.com/photo-1506606401543-2e73709cebb4?auto=format&fit=crop&w=1600&q=80");
+  background-size: cover;
+  background-position: center;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+  border-bottom: 8px solid var(--accent-orange);
+}
+
+.section-title {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 2rem;
+  font-weight: 700;
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 60px;
+  height: 4px;
+  background-color: var(--accent-orange);
+}
+
+.content-card {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  padding: 2rem;
+  transition: transform 0.3s ease;
+}
+
+.content-card:hover {
+  transform: translateY(-5px);
+}
+
+.highlight-box {
+  border-left: 5px solid var(--accent-orange);
+  background: var(--dark-cream);
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+/* Mobile Menu Initial State */
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 300px;
+    background: white;
+    z-index: 100;
+    transform: translateX(-100%); /* मेनू सुरुवातीला डाव्या बाजूला लपवलेला असेल */
+    transition: transform 0.3s ease-in-out;
+    box-shadow: 5px 0 15px rgba(0,0,0,0.1);
+}
+
+/* When Menu is Open */
+.mobile-menu.open {
+    transform: translateX(0); /* क्लास 'open' झाल्यावर मेनू समोर येईल */
+}
+
+/* Overlay background when menu is open */
+.menu-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 40;
+}
+
+.menu-overlay.active {
+    display: block;
+}
+
+/* amchyabaddal seprate styling*/
+
+.section-title {
+        position: relative;
+        display: inline-block;
+        margin-bottom: 2rem;
+    }
+    
+    .section-title::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(to right, var(--accent-orange), var(--primary-olive));
+        border-radius: 2px;
+    }
+    
+    .content-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 1rem;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+    }
+    
+    .content-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    }
+    
+    .highlight-box {
+        background: linear-gradient(to right, #FEF3E7, #FFFFFF);
+        border-left: 4px solid var(--accent-orange);
+        padding: 2.5rem;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+    
+    .stat-box {
+        background: white;
+        padding: 1rem 1.5rem;
+        border-radius: 1rem;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        min-width: 120px;
+        text-align: center;
+    }
+    
+    .icon-wrapper {
+        width: 60px;
+        height: 60px;
+        border-radius: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+    }
+    
+    .infra-card {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 1rem;
+        border: 1px solid #e5e7eb;
+        transition: all 0.3s ease;
+        text-align: center;
+    }
+    
+    .infra-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--accent-orange);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    
+    .service-item {
+        text-align: center;
+        padding: 1.5rem;
+        border-radius: 1rem;
+        background: rgba(255,255,255,0.1);
+        transition: all 0.3s ease;
+    }
+    
+    .service-item:hover {
+        background: rgba(255,255,255,0.2);
+        transform: translateY(-3px);
+    }
+    
+    .progress-bar {
+        height: 6px;
+        background: #e5e7eb;
+        border-radius: 3px;
+        overflow: hidden;
+    }
+    
+    .progress-fill {
+        height: 100%;
+        background: var(--accent-orange);
+        border-radius: 3px;
+        transition: width 1s ease;
+    }
+    
+    @media (max-width: 768px) {
+        .section-title::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    }

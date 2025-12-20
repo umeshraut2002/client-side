@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ग्रामपंचायत पदाधिकारी डायरेक्टरी</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* ===== VARIABLES & RESET ===== */
+:root {
+    --primary: #2a7c3e;
+    --primary-dark: #1e5a2e;
+    --primary-light: #4da65c;
+    --secondary: #f6b21a;
+    --accent: #4361ee;
+    --text-dark: #1a1a1a;
+    --text-medium: #333;
+    --text-light: #555;
+    --bg-light: #f9fdfa;
+    --bg-card: #ffffff;
+    --border: #e0e0e0;
+    --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.12);
+    --radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", "Nirmala UI", sans-serif;
+}
+
+/* ===== BODY & BASE ===== */
+body {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e8f5e9 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: var(--text-dark);
+    line-height: 1.5;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.officials-container {
+    width: 100%;
+    max-width: 1200px;
+    background: var(--bg-card);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+/* ===== HEADER ===== */
+.officials-header {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    color: white;
+    padding: 25px 30px;
+    text-align: center;
+}
+
+.header-icon {
+    font-size: 32px;
+    margin-bottom: 15px;
+    color: var(--secondary);
+}
+
+.officials-header h1 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.officials-header p {
+    font-size: 14px;
+    opacity: 0.9;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* ===== CONTROLS BAR ===== */
+.controls-bar {
+    background: var(--bg-light);
+    padding: 20px 30px;
+    display: flex;
+    gap: 15px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+}
+
+.search-box {
+    flex: 1;
+    min-width: 250px;
+    position: relative;
+}
+
+.search-box i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary);
+    font-size: 16px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 12px 15px 12px 45px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+    transition: var(--transition);
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(42, 124, 62, 0.1);
+}
+
+.category-filter {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 13px;
+    color: var(--text-medium);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.filter-btn:hover {
+    background: var(--primary-light);
+    color: white;
+    border-color: var(--primary-light);
+}
+
+.filter-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/* ===== MAIN CONTENT ===== */
+.officials-content {
+    padding: 25px 30px;
+}
+
+.stats-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.total-count {
+    font-size: 14px;
+    color: var(--text-medium);
+    font-weight: 500;
+}
+
+.total-count span {
+    background: var(--primary);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-left: 8px;
+    font-weight: 600;
+}
+
+.quick-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.action-btn {
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 13px;
+    color: var(--text-medium);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.action-btn:hover {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/* ===== OFFICIALS GRID ===== */
+.officials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+/* ===== OFFICIAL CARD ===== */
+.official-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 20px;
+    transition: var(--transition);
+    border: 1px solid var(--border);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.official-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--primary-light);
+}
+
+/* Card Header */
+.card-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.profile-image {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--bg-light);
+    margin-bottom: 12px;
+}
+
+.designation-badge {
+    background: var(--primary);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+/* Card Body */
+.card-body {
+    flex: 1;
+}
+
+.official-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+.official-department {
+    font-size: 13px;
+    color: var(--text-medium);
+    margin-bottom: 15px;
+    text-align: center;
+    font-weight: 500;
+}
+
+.official-info {
+    background: var(--bg-light);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 15px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 12.5px;
+}
+
+.info-item:last-child {
+    margin-bottom: 0;
+}
+
+.info-item i {
+    color: var(--primary);
+    font-size: 13px;
+    width: 20px;
+    margin-right: 8px;
+}
+
+.info-item span {
+    color: var(--text-medium);
+    flex: 1;
+    word-break: break-word;
+}
+
+/* Card Footer */
+.card-footer {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.contact-btn {
+    flex: 1;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.contact-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.contact-btn.email {
+    background: var(--accent);
+}
+
+.contact-btn.email:hover {
+    background: #3a56d4;
+}
+
+.contact-btn.call {
+    background: var(--secondary);
+}
+
+.contact-btn.call:hover {
+    background: #e0a015;
+}
+
+/* ===== DETAILS MODAL ===== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.official-modal {
+    background: white;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 800px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    color: white;
+    padding: 20px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 16px 16px 0 0;
+}
+
+.modal-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.close-modal {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.close-modal:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.modal-body {
+    padding: 25px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 25px;
+}
+
+@media (max-width: 768px) {
+    .modal-body {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+.modal-profile {
+    text-align: center;
+}
+
+.modal-profile-img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid var(--bg-light);
+    margin-bottom: 15px;
+}
+
+.modal-designation {
+    background: var(--primary);
+    color: white;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.modal-details h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 5px;
+}
+
+.modal-department {
+    font-size: 14px;
+    color: var(--text-medium);
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.detail-section {
+    margin-bottom: 20px;
+}
+
+.detail-section h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--bg-light);
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+@media (max-width: 576px) {
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.detail-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.detail-icon {
+    color: var(--primary);
+    font-size: 14px;
+    width: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.detail-content h5 {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 3px;
+}
+
+.detail-content p {
+    font-size: 13.5px;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.contact-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+/* ===== FOOTER ===== */
+.officials-footer {
+    background: var(--bg-light);
+    padding: 20px 30px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-light);
+}
+
+.officials-footer a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.officials-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 992px) {
+    .officials-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .officials-container {
+        border-radius: 12px;
+    }
+    
+    .officials-header,
+    .officials-content,
+    .officials-footer {
+        padding: 20px;
+    }
+    
+    .controls-bar {
+        padding: 15px 20px;
+    }
+    
+    .officials-header h1 {
+        font-size: 20px;
+    }
+    
+    .controls-bar {
+        flex-direction: column;
+    }
+    
+    .search-box {
+        min-width: 100%;
+    }
+    
+    .category-filter {
+        justify-content: center;
+    }
+    
+    .stats-bar {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+    
+    .quick-actions {
+        justify-content: center;
+    }
+    
+    .officials-grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    body {
+        padding: 10px;
+    }
+    
+    .official-card {
+        padding: 15px;
+    }
+    
+    .profile-image {
+        width: 90px;
+        height: 90px;
+    }
+    
+    .card-footer {
+        flex-direction: column;
+    }
+    
+    .contact-btn {
+        width: 100%;
+    }
+    
+    .filter-btn {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+    
+    .action-btn {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+}
+
+/* ===== UTILITY CLASSES ===== */
+.hidden {
+    display: none !important;
+}
+
+/* ===== NOTIFICATION ===== */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 2000;
+    animation: slideIn 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 300px;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.notification.success {
+    background: #4CAF50;
+}
+
+.notification.error {
+    background: #f44336;
+}
+
+.notification.info {
+    background: #2196F3;
+}
+</style>
+</head>
+
+<body>
+
+<div class="officials-container">
+    <!-- HEADER -->
+    <div class="officials-header">
+        <div class="header-icon">
+            <i class="fas fa-users"></i>
+        </div>
+        <h1>ग्रामपंचायत पदाधिकारी डायरेक्टरी</h1>
+        <p>ग्रामपंचायत अंतर्गत कार्यरत माननीय पदाधिकारी, कर्मचारी आणि प्रतिनिधींची संपूर्ण माहिती</p>
+    </div>
+
+    <!-- CONTROLS BAR -->
+    <div class="controls-bar">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="पदाधिकारी किंवा विभाग शोधा...">
+        </div>
+        <div class="category-filter">
+            <button class="filter-btn active" data-category="all">
+                <i class="fas fa-list"></i> सर्व
+            </button>
+            <button class="filter-btn" data-category="sarpanch">
+                <i class="fas fa-crown"></i> सरपंच
+            </button>
+            <button class="filter-btn" data-category="upasarpanch">
+                <i class="fas fa-user-friends"></i> उपसरपंच
+            </button>
+            <button class="filter-btn" data-category="gramsevak">
+                <i class="fas fa-user-tie"></i> ग्रामसेवक
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="officials-content">
+        <div class="stats-bar">
+            <div class="total-count">
+                एकूण पदाधिकारी: <span id="totalCount">12</span>
+            </div>
+            <div class="quick-actions">
+                <button class="action-btn" id="downloadBtn">
+                    <i class="fas fa-download"></i> डाउनलोड करा
+                </button>
+                <button class="action-btn" id="printBtn">
+                    <i class="fas fa-print"></i> प्रिंट करा
+                </button>
+            </div>
+        </div>
+
+        <!-- OFFICIALS GRID -->
+        <div class="officials-grid" id="officialsGrid">
+            <!-- Officials will be loaded dynamically -->
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="officials-footer">
+        <p>© 2023 ग्रामपंचायत प्रशासन. सर्व हक्क राखीव.</p>
+        <p>कार्यालयीन वेळ: सोम-शनि, सकाळ १०:०० ते संध्याकाळ ६:०० | <a href="tel:18001234567">हेल्पलाइन: १८००-१२३-४५६७</a></p>
+    </div>
+</div>
+
+<!-- OFFICIAL DETAILS MODAL -->
+<div class="modal-overlay" id="officialModal">
+    <div class="official-modal">
+        <div class="modal-header">
+            <h2>पदाधिकारी तपशील</h2>
+            <button class="close-modal" id="closeModal">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body" id="modalBody">
+            <!-- Modal content will be loaded dynamically -->
+        </div>
+    </div>
+</div>
+
+<script>
+// Officials Data
+const officialsData = [
+    {
+        id: 1,
+        name: "श्री. राजेंद्र पाटील",
+        designation: "सरपंच",
+        department: "ग्रामपंचायत",
+        category: "sarpanch",
+        phone: "+91 9876543210",
+        email: "sarpanch@grampanchayat.gov.in",
+        address: "ग्रामपंचायत कार्यालय, मुख्य रस्ता",
+        education: "एम.ए. (राज्यशास्त्र), एलएलबी",
+        experience: "१५ वर्षे सार्वजनिक सेवा",
+        responsibilities: "ग्रामपंचायतचे मुख्य कार्यकारी अधिकारी, सर्व विभागांचे निरीक्षण",
+        profileImage: "https://randomuser.me/api/portraits/men/32.jpg",
+        joiningDate: "२०१५-०४-०१"
+    },
+    {
+        id: 2,
+        name: "श्रीमती. सविता देशमुख",
+        designation: "उपसरपंच",
+        department: "ग्रामपंचायत",
+        category: "upasarpanch",
+        phone: "+91 9876543211",
+        email: "upasarpanch@grampanchayat.gov.in",
+        address: "वार्ड क्रमांक ३, ग्रामपंचायत",
+        education: "बी.ए., बी.एड.",
+        experience: "१२ वर्षे शैक्षणिक सेवा",
+        responsibilities: "सरपंचांच्या अनुपस्थितीत कार्यभार, महिला व बालविकास",
+        profileImage: "https://randomuser.me/api/portraits/women/44.jpg",
+        joiningDate: "२०१८-०३-१५"
+    },
+    {
+        id: 3,
+        name: "श्री. महेश कदम",
+        designation: "ग्रामसेवक",
+        department: "ग्रामविकास विभाग",
+        category: "gramsevak",
+        phone: "+91 9876543212",
+        email: "gramsevak@grampanchayat.gov.in",
+        address: "ग्रामसेवक निवास, कार्यालय परिसर",
+        education: "बी.एससी. (कृषी), ग्रामसेवक प्रशिक्षण",
+        experience: "८ वर्षे ग्रामसेवक",
+        responsibilities: "ग्रामविकास योजना अंमलबजावणी, कृषी मार्गदर्शन",
+        profileImage: "https://randomuser.me/api/portraits/men/67.jpg",
+        joiningDate: "२०१६-०७-०१"
+    },
+    {
+        id: 4,
+        name: "श्री. अमित पवार",
+        designation: "सदस्य",
+        department: "ग्रामपंचायत",
+        category: "member",
+        phone: "+91 9876543213",
+        email: "member1@grampanchayat.gov.in",
+        address: "वार्ड क्रमांक ५",
+        education: "बी.कॉम., सीए इंटर",
+        experience: "६ वर्षे",
+        responsibilities: "वित्त समिती सदस्य, कर संकलन",
+        profileImage: "https://randomuser.me/api/portraits/men/22.jpg",
+        joiningDate: "२०२०-०१-१०"
+    },
+    {
+        id: 5,
+        name: "श्रीमती. मीनल जोशी",
+        designation: "सदस्या",
+        department: "ग्रामपंचायत",
+        category: "member",
+        phone: "+91 9876543214",
+        email: "member2@grampanchayat.gov.in",
+        address: "वार्ड क्रमांक २",
+        education: "एम.ए. (समाजशास्त्र)",
+        experience: "४ वर्षे",
+        responsibilities: "शिक्षण समिती, स्वच्छता अभियान",
+        profileImage: "https://randomuser.me/api/portraits/women/33.jpg",
+        joiningDate: "२०२१-०३-२०"
+    },
+    {
+        id: 6,
+        name: "श्री. सुनील शर्मा",
+        designation: "लेखापाल",
+        department: "वित्त विभाग",
+        category: "staff",
+        phone: "+91 9876543215",
+        email: "accountant@grampanchayat.gov.in",
+        address: "ग्रामपंचायत कार्यालय",
+        education: "बी.कॉम., एम.कॉम.",
+        experience: "१० वर्षे लेखापाल",
+        responsibilities: "वित्तीय लेखा, बजेट तयारी, ऑडिट",
+        profileImage: "https://randomuser.me/api/portraits/men/55.jpg",
+        joiningDate: "२०१४-०६-०१"
+    },
+    {
+        id: 7,
+        name: "श्रीमती. आशा नाईक",
+        designation: "आरोग्य कार्यकर्ता",
+        department: "आरोग्य विभाग",
+        category: "staff",
+        phone: "+91 9876543216",
+        email: "healthworker@grampanchayat.gov.in",
+        address: "आरोग्य केंद्र",
+        education: "जीएनएम, नर्सिंग",
+        experience: "७ वर्षे",
+        responsibilities: "आरोग्य तपासणी, टीकाकरण, आरोग्य शिबिरे",
+        profileImage: "https://randomuser.me/api/portraits/women/22.jpg",
+        joiningDate: "२०१७-०८-१५"
+    },
+    {
+        id: 8,
+        name: "श्री. रवींद्र जाधव",
+        designation: "अभियंता",
+        department: "बांधकाम विभाग",
+        category: "staff",
+        phone: "+91 9876543217",
+        email: "engineer@grampanchayat.gov.in",
+        address: "बांधकाम विभाग कार्यालय",
+        education: "बीई (सिव्हिल), एमई (स्ट्रक्चरल)",
+        experience: "९ वर्षे",
+        responsibilities: "रस्ते, इमारत, पूल बांधकाम तपासणी",
+        profileImage: "https://randomuser.me/api/portraits/men/77.jpg",
+        joiningDate: "२०१५-११-०१"
+    },
+    {
+        id: 9,
+        name: "श्री. विजय गायकवाड",
+        designation: "पाणी पुरवठा अधिकारी",
+        department: "पाणी पुरवठा विभाग",
+        category: "staff",
+        phone: "+91 9876543218",
+        email: "water@grampanchayat.gov.in",
+        address: "पाणी पुरवठा कार्यालय",
+        education: "बीई (सिव्हिल), पाणी व्यवस्थापन पदविका",
+        experience: "६ वर्षे",
+        responsibilities: "पाणी पुरवठा व्यवस्था, बोअरवेल देखरेख",
+        profileImage: "https://randomuser.me/api/portraits/men/44.jpg",
+        joiningDate: "२०१८-०२-१०"
+    },
+    {
+        id: 10,
+        name: "श्री. संजय मोरे",
+        designation: "कर अधिकारी",
+        department: "कर विभाग",
+        category: "staff",
+        phone: "+91 9876543219",
+        email: "tax@grampanchayat.gov.in",
+        address: "कर विभाग कार्यालय",
+        education: "बी.कॉम., एमबीए (फायनान्स)",
+        experience: "८ वर्षे",
+        responsibilities: "कर संकलन, बिलिंग, कर कार्यालय व्यवस्थापन",
+        profileImage: "https://randomuser.me/api/portraits/men/66.jpg",
+        joiningDate: "२०१६-०४-०१"
+    },
+    {
+        id: 11,
+        name: "श्रीमती. प्रिया राऊत",
+        designation: "स्वच्छता निरीक्षक",
+        department: "स्वच्छता विभाग",
+        category: "staff",
+        phone: "+91 9876543220",
+        email: "sanitation@grampanchayat.gov.in",
+        address: "स्वच्छता विभाग कार्यालय",
+        education: "बीएससी (एन्व्हायर्नमेंटल सायन्स)",
+        experience: "५ वर्षे",
+        responsibilities: "स्वच्छता अभियान, कचरा व्यवस्थापन, स्वच्छता तपासणी",
+        profileImage: "https://randomuser.me/api/portraits/women/55.jpg",
+        joiningDate: "२०१९-०७-०१"
+    },
+    {
+        id: 12,
+        name: "श्री. दिलीप शिंदे",
+        designation: "सुरक्षा अधिकारी",
+        department: "सुरक्षा विभाग",
+        category: "staff",
+        phone: "+91 9876543221",
+        email: "security@grampanchayat.gov.in",
+        address: "सुरक्षा कार्यालय",
+        education: "बीए, पोलिस प्रशिक्षण",
+        experience: "११ वर्षे",
+        responsibilities: "ग्रामपंचायत सुरक्षा, सार्वजनिक सुरक्षा कार्यक्रम",
+        profileImage: "https://randomuser.me/api/portraits/men/88.jpg",
+        joiningDate: "२०१३-०९-०१"
+    }
+];
+
+// DOM Elements
+const officialsGrid = document.getElementById('officialsGrid');
+const searchInput = document.getElementById('searchInput');
+const filterButtons = document.querySelectorAll('.filter-btn');
+const totalCountElement = document.getElementById('totalCount');
+const downloadBtn = document.getElementById('downloadBtn');
+const printBtn = document.getElementById('printBtn');
+const officialModal = document.getElementById('officialModal');
+const closeModal = document.getElementById('closeModal');
+const modalBody = document.getElementById('modalBody');
+
+let currentFilter = 'all';
+let filteredData = [...officialsData];
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+    renderOfficials(officialsData);
+    
+    // Search functionality
+    searchInput.addEventListener('input', function() {
+        filterOfficials(currentFilter, this.value);
+    });
+    
+    // Filter buttons
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const category = this.getAttribute('data-category');
+            
+            // Update active button
+            filterButtons.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            
+            // Apply filter
+            currentFilter = category;
+            filterOfficials(category, searchInput.value);
+        });
+    });
+    
+    // Download button
+    downloadBtn.addEventListener('click', downloadDirectory);
+    
+    // Print button
+    printBtn.addEventListener('click', printDirectory);
+    
+    // Close modal
+    closeModal.addEventListener('click', () => {
+        officialModal.classList.remove('active');
+    });
+    
+    // Close modal on overlay click
+    officialModal.addEventListener('click', (e) => {
+        if (e.target === officialModal) {
+            officialModal.classList.remove('active');
+        }
+    });
+});
+
+// Render officials
+function renderOfficials(data) {
+    officialsGrid.innerHTML = '';
+    totalCountElement.textContent = data.length;
+    
+    if (data.length === 0) {
+        officialsGrid.innerHTML = `
+            <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-light);">
+                <i class="fas fa-user-slash" style="font-size: 48px; margin-bottom: 20px; opacity: 0.3;"></i>
+                <h3 style="margin-bottom: 10px;">कोणतेही पदाधिकारी सापडले नाहीत</h3>
+                <p>कृपया वेगळी शोध क्वेरी किंवा फिल्टर वापरून पहा.</p>
+            </div>
+        `;
+        return;
+    }
+    
+    data.forEach(official => {
+        const card = document.createElement('div');
+        card.className = 'official-card';
+        card.innerHTML = `
+            <div class="card-header">
+                <img src="${official.profileImage}" alt="${official.name}" class="profile-image" onerror="this.src='https://via.placeholder.com/100'">
+                <div class="designation-badge">${official.designation}</div>
+            </div>
+            <div class="card-body">
+                <h3 class="official-name">${official.name}</h3>
+                <p class="official-department">${official.department}</p>
+                
+                <div class="official-info">
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <span>${official.phone}</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>${official.email}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <button class="contact-btn call" onclick="callOfficial('${official.phone}')">
+                    <i class="fas fa-phone"></i> कॉल
+                </button>
+                <button class="contact-btn email" onclick="emailOfficial('${official.email}', '${official.name}')">
+                    <i class="fas fa-envelope"></i> ई-मेल
+                </button>
+                <button class="contact-btn" onclick="viewOfficialDetails(${official.id})">
+                    <i class="fas fa-eye"></i> तपशील
+                </button>
+            </div>
+        `;
+        
+        officialsGrid.appendChild(card);
+    });
+}
+
+// Filter officials
+function filterOfficials(category, searchTerm = '') {
+    let result = officialsData;
+    
+    // Apply category filter
+    if (category !== 'all') {
+        result = result.filter(official => official.category === category);
+    }
+    
+    // Apply search filter
+    if (searchTerm) {
+        const term = searchTerm.toLowerCase();
+        result = result.filter(official => 
+            official.name.toLowerCase().includes(term) || 
+            official.designation.toLowerCase().includes(term) ||
+            official.department.toLowerCase().includes(term)
+        );
+    }
+    
+    filteredData = result;
+    renderOfficials(result);
+}
+
+// Call official
+function callOfficial(phone) {
+    const cleanPhone = phone.replace(/\D/g, '');
+    if (confirm(`तुम्हाला ${phone} वर कॉल करायचा आहे का?`)) {
+        window.open(`tel:${cleanPhone}`, '_self');
+    }
+}
+
+// Email official
+function emailOfficial(email, name) {
+    if (confirm(`तुम्हाला ${name} यांना ई-मेल पाठवायचा आहे का?`)) {
+        window.open(`mailto:${email}`, '_blank');
+    }
+}
+
+// View official details
+function viewOfficialDetails(id) {
+    const official = officialsData.find(o => o.id === id);
+    if (!official) return;
+    
+    modalBody.innerHTML = `
+        <div class="modal-profile">
+            <img src="${official.profileImage}" alt="${official.name}" class="modal-profile-img" onerror="this.src='https://via.placeholder.com/140'">
+            <div class="modal-designation">${official.designation}</div>
+        </div>
+        <div class="modal-details">
+            <h3>${official.name}</h3>
+            <p class="modal-department">${official.department}</p>
+            
+            <div class="detail-section">
+                <h4><i class="fas fa-id-card"></i> वैयक्तिक माहिती</h4>
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="detail-content">
+                            <h5>शिक्षण</h5>
+                            <p>${official.education}</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="detail-content">
+                            <h5>अनुभव</h5>
+                            <p>${official.experience}</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="detail-content">
+                            <h5>नियुक्ती तारीख</h5>
+                            <p>${official.joiningDate}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="detail-section">
+                <h4><i class="fas fa-tasks"></i> जबाबदाऱ्या</h4>
+                <p style="font-size: 13.5px; line-height: 1.6;">${official.responsibilities}</p>
+            </div>
+            
+            <div class="detail-section">
+                <h4><i class="fas fa-address-book"></i> संपर्क माहिती</h4>
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="detail-content">
+                            <h5>दूरध्वनी</h5>
+                            <p>${official.phone}</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="detail-content">
+                            <h5>ई-मेल</h5>
+                            <p>${official.email}</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="detail-content">
+                            <h5>पत्ता</h5>
+                            <p>${official.address}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-actions">
+                <button class="contact-btn call" onclick="callOfficial('${official.phone}')">
+                    <i class="fas fa-phone"></i> कॉल करा
+                </button>
+                <button class="contact-btn email" onclick="emailOfficial('${official.email}', '${official.name}')">
+                    <i class="fas fa-envelope"></i> ई-मेल
+                </button>
+            </div>
+        </div>
+    `;
+    
+    officialModal.classList.add('active');
+}
+
+// Show notification
+function showNotification(message, type = 'success') {
+    const notification = document.createElement('div');
+    notification.className = `notification ${type}`;
+    notification.innerHTML = `
+        <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i>
+        <span>${message}</span>
+    `;
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.animation = 'slideOut 0.3s ease';
+        setTimeout(() => {
+            if (notification.parentNode) {
+                notification.parentNode.removeChild(notification);
+            }
+        }, 300);
+    }, 3000);
+}
+
+// Add slideOut animation
+const slideOutStyle = document.createElement('style');
+slideOutStyle.textContent = `
+    @keyframes slideOut {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(100%); opacity: 0; }
+    }
+`;
+document.head.appendChild(slideOutStyle);
+
+// Download directory
+function downloadDirectory() {
+    showNotification('डायरेक्टरी डाउनलोड सुरू आहे...', 'info');
+    // In a real application, you would generate and download a file here
+}
+
+// Print directory
+function printDirectory() {
+    showNotification('प्रिंट तयार केले जात आहे...', 'info');
+    window.print();
+}
+</script>
+
+</body>
+</html>

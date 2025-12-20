@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <title>फॉर्म डाउनलोड</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- Google Fonts for Devanagari -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #FDF7EB 0%, #fefaf2 100%);
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            min-height: 100vh;
+        }
+        
+        .header-gradient {
+            background: linear-gradient(90deg, #51491E 0%, #6B6130 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .form-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid rgba(229, 231, 235, 0.8);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .form-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(107, 97, 48, 0.12);
+            border-color: #d1d5db;
+        }
+        
+        .form-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #51491E 0%, #6B6130 100%);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+            transform-origin: left;
+        }
+        
+        .form-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .download-btn {
+            margin-top: auto;
+            background: linear-gradient(to right, #51491E, #6B6130);
+            color: white;
+            padding: 14px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .download-btn:hover {
+            background: linear-gradient(to right, #E67E22, #f97316);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(230, 126, 34, 0.3);
+        }
+        
+        .download-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+        
+        .download-btn:focus:not(:active)::after {
+            animation: ripple 1s ease-out;
+        }
+        
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(30, 30);
+                opacity: 0;
+            }
+        }
+        
+        .badge {
+            background: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+        
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        .form-icon {
+            background: linear-gradient(135deg, rgba(81, 73, 30, 0.1) 0%, rgba(107, 97, 48, 0.1) 100%);
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .stats-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(229, 231, 235, 0.8);
+        }
+        
+        .category-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+        
+        .category-btn {
+            padding: 8px 20px;
+            border-radius: 20px;
+            background: white;
+            border: 1px solid #d1d5db;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .category-btn:hover, .category-btn.active {
+            background: linear-gradient(to right, #51491E, #6B6130);
+            color: white;
+            border-color: #51491E;
+        }
+        
+        .file-size {
+            color: #6b7280;
+            font-size: 0.875rem;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .animate-pulse-slow {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.8;
+            }
+        }
+    </style>
+</head>
+
+<body class="relative">
+    <!-- Decorative background elements -->
+    <div class="absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-[#51491E]/5 to-transparent -z-10"></div>
+    <div class="absolute bottom-0 right-0 w-64 h-64 bg-gradient-to-tl from-[#6B6130]/5 to-transparent -z-10"></div>
+    
+    <section class="py-12 md:py-16">
+        <div class="max-w-7xl mx-auto px-4">
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-[#51491E]/10 to-[#6B6130]/10 mb-6">
+                    <i class="fas fa-file-download text-3xl text-[#6B6130]"></i>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-bold mb-4 header-gradient">
+                    📄 आवश्यक फॉर्म डाउनलोड
+                </h1>
+                <p class="text-gray-600 text-lg max-w-3xl mx-auto">
+                    ग्रामपंचायत संबंधित सर्व फॉर्म PDF स्वरूपात डाउनलोड करा. एकूण <span class="font-bold text-[#51491E]">८ फॉर्म</span> उपलब्ध आहेत.
+                </p>
+            </div>
+
+            <!-- Stats and Search -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div class="stats-card">
+                    <div class="flex items-center">
+                        <div class="bg-orange-100 p-3 rounded-lg mr-4">
+                            <i class="fas fa-file-alt text-orange-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-gray-500 text-sm">एकूण फॉर्म</p>
+                            <p class="text-2xl font-bold text-gray-800">८</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stats-card">
+                    <div class="flex items-center">
+                        <div class="bg-green-100 p-3 rounded-lg mr-4">
+                            <i class="fas fa-download text-green-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-gray-500 text-sm">डाउनलोड केले</p>
+                            <p class="text-2xl font-bold text-gray-800">१२४७</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- <div class="stats-card">
+                    <div class="flex items-center">
+                        <div class="bg-blue-100 p-3 rounded-lg mr-4">
+                            <i class="fas fa-clock text-blue-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <!-- <p class="text-gray-500 text-sm">अद्ययावत</p> -->
+                            <!-- <p class="text-2xl font-bold text-gray-800">२ एप्रिल २०२४</p> -->
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <div class="relative">
+                    <input type="text" id="searchInput" placeholder="फॉर्म शोधा (उदा. विधवा, कुटुंब, शौचालय...)" 
+                           class="w-full p-4 pl-14 rounded-2xl border border-gray-300 focus:border-[#6B6130] focus:ring-2 focus:ring-[#6B6130]/20 shadow-sm outline-none transition-all">
+                    <div class="absolute left-5 top-1/2 transform -translate-y-1/2">
+                        <i class="fas fa-search text-gray-400"></i>
+                    </div>
+                    <div class="absolute right-5 top-1/2 transform -translate-y-1/2">
+                        <button id="clearSearch" class="text-gray-400 hover:text-gray-600 hidden">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <p class="text-gray-500 text-sm mt-2 text-center">
+                    टंकशब्द लिहून फॉर्म शोधा किंवा खाली दिलेल्या फॉर्म पसंत करा
+                </p>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="category-filter">
+                <button class="category-btn active" data-category="all">सर्व फॉर्म</button>
+                <button class="category-btn" data-category="declaration">स्वयंघोषणापत्र</button>
+                <button class="category-btn" data-category="certificate">प्रमाणपत्र</button>
+                <button class="category-btn" data-category="utility">उपयुक्तता</button>
+            </div>
+
+            <!-- Forms Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="formsGrid">
+                <!-- Form cards will be dynamically filtered -->
+                
+                <!-- 1 -->
+                <div class="form-card" data-category="declaration" data-search="कोणत्याही योजनेचा लाभ न घेतल्याचे स्वयंघोषणापत्र">
+                    <div class="form-icon">
+                        <i class="fas fa-file-signature text-2xl text-[#51491E]"></i>
+                    </div>
+                    <div class="badge">स्वयंघोषणापत्र</div>
+                    <h3 class="font-bold text-lg mb-3 text-gray-800">
+                        कोणत्याही योजनेचा लाभ न घेतल्याचे स्वयंघोषणापत्र
+                    </h3>
+                    <p class="text-gray-600 mb-6 flex-grow">
+                        कोणत्याही योजनेचा लाभ न घेतल्याचे स्वयंघोषणापत्र
+                    </p>
+                    <div class="file-size">
+                        <i class="fas fa-hdd mr-2"></i> आकार: १२५ KB
+                    </div>
+                    <a href="/assets/documents/कोणत्याही-योजनेचा-लाभ-न-घेतल्याचे-स्वयंघोषणापत्र.pdf" download class="download-btn mt-6">
+                        <i class="fas fa-download mr-3"></i> डाउनलोड करा
+                    </a>
+                </div>
+
+                <!-- 2 -->
+                <div class="form-card" data-category="declaration" data-search="परिवार असल्याबाबत स्वयंघोषणापत्र कुटुंब">
+                    <div class="form-icon">
+                        <i class="fas fa-users text-2xl text-[#51491E]"></i>
+                    </div>
+                    <div class="badge">स्वयंघोषणापत्र</div>
+                    <h3 class="font-bold text-lg mb-3 text-gray-800">
+                        परिवार असल्याबाबत स्वयंघोषणापत्र
+                    </h3>
+                    <p class="text-gray-600 mb-6 flex-grow">
+                        कुटुंब असल्याचे प्रमाणपत्र
+                    </p>
+                    <div class="file-size">
+                        <i class="fas fa-hdd mr-2"></i> आकार: ११० KB
+                    </div>
+                    <a href="/assets/documents/कोणत्याही-योजनेचा-लाभ-न-घेतल्याचे-स्वयंघोषणापत्र.pdf" download class="download-btn mt-6">
+                        <i class="fas fa-download mr-3"></i> डाउनलोड करा
+                    </a>
+                </div>
+
+                <!-- 3 -->
+                <div class="form-card" data-category="certificate" data-search="रहिवासी दाखला स्वयंघोषणापत्र स्थानिक">
+                    <div class="form-icon">
+                        <i class="fas fa-home text-2xl text-[#51491E]"></i>
+                    </div>
+                    <div class="badge">प्रमाणपत्र</div>
+                    <h3 class="font-bold text-lg mb-3 text-gray-800">
+                        रहिवासी दाखला स्वयंघोषणापत्र
+                    </h3>
+                    <p class="text-gray-600 mb-6 flex-grow">
+                        स्थानिक रहिवासी असल्याचे प्रमाणपत्र
+                    </p>
+                    <div class="file-size">
+                        <i class="fas fa-hdd mr-2"></i> आकार: ९८ KB
+                    </div>
+                    <a href="/assets/documents/रहिवाशी_दाखला_स्व_घोषणापत्र.pdf" download class="download-btn mt-6">
+                        <i class="fas fa-download mr-3"></i> डाउनलोड करा
+                    </a>
+                </div>
+
+                <!-- 4 -->
+                <div class="form-card" data-category="declaration" data-search="विधवा असल्याबाबत स्वयंघोषणापत्र आवृत्ती १">
+                    <div class="form-icon">
+                        <i class="fas fa-female text-2xl text-[#51491E]"></i>
+                    </div>
+                    <div class="badge">स्वयंघोषणापत्र</div>
+                    <h3 class="font-bold text-lg mb-3 text-gray-800">
+                        विधवा असल्याबाबत स्वयंघोषणापत्र (आवृत्ती 1)
+                    </h3>
+                    <p class="text-gray-600 mb-6 flex-grow">
+                        विधवा प्रमाणपत्र (आवृत्ती 1)
+                    </p>
+                    <div class="file-size">
+                        <i class="fas fa-hdd mr-2"></i> आकार: १३५ KB
+                    </div>
+                    <a href="/assets/documents/विधवा-असल्याबाबत-स्वयंघोषणापत्र-1.pdf" download class="download-btn mt-6">
+                        <i class="fas fa-download mr-3"></i> डाउनलोड करा
+                    </a>
+                </div>
+
+                <!-- 5 -->
+                <div class="form-card" data-category="declaration" data-search="विभक्त कुटुंब असल्यास स्वयंघोषणापत्र">
+                    <div class="form-icon">
+                        <i class="fas fa-user-friends text-2xl text-[#51491E]"></i>
+                    </div>
+                    <div class="badge">स्वयंघोषणापत्र</div>
+                    <h3 class="font-bold text-lg mb-3 text-gray-800">
+                        विभक्त-कुटुंब-असल्यास-स्वयंघोषणापत्र
+                    </h3>
+                    <p class="text-gray-600 mb-6 flex-grow">
+                        विभक्त-कुटुंब-असल्यास-स्वयंघोषणापत्र
+                    </p>
+                    <div class="file-size">
+                        <i class="fas fa-hdd mr-2"></i> आकार: १०५ KB
+                    </div>
+                    <a href="/assets/documents/विभक्त-कुटुंब-असल्यास-स्वयंघोषणापत्र.pdf" download class="download-btn mt-6">
+                        <i class="fas fa-download mr-3"></i> डाउनलोड करा
+                    </a>
+                </div>
+
+                <!-- 6 -->
+                <div class="form-card" data-category="utility" data-search="विज जोडणी स्वयंघोषणापत्र वीज">
+                    <div class="form-icon">
+                        <i class="fas fa-bolt text-2xl text-[#51491E]"></i>
+                    </div>
+                    <div class="badge">उपयुक्तता</div>
+                    <h3 class="font-bold text-lg mb-3 text-gray-800">
+                        विज जोडणी स्वयंघोषणापत्र
+                    </h3>
+                    <p class="text-gray-600 mb-6 flex-grow">
+                        वीज जोडणीसाठी आवश्यक स्वयंघोषणा
+                    </p>
+                    <div class="file-size">
+                        <i class="fas fa-hdd mr-2"></i> आकार: १५० KB
+                    </div>
+                    <a href="/assets/documents/वीज-जोडणी-स्वयंघोषणापत्र.pdf" download class="download-btn mt-6">
+                        <i class="fas fa-download mr-3"></i> डाउनलोड करा
+                    </a>
+                </div>
+
+                <!-- 7 -->
+                <div class="form-card" data-category="utility" data-search="शौचालय असल्याबाबत स्वयंघोषणापत्र">
+                    <div class="form-icon">
+                        <i class="fas fa-toilet text-2xl text-[#51491E]"></i>
+                    </div>
+                    <div class="badge">उपयुक्तता</div>
+                    <h3 class="font-bold text-lg mb-3 text-gray-800">
+                        शौचालय-असल्याबाबत-स्वयंघोषणापत्र
+                    </h3>
+                    <p class="text-gray-600 mb-6 flex-grow">
+                        शौचालय-असल्याबाबत-स्वयंघोषणापत्र
+                    </p>
+                    <div class="file-size">
+                        <i class="fas fa-hdd mr-2"></i> आकार: ९५ KB
+                    </div>
+                    <a href="/assets/documents/शौचालय-असल्याबाबत-स्वयंघोषणापत्र.pdf" download class="download-btn mt-6">
+                        <i class="fas fa-download mr-3"></i> डाउनलोड करा
+                    </a>
+                </div>
+
+                <!-- 8 -->
+                <div class="form-card" data-category="declaration" data-search="विधवा असल्याबाबत स्वयंघोषणापत्र सामान्य">
+                    <div class="form-icon">
+                        <i class="fas fa-file-contract text-2xl text-[#51491E]"></i>
+                    </div>
+                    <div class="badge">स्वयंघोषणापत्र</div>
+                    <h3 class="font-bold text-lg mb-3 text-gray-800">
+                        विधवा असल्याबाबत स्वयंघोषणापत्र
+                    </h3>
+                    <p class="text-gray-600 mb-6 flex-grow">
+                        विधवा प्रमाणपत्र (सामान्य)
+                    </p>
+                    <div class="file-size">
+                        <i class="fas fa-hdd mr-2"></i> आकार: १२० KB
+                    </div>
+                    <a href="/assets/documents/हयात-असल्याबाबत-स्वयंघोषणापत्र.pdf" download class="download-btn mt-6">
+                        <i class="fas fa-download mr-3"></i> डाउनलोड करा
+                    </a>
+                </div>
+            </div>
+
+            <!-- No Results Message -->
+            <div id="noResults" class="text-center py-12 hidden">
+                <div class="bg-gray-50 rounded-2xl p-8 max-w-md mx-auto">
+                    <i class="fas fa-file-search text-5xl text-gray-400 mb-4"></i>
+                    <h3 class="text-xl font-bold text-gray-700 mb-2">फॉर्म सापडले नाही</h3>
+                    <p class="text-gray-600">तुमच्या शोधाशी जुळणारा फॉर्म सापडला नाही. कृपया वेगळे शब्द वापरून पहा.</p>
+                </div>
+            </div>
+
+            <!-- Footer Note -->
+            <div class="mt-12 pt-8 border-t border-gray-200 text-center">
+                <p class="text-gray-600">
+                    <i class="fas fa-info-circle text-[#6B6130] mr-2"></i>
+                    सर्व फॉर्म PDF स्वरूपात आहेत. डाउनलोड केल्यानंतर ते प्रिंट करून भरा.
+                </p>
+                <!-- <p class="text-gray-500 text-sm mt-2">
+                    अंतिम अद्ययावत: २ एप्रिल २०२४ | ग्रामपंचायत कार्यालय, महाराष्ट्र
+                </p> -->
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearch');
+        const formCards = document.querySelectorAll('.form-card');
+        const formsGrid = document.getElementById('formsGrid');
+        const noResults = document.getElementById('noResults');
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        
+        // Search function
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase().trim();
+            let visibleCards = 0;
+            
+            // Show/hide clear button
+            if (searchTerm.length > 0) {
+                clearSearchBtn.classList.remove('hidden');
+            } else {
+                clearSearchBtn.classList.add('hidden');
+            }
+            
+            // Filter cards based on search term
+            formCards.forEach(card => {
+                const searchData = card.getAttribute('data-search').toLowerCase();
+                
+                if (searchData.includes(searchTerm) || searchTerm.length === 0) {
+                    card.style.display = 'flex';
+                    visibleCards++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            // Show no results message if no cards visible
+            if (visibleCards === 0) {
+                noResults.classList.remove('hidden');
+                formsGrid.classList.add('hidden');
+            } else {
+                noResults.classList.add('hidden');
+                formsGrid.classList.remove('hidden');
+            }
+        });
+        
+        // Clear search
+        clearSearchBtn.addEventListener('click', function() {
+            searchInput.value = '';
+            searchInput.focus();
+            clearSearchBtn.classList.add('hidden');
+            
+            // Show all cards
+            formCards.forEach(card => {
+                card.style.display = 'flex';
+            });
+            
+            noResults.classList.add('hidden');
+            formsGrid.classList.remove('hidden');
+        });
+        
+        // Category filter
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Update active button
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const category = this.getAttribute('data-category');
+                let visibleCards = 0;
+                
+                // Filter cards based on category
+                formCards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    
+                    if (category === 'all' || cardCategory === category) {
+                        card.style.display = 'flex';
+                        visibleCards++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                
+                // Show no results message if no cards visible
+                if (visibleCards === 0) {
+                    noResults.classList.remove('hidden');
+                    formsGrid.classList.add('hidden');
+                } else {
+                    noResults.classList.add('hidden');
+                    formsGrid.classList.remove('hidden');
+                }
+                
+                // Clear search when category changes
+                searchInput.value = '';
+                clearSearchBtn.classList.add('hidden');
+            });
+        });
+        
+        // Add animation to download buttons
+        document.querySelectorAll('.download-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                // Add click animation
+                this.classList.add('animate-pulse-slow');
+                
+                // Simulate download completion after 1.5 seconds
+                setTimeout(() => {
+                    this.classList.remove('animate-pulse-slow');
+                    
+                    // Show a small notification (in a real app, this would track downloads)
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<i class="fas fa-check mr-3"></i> डाउनलोड पूर्ण';
+                    this.style.background = 'linear-gradient(to right, #10b981, #34d399)';
+                    
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                        this.style.background = 'linear-gradient(to right, #51491E, #6B6130)';
+                    }, 2000);
+                }, 1500);
+            });
+        });
+        
+        // Add keyboard shortcut for search (Ctrl+F)
+        document.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'f') {
+                e.preventDefault();
+                searchInput.focus();
+            }
+        });
+    </script>
+</body>
+</html>
