@@ -1,0 +1,2535 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Head</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Google Fonts for Devanagari -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+     <style>
+        /* ============================= */
+        /* BASE STYLES */
+        /* ============================= */
+        body {
+            background: linear-gradient(135deg, #FDF7EB 0%, #fefaf2 100%);
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            min-height: 100vh;
+        }
+
+        /* ============================= */
+        /* ROOT VARIABLES */
+        /* ============================= */
+        :root {
+            --primary-olive: #51491e;
+            --accent-orange: #e67e22;
+            --dark-cream: #f5eed9;
+            --light-olive: #6b6130;
+            --success-green: #10b981;
+        }
+
+        /* ============================= */
+        /* COMMON UTILITIES */
+        /* ============================= */
+        .text-olive {
+            color: var(--primary-olive);
+        }
+
+        .bg-olive {
+            background-color: var(--primary-olive);
+        }
+
+        .bg-orange-custom {
+            background-color: var(--accent-orange);
+        }
+
+        .bg-green-custom {
+            background-color: var(--success-green);
+        }
+
+        /* ============================= */
+        /* TOP HEADER */
+        /* ============================= */
+        .header-top {
+            background: linear-gradient(135deg, var(--primary-olive), #6b6130);
+            color: white;
+        }
+
+        .header-top a,
+        .header-top span {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .header-top a:hover {
+            color: #fff;
+        }
+
+        .header-top i {
+            color: var(--dark-cream);
+        }
+
+        /* ============================= */
+        /* STATUS INDICATOR */
+        /* ============================= */
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            background: var(--success-green);
+            border-radius: 50%;
+            margin-right: 6px;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        /* ============================= */
+        /* NAVIGATION */
+        /* ============================= */
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-item>a:hover {
+            color: var(--accent-orange);
+        }
+
+        /* ============================= */
+        /* DROPDOWN MENU (DESKTOP) */
+        /* ============================= */
+        .nav-item.group:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            display: block;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: -10px;
+            min-width: 300px;
+            background: #fff;
+            border-top: 3px solid var(--accent-orange);
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(15px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            padding: 14px 24px;
+            font-weight: 500;
+            color: #374151;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .dropdown-menu a:hover {
+            background: linear-gradient(to right, rgba(230, 126, 34, 0.05), rgba(230, 126, 34, 0.1));
+            padding-left: 30px;
+            color: var(--primary-olive);
+        }
+
+        .dropdown-menu a i {
+            margin-right: 12px;
+            color: var(--accent-orange);
+            width: 20px;
+        }
+
+        /* ============================= */
+        /* MOBILE MENU */
+        /* ============================= */
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.4s ease;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+            box-shadow: 20px 0 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .mobile-menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+            z-index: 49;
+        }
+
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ============================= */
+        /* FORM CARDS */
+        /* ============================= */
+        .form-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid rgba(229, 231, 235, 0.8);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .form-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(107, 97, 48, 0.12);
+        }
+
+        /* ============================= */
+        /* DOWNLOAD BUTTON */
+        /* ============================= */
+        .download-btn {
+            margin-top: auto;
+            background: linear-gradient(to right, #51491E, #6B6130);
+            color: #fff;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 600;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 0.3s;
+        }
+
+        .download-btn:hover {
+            background: linear-gradient(to right, #E67E22, #f97316);
+            transform: translateY(-2px);
+        }
+
+        /* ============================= */
+        /* CATEGORY FILTER */
+        /* ============================= */
+        .category-btn {
+            padding: 8px 20px;
+            border-radius: 20px;
+            background: #fff;
+            border: 1px solid #d1d5db;
+            transition: 0.2s;
+        }
+
+        .category-btn.active,
+        .category-btn:hover {
+            background: linear-gradient(to right, #51491E, #6B6130);
+            color: #fff;
+        }
+
+        /* ============================= */
+        /* ANIMATIONS (SINGLE SOURCE) */
+        /* ============================= */
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        /* ============================= */
+        /* ROOT VARIABLES (Header Uses) */
+        /* ============================= */
+        :root {
+            --primary-olive: #51491E;
+            --accent-orange: #E67E22;
+            --dark-cream: #F5EED9;
+            --light-olive: #6B6130;
+            --success-green: #10b981;
+        }
+
+        /* ============================= */
+        /* COMMON HEADER UTILITIES */
+        /* ============================= */
+        .text-olive {
+            color: var(--primary-olive);
+        }
+
+        .bg-olive {
+            background-color: var(--primary-olive);
+        }
+
+        .bg-orange-custom {
+            background-color: var(--accent-orange);
+        }
+
+        .bg-green-custom {
+            background-color: var(--success-green);
+        }
+
+        /* ============================= */
+        /* TOP HEADER BAR - ENHANCED */
+        /* ============================= */
+        .header-top {
+            background: linear-gradient(135deg, var(--primary-olive) 0%, #6b6130 100%);
+            border-bottom: none;
+            color: white;
+        }
+
+        .header-top a {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .header-top a:hover {
+            color: white;
+        }
+
+        .header-top i {
+            color: var(--dark-cream);
+        }
+
+        .header-top span {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Status Indicator */
+        .status-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            margin-right: 6px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        /* ============================= */
+        /* MAIN NAVIGATION - ENHANCED */
+        /* ============================= */
+        .nav-item {
+            position: relative;
+        }
+
+        /* Hover effect for all nav items */
+        .nav-item>a:hover {
+            color: var(--accent-orange);
+        }
+
+        /* ============================= */
+        /* DROPDOWN MENU (DESKTOP) - ENHANCED */
+        /* ============================= */
+        .nav-item.group:hover .dropdown-menu {
+            display: block;
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu {
+            display: none;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(15px);
+            position: absolute;
+            top: 100%;
+            left: -10px;
+            min-width: 300px;
+            background-color: #ffffff;
+            border-top: 3px solid var(--accent-orange);
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            padding: 14px 24px;
+            color: #374151;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .dropdown-menu a:hover {
+            background: linear-gradient(to right, rgba(230, 126, 34, 0.05), rgba(230, 126, 34, 0.1));
+            color: var(--primary-olive);
+            padding-left: 30px;
+        }
+
+        .dropdown-menu a:hover::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--accent-orange);
+            border-radius: 0 2px 2px 0;
+        }
+
+        .dropdown-menu a i {
+            margin-right: 12px;
+            color: var(--accent-orange);
+            width: 20px;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        /* Popular badge */
+        .popular-badge {
+            background: linear-gradient(135deg, var(--accent-orange), #e67e22);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            margin-left: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        /* ============================= */
+        /* MOBILE MENU - ENHANCED */
+        /* ============================= */
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+            box-shadow: 20px 0 40px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Overlay for mobile menu */
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 49;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ============================= */
+        /* MOBILE DROPDOWN STYLES - ENHANCED */
+        /* ============================= */
+        .mobile-dropdown {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            background: #ffffff;
+            border-radius: 10px;
+            margin: 8px 0;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .mobile-dropdown.open {
+            max-height: 1000px;
+        }
+
+        .mobile-dropdown a {
+            display: flex;
+            align-items: center;
+            padding: 14px 20px 14px 48px;
+            color: #4b5563;
+            text-decoration: none;
+            border-bottom: 1px solid #f3f4f6;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .mobile-dropdown a:hover {
+            background-color: #f9fafb;
+            color: var(--primary-olive);
+            padding-left: 52px;
+        }
+
+        .mobile-dropdown a:last-child {
+            border-bottom: none;
+        }
+
+        .mobile-dropdown a i {
+            margin-right: 12px;
+            color: var(--accent-orange);
+            width: 18px;
+            text-align: center;
+        }
+
+        .dropdown-toggle {
+            width: 100%;
+            text-align: left;
+            padding: 16px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            background: white;
+            border: 1px solid #e5e7eb;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #374151;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 8px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .dropdown-toggle:hover {
+            background: linear-gradient(to right, rgba(81, 73, 30, 0.05), rgba(81, 73, 30, 0.1));
+            border-color: var(--primary-olive);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(81, 73, 30, 0.1);
+        }
+
+        .dropdown-toggle.open {
+            background: linear-gradient(to right, rgba(230, 126, 34, 0.1), rgba(230, 126, 34, 0.05));
+            border-color: var(--accent-orange);
+            color: var(--primary-olive);
+        }
+
+        .dropdown-toggle i.fa-chevron-down {
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            font-size: 0.9rem;
+        }
+
+        .dropdown-toggle.open i.fa-chevron-down {
+            transform: rotate(180deg);
+            color: var(--accent-orange);
+        }
+
+        /* ============================= */
+        /* MOBILE MENU LINKS - ENHANCED */
+        /* ============================= */
+        .mobile-menu a:not(.dropdown-toggle) {
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            color: #374151;
+            padding: 16px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            background: white;
+            border: 1px solid #e5e7eb;
+            margin: 8px 0;
+            text-decoration: none;
+        }
+
+        .mobile-menu a:not(.dropdown-toggle):hover {
+            background: linear-gradient(to right, rgba(81, 73, 30, 0.05), rgba(81, 73, 30, 0.1));
+            border-color: var(--primary-olive);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(81, 73, 30, 0.1);
+        }
+
+        .mobile-menu a i {
+            color: var(--primary-olive);
+            margin-right: 16px;
+            width: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        /* ============================= */
+        /* BUTTONS IN HEADER - ENHANCED */
+        /* ============================= */
+        .complaint-btn {
+            background: linear-gradient(135deg, var(--accent-orange) 0%, #d35400 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            border: none;
+            box-shadow: 0 8px 20px rgba(230, 126, 34, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .complaint-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(230, 126, 34, 0.4);
+        }
+
+        .complaint-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .complaint-btn i {
+            margin-right: 8px;
+        }
+
+        /* ============================= */
+        /* ACTIVE NAVIGATION INDICATOR */
+        /* ============================= */
+        .nav-active {
+            color: var(--accent-orange) !important;
+            font-weight: 700;
+        }
+
+        .nav-active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(to right, var(--accent-orange), var(--primary-olive));
+            border-radius: 3px 3px 0 0;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 60%;
+            }
+        }
+
+        /* ============================= */
+        /* STICKY HEADER EFFECT */
+        /* ============================= */
+        .sticky-header {
+            animation: slideDown 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+            }
+
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================= */
+        /* NOTIFICATION BADGE */
+        /* ============================= */
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 10px;
+            min-width: 18px;
+            text-align: center;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-5px);
+            }
+
+            60% {
+                transform: translateY(-3px);
+            }
+        }
+
+        /* ============================= */
+        /* LOADING ANIMATION */
+        /* ============================= */
+        .loading-dots {
+            display: inline-flex;
+            gap: 4px;
+            margin-left: 8px;
+        }
+
+        .loading-dots span {
+            width: 6px;
+            height: 6px;
+            background: currentColor;
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+
+        .loading-dots span:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+
+        .loading-dots span:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+
+        /* ============================= */
+        /* RESPONSIVE BREAKPOINTS */
+        /* ============================= */
+        @media (max-width: 1024px) {
+            .desktop-nav {
+                display: none !important;
+            }
+
+            .mobile-menu-btn {
+                display: block !important;
+            }
+
+            .header-top {
+                display: none !important;
+            }
+
+            .complaint-btn.lg-only {
+                display: none !important;
+            }
+        }
+
+        @media (min-width: 1025px) {
+            .mobile-menu-btn {
+                display: none !important;
+            }
+
+            .complaint-btn.mobile-only {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .header-top .flex {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .header-top .space-x-4 {
+                justify-content: center;
+            }
+        }
+
+        /* ============================= */
+        /* ACCESSIBILITY ENHANCEMENTS */
+        /* ============================= */
+        .focus-visible:focus-visible {
+            outline: 2px solid var(--accent-orange);
+            outline-offset: 2px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* ============================= */
+        /* DARK MODE SUPPORT */
+        /* ============================= */
+        @media (prefers-color-scheme: dark) {
+            .dark\:bg-gray-900 {
+                background-color: #111827;
+            }
+
+            .dark\:text-white {
+                color: white;
+            }
+
+            .dark\:border-gray-800 {
+                border-color: #374151;
+            }
+        }
+    </style>
+    </style>
+</head>
+
+<body>
+
+    <!-- Top Header Bar -->
+    <header class="header-top hidden md:block" aria-label="Top information bar">
+        <div class="max-w-7xl mx-auto px-6 py-3 flex flex-col md:flex-row justify-between items-center text-sm">
+            <div class="flex flex-wrap gap-4 md:gap-6 mb-2 md:mb-0">
+                <span class="flex items-center">
+                    <i class="fas fa-envelope mr-2"></i>
+                    gpadachiwadi1819@gmail.com
+                </span>
+                <span class="flex items-center">
+                    <i class="fas fa-clock mr-2"></i>
+                    कार्यालयीन वेळ: सकाळी १० ते सायंकाळी ६:००
+                    <span class="status-indicator ml-2" title="कार्यालय सध्या उघडे आहे"></span>
+                </span>
+                <span class="flex items-center">
+                    <i class="fas fa-map-marker-alt mr-2"></i>
+                    नागपूर जिल्ह्यातील नरखेड तालुक
+                </span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span class="flex items-center font-medium">
+                    <i class="fas fa-phone mr-2"></i>
+                    +९१ ९६०७०४२८०६
+                </span>
+                <div class="flex space-x-3">
+                    <a href="https://www.facebook.com/profile.php?id=61584820430103"
+                        class="hover:text-white transition-colors" aria-label="Facebook">
+                        <i class="fab fa-facebook-f text-lg"></i>
+                    </a>
+                    <a href="https://www.instagram.com/gpbharsingi?igsh=MTEzZWZmaDl4ZWJrcQ=="
+                        class="hover:text-white transition-colors" aria-label="Instagram">
+                        <i class="fab fa-instagram text-lg"></i>
+                    </a>
+                    <!-- <a href="https://wa.me/919607042806" class="hover:text-white transition-colors" aria-label="WhatsApp">
+                        <i class="fab fa-whatsapp text-lg"></i>
+                    </a> -->
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50 px-4 md:px-6 py-3 flex justify-between items-center" id="mainNav">
+        <div class="flex items-center space-x-3 md:space-x-4">
+            <img src="/assets/logo-image/WhatsApp Image 2025-12-19 at 23.56.47.jpeg"
+                alt="ग्रामपंचायत भारसिंगी (सहजापूर) चिन्ह"
+                class="h-10 md:h-12 w-auto rounded-lg border-2 border-olive p-1">
+            <div class="hidden lg:block border-l pl-3 md:pl-4 border-gray-300">
+                <p class="text-sm md:text-base font-bold text-olive uppercase tracking-wide">
+                    ग्रामपंचायत भारसिंगी (सहजापूर)
+                </p>
+                <p class="text-xs text-gray-500 flex items-center">
+                    <i class="fas fa-map-pin mr-1"></i> नागपूर जिल्हा
+                    <span class="ml-2 px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">
+                        <!-- <i class="fas fa-check-circle mr-1"></i> सक्रिय -->
+                    </span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <ul class="hidden lg:flex space-x-1 xl:space-x-2 font-medium text-gray-700 desktop-nav"
+            aria-label="Main navigation">
+            <!-- Home -->
+            <li class="relative nav-item">
+                <a href="/home.html" class="hover:text-olive py-4 px-3 xl:px-4 flex items-center nav-link focus-visible"
+                    data-section="home" aria-current="page">
+                    <i class="fas fa-home mr-2"></i> मुख्यपृष्ठ
+                </a>
+            </li>
+
+            <!-- About Us - UPDATED -->
+            <li class="relative nav-item group">
+                <a href="/amchyavishai/index.html"
+                    class="hover:text-olive py-4 px-3 xl:px-4 flex items-center focus-visible" data-section="about"
+                    aria-haspopup="true" aria-expanded="false">
+                    <i class="fas fa-info-circle mr-2"></i> आमच्याविषयी
+                    <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                </a>
+                <div class="dropdown-menu" aria-label="आमच्याविषयी उप-मेनू">
+                    <a href="/amchyabaddal/index.html" class="focus-visible">
+                        <i class="fas fa-info-circle"></i> आमच्याबद्दल
+                    </a>
+                    <a href="/padhadhikari/index.html" class="focus-visible">
+                        <i class="fas fa-user-tie"></i> अधिकारी/पदाधिकारी
+                    </a>
+                    <a href="/" class="focus-visible">
+                        <i class="fas fa-users-cog"></i> कार्यकारी मंडळ व समित्या
+                    </a>
+                    <a href="/photo_gallery/index.html" class="focus-visible">
+                        <i class="fas fa-images"></i> फोटो गॅलरी
+                    </a>
+                    <a href="/govet_schemes/index.html" class="focus-visible">
+                        <i class="fas fa-list-alt"></i> शासकीय योजना
+                    </a>
+                </div>
+            </li>
+
+            <!-- Administration -->
+            <li class="relative nav-item group">
+                <a href="#" class="hover:text-olive py-4 px-3 xl:px-4 flex items-center focus-visible"
+                    aria-haspopup="true" aria-expanded="false">
+                    <i class="fas fa-university mr-2"></i> प्रशासन
+                    <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                </a>
+                <div class="dropdown-menu" aria-label="प्रशासन उप-मेनू">
+                    <a href="/management_team/index.html" class="focus-visible">
+                        <i class="fas fa-users-cog"></i> व्यवस्थापन समिती
+                    </a>
+                    <a href="/padhadhikari/index.html" class="focus-visible">
+                        <i class="fas fa-user-tie"></i> पदाधिकारी
+                    </a>
+                    <a href="/organizational-structure.html" class="focus-visible">
+                        <i class="fas fa-sitemap"></i> संघटनात्मक रचना
+                    </a>
+                </div>
+            </li>
+
+            <!-- Services - UPDATED WITH SUB-OPTIONS -->
+            <li class="relative nav-item group">
+                <a href="#services" class="hover:text-olive py-4 px-3 xl:px-4 flex items-center focus-visible"
+                    aria-haspopup="true" aria-expanded="false">
+                    <i class="fas fa-hands-helping mr-2"></i> सेवा
+                    <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                    <span class="notification-badge">5</span>
+                </a>
+                <div class="dropdown-menu" style="min-width: 350px;" aria-label="सेवा उप-मेनू">
+                    <div class="px-4 py-3 border-b border-gray-100">
+                        <p class="text-sm font-semibold text-olive">सर्व सेवा</p>
+                        <p class="text-xs text-gray-500">ऑनलाईन सेवा आणि सुविधा</p>
+                    </div>
+                    <!-- Certificate Services -->
+                    <!-- <div class="px-4 py-2 mt-2">
+                        <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">प्रमाणपत्र सेवा</p>
+                    </div> -->
+                    <!-- <a href="/form/index.html#birth-certificate" class="focus-visible">
+                        <i class="fas fa-baby"></i> जन्म दाखला
+                    </a>
+                    <a href="/form/index.html#death-certificate" class="focus-visible">
+                        <i class="fas fa-cross"></i> मृत्यू दाखला
+                    </a>
+                    <a href="/form/index.html#income-certificate" class="focus-visible">
+                        <i class="fas fa-file-invoice-dollar"></i> उत्पन्न दाखला
+                    </a>
+                    <a href="/form/index.html#domicile-certificate" class="focus-visible">
+                        <i class="fas fa-house-user"></i> मूळ निवासी दाखला
+                    </a>
+                    <a href="/form/index.html#caste-certificate" class="focus-visible">
+                        <i class="fas fa-users"></i> जाती दाखला
+                    </a> -->
+
+                    <!-- Online Services -->
+                    <div class="px-4 py-2 mt-2">
+                        <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">ऑनलाईन सेवा</p>
+                    </div>
+                    <a href="/complaint/index.html" class="focus-visible">
+                        <i class="fas fa-comment-medical"></i> तक्रार नोंदवा
+                        <span class="popular-badge">नवीन</span>
+                    </a>
+                    <a href="/appointemnet/index.html" class="focus-visible">
+                        <i class="fas fa-calendar-check"></i> अपॉइंटमेंट बुक करा
+                    </a>
+                    <!-- <a href="/online-payment.html" class="focus-visible">
+                        <i class="fas fa-credit-card"></i> ऑनलाईन पेमेंट
+                    </a> -->
+                    <a href="/form/index.html" class="focus-visible">
+                        <i class="fas fa-download"></i> फॉर्म डाउनलोड
+                    </a>
+                    <a href="/important_links/index.html" class="focus-visible">
+                        <i class="fas fa-link"></i> जनसुविधा लिंक्स
+                    </a>
+                </div>
+            </li>
+
+            <!-- Schemes - UPDATED WITH SUB-OPTIONS -->
+            <li class="relative nav-item group">
+                <a href="/govet_schemes/index.html"
+                    class="hover:text-olive py-4 px-3 xl:px-4 flex items-center focus-visible" aria-haspopup="true"
+                    aria-expanded="false">
+                    <i class="fas fa-list-alt mr-2"></i> योजना
+                    <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                </a>
+                <div class="dropdown-menu" style="min-width: 320px;" aria-label="योजना उप-मेनू">
+                    <div class="px-4 py-3 border-b border-gray-100">
+                        <p class="text-sm font-semibold text-olive">सर्व सरकारी योजना</p>
+                        <p class="text-xs text-gray-500">लाभार्थी माहिती आणि अर्ज</p>
+                    </div>
+
+                    <!-- Health Schemes -->
+                    <div class="px-4 py-2 mt-2">
+                        <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">आरोग्य योजना</p>
+                    </div>
+                    <a href="/govet_schemes/index.html#ayushman" class="focus-visible">
+                        <i class="fas fa-heartbeat"></i> आयुष्मान भारत योजना
+                        <span class="popular-badge">लोकप्रिय</span>
+                    </a>
+
+                    <!-- Women & Child Schemes -->
+                    <div class="px-4 py-2 mt-2">
+                        <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">महिला व बालकल्याण</p>
+                    </div>
+                    <a href="/govet_schemes/index.html#ladki" class="focus-visible">
+                        <i class="fas fa-heart"></i> लाडकी बहीण योजना
+                    </a>
+                    <a href="/govet_schemes/index.html#matru" class="focus-visible">
+                        <i class="fas fa-baby"></i> प्रधानमंत्री मातृ वंदना योजना
+                    </a>
+
+                    <!-- Infrastructure Schemes -->
+                    <div class="px-4 py-2 mt-2">
+                        <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">पायाभूत सुविधा</p>
+                    </div>
+                    <a href="/govet_schemes/index.html#swachh" class="focus-visible">
+                        <i class="fas fa-broom"></i> स्वच्छ भारत मिशन
+                    </a>
+                    <a href="/govet_schemes/index.html#jaljeevan" class="focus-visible">
+                        <i class="fas fa-tint"></i> जलजीवन मिशन
+                    </a>
+
+                    <!-- Housing Schemes -->
+                    <div class="px-4 py-2 mt-2">
+                        <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">आवास योजना</p>
+                    </div>
+                    <a href="/govet_schemes/index.html#ramai" class="focus-visible">
+                        <i class="fas fa-home"></i> रमाई आवास योजना
+                    </a>
+                    <a href="/govet_schemes/index.html#shabari" class="focus-visible">
+                        <i class="fas fa-house-user"></i> शबरी आवास योजना
+                    </a>
+
+                    <!-- Financial Schemes -->
+                    <div class="px-4 py-2 mt-2">
+                        <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">आर्थिक योजना</p>
+                    </div>
+                    <a href="/govet_schemes/index.html#pesa" class="focus-visible">
+                        <i class="fas fa-leaf"></i> पेसा ५% अबंध निधी योजना
+                    </a>
+                    <a href="/govet_schemes/index.html#finance" class="focus-visible">
+                        <i class="fas fa-coins"></i> १५वा वित्त आयोग
+                    </a>
+                </div>
+            </li>
+
+            <!-- Help Center -->
+            <li class="relative nav-item">
+                <a href="/help_center/index.html"
+                    class="hover:text-olive py-4 px-3 xl:px-4 flex items-center nav-link focus-visible"
+                    data-section="help">
+                    <i class="fas fa-headset mr-2"></i> हेल्प सेंटर
+                </a>
+            </li>
+
+            <!-- Contact -->
+            <li class="relative nav-item">
+                <a href="/contact/index.html"
+                    class="hover:text-olive py-4 px-3 xl:px-4 flex items-center nav-link focus-visible"
+                    data-section="contact">
+                    <i class="fas fa-address-book mr-2"></i> संपर्क
+                </a>
+            </li>
+        </ul>
+
+        <div class="flex items-center space-x-3 md:space-x-4">
+            <button class="complaint-btn lg-only hidden lg:block">
+                <a href="/complaint/index.html">
+                    <i class="fas fa-comment-medical mr-2"></i> तक्रार नोंदवा
+                </a>
+            </button>
+
+            <!-- Quick Action Buttons -->
+            <div class="hidden lg:flex items-center space-x-2">
+                <a href="/appointemnet/index.html"
+                    class="bg-olive text-white p-2 rounded-lg hover:bg-opacity-90 transition-colors focus-visible"
+                    aria-label="अपॉइंटमेंट बुक करा" title="अपॉइंटमेंट बुक करा">
+                    <i class="fas fa-calendar-alt"></i>
+                </a>
+                <a href="/important_links/index.html"
+                    class="bg-blue-600 text-white p-2 rounded-lg hover:bg-blue-700 transition-colors focus-visible"
+                    aria-label="उपयुक्त लिंक्स" title="उपयुक्त लिंक्स">
+                    <i class="fas fa-external-link-alt"></i>
+                </a>
+            </div>
+
+            <button id="mobileMenuBtn"
+                class="text-2xl text-olive focus:outline-none mobile-menu-btn focus-visible p-2 rounded-lg hover:bg-gray-100"
+                aria-label="मोबाईल मेनू उघडा" aria-expanded="false" aria-controls="mobileMenu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileMenuOverlay" class="mobile-menu-overlay" aria-hidden="true"></div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu"
+        class="mobile-menu fixed inset-y-0 left-0 z-50 bg-white w-80 max-w-full shadow-2xl p-6 overflow-y-auto"
+        aria-label="मोबाईल नेव्हिगेशन मेनू" aria-hidden="true" role="dialog">
+        <div class="flex justify-between items-center mb-8">
+            <div class="flex items-center space-x-3">
+                <img src="/assets/logo-image/WhatsApp Image 2025-12-19 at 23.56.47.jpeg" alt="Logo"
+                    class="h-10 w-auto rounded-lg border-2 border-olive p-1">
+                <div>
+                    <p class="font-bold text-olive">भारसिंगी (सहजापूर) ग्रामपंचायत</p>
+                    <p class="text-xs text-gray-500 flex items-center">
+                        <i class="fas fa-map-marker-alt mr-1"></i> नागपूर जिल्हा
+                    </p>
+                </div>
+            </div>
+            <button id="closeMobileMenu"
+                class="text-2xl text-gray-500 hover:text-gray-700 focus:outline-none focus-visible p-2 rounded-lg"
+                aria-label="मेनू बंद करा">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <!-- Search in Mobile Menu -->
+        <div class="mb-6">
+            <div class="relative">
+                <input type="search" placeholder="सेवा शोधा..."
+                    class="w-full px-4 py-3 pl-10 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-olive focus:border-transparent">
+                <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+            </div>
+        </div>
+
+        <ul class="space-y-1" role="menubar">
+            <li role="none">
+                <a href="/home.html" class="focus-visible" role="menuitem" aria-current="page">
+                    <i class="fas fa-home"></i> मुख्यपृष्ठ
+                </a>
+            </li>
+
+            <!-- About Us Mobile Dropdown - UPDATED -->
+            <li role="none">
+                <button class="dropdown-toggle focus-visible" role="menuitem" aria-expanded="false"
+                    aria-controls="about-dropdown">
+                    <div class="flex items-center">
+                        <i class="fas fa-info-circle"></i> आमच्याविषयी
+                    </div>
+                    <i class="fas fa-chevron-down text-xs"></i>
+                </button>
+                <div id="about-dropdown" class="mobile-dropdown" role="menu">
+                    <a href="/amchyabaddal/index.html" class="focus-visible" role="menuitem">
+                        <i class="fas fa-info-circle"></i> आमच्याबद्दल
+                    </a>
+                    <a href="/padhadhikari/index.html" class="focus-visible" role="menuitem">
+                        <i class="fas fa-user-tie"></i> अधिकारी/पदाधिकारी
+                    </a>
+                    <a href="/samitya/index.html" class="focus-visible" role="menuitem">
+                        <i class="fas fa-users-cog"></i> कार्यकारी मंडळ व समित्या
+                    </a>
+                    <a href="/photo_gallery/index.html" class="focus-visible" role="menuitem">
+                        <i class="fas fa-images"></i> फोटो गॅलरी
+                    </a>
+                    <a href="/govet_schemes/index.html" class="focus-visible" role="menuitem">
+                        <i class="fas fa-list-alt"></i> शासकीय योजना
+                    </a>
+                </div>
+            </li>
+
+            <!-- Administration Mobile Dropdown -->
+            <li role="none">
+                <button class="dropdown-toggle focus-visible" role="menuitem" aria-expanded="false"
+                    aria-controls="admin-dropdown">
+                    <div class="flex items-center">
+                        <i class="fas fa-university"></i> प्रशासन
+                    </div>
+                    <i class="fas fa-chevron-down text-xs"></i>
+                </button>
+                <div id="admin-dropdown" class="mobile-dropdown" role="menu">
+                    <a href="/management_team/index.html" class="focus-visible" role="menuitem">
+                        <i class="fas fa-users-cog"></i> व्यवस्थापन समिती
+                    </a>
+                    <a href="/padhadhikari/index.html" class="focus-visible" role="menuitem">
+                        <i class="fas fa-user-tie"></i> पदाधिकारी
+                    </a>
+                    <a href="/organizational-structure.html" class="focus-visible" role="menuitem">
+                        <i class="fas fa-sitemap"></i> संघटनात्मक रचना
+                    </a>
+                </div>
+            </li>
+
+            <!-- Services Mobile Dropdown - UPDATED -->
+            <li role="none">
+                <button class="dropdown-toggle focus-visible" role="menuitem" aria-expanded="false"
+                    aria-controls="services-dropdown">
+                    <div class="flex items-center">
+                        <i class="fas fa-hands-helping"></i> सेवा
+                        <span class="notification-badge">5</span>
+                    </div>
+                    <i class="fas fa-chevron-down text-xs"></i>
+                </button>
+                <div id="services-dropdown" class="mobile-dropdown" role="menu">
+                    <!-- <div class="px-4 py-2 border-b border-gray-100">
+                        <p class="text-xs font-semibold text-olive">प्रमाणपत्र सेवा</p>
+                    </div>
+                    <a href="/form/index.html#birth-certificate" class="focus-visible" role="menuitem">
+                        <i class="fas fa-baby"></i> जन्म दाखला
+                    </a>
+                    <a href="/form/index.html#death-certificate" class="focus-visible" role="menuitem">
+                        <i class="fas fa-cross"></i> मृत्यू दाखला
+                    </a>
+                    <a href="/form/index.html#income-certificate" class="focus-visible" role="menuitem">
+                        <i class="fas fa-file-invoice-dollar"></i> उत्पन्न दाखला
+                    </a>
+                    <a href="/form/index.html#domicile-certificate" class="focus-visible" role="menuitem">
+                        <i class="fas fa-house-user"></i> मूळ निवासी दाखला
+                    </a>
+                    <a href="/form/index.html#caste-certificate" class="focus-visible" role="menuitem">
+                        <i class="fas fa-users"></i> जाती दाखला
+                    </a> -->
+
+                    <div class="px-4 py-2 border-b border-gray-100 mt-2">
+                        <p class="text-xs font-semibold text-olive">ऑनलाईन सेवा</p>
+                    </div>
+                    <a href="/complaint/index.html" class="focus-visible" role="menuitem">
+                        <i class="fas fa-comment-medical"></i> तक्रार नोंदवा
+                    </a>
+                    <a href="/appointemnet/index.html" class="focus-visible" role="menuitem">
+                        <i class="fas fa-calendar-check"></i> अपॉइंटमेंट बुक करा
+                    </a>
+                    <!-- <a href="/online-payment.html" class="focus-visible" role="menuitem">
+                        <i class="fas fa-credit-card"></i> ऑनलाईन पेमेंट
+                    </a> -->
+                    <a href="/form/index.html" class="focus-visible" role="menuitem">
+                        <i class="fas fa-download"></i> फॉर्म डाउनलोड
+                    </a>
+                    <a href="/important_links/index.html" class="focus-visible" role="menuitem">
+                        <i class="fas fa-link"></i> जनसुविधा लिंक्स
+                    </a>
+                </div>
+            </li>
+
+            <!-- Schemes Mobile Dropdown - UPDATED -->
+            <li role="none">
+                <button class="dropdown-toggle focus-visible" role="menuitem" aria-expanded="false"
+                    aria-controls="schemes-dropdown">
+                    <div class="flex items-center">
+                        <i class="fas fa-list-alt"></i> योजना
+                    </div>
+                    <i class="fas fa-chevron-down text-xs"></i>
+                </button>
+                <div id="schemes-dropdown" class="mobile-dropdown" role="menu">
+                    <div class="px-4 py-2 border-b border-gray-100">
+                        <p class="text-xs font-semibold text-olive">आरोग्य योजना</p>
+                    </div>
+                    <a href="/govet_schemes/index.html#ayushman" class="focus-visible" role="menuitem">
+                        <i class="fas fa-heartbeat"></i> आयुष्मान भारत
+                    </a>
+
+                    <div class="px-4 py-2 border-b border-gray-100 mt-2">
+                        <p class="text-xs font-semibold text-olive">महिला व बालकल्याण</p>
+                    </div>
+                    <a href="/govet_schemes/index.html#ladki" class="focus-visible" role="menuitem">
+                        <i class="fas fa-heart"></i> लाडकी बहीण
+                    </a>
+                    <a href="/govet_schemes/index.html#matru" class="focus-visible" role="menuitem">
+                        <i class="fas fa-baby"></i> मातृ वंदना
+                    </a>
+
+                    <div class="px-4 py-2 border-b border-gray-100 mt-2">
+                        <p class="text-xs font-semibold text-olive">पायाभूत सुविधा</p>
+                    </div>
+                    <a href="/govet_schemes/index.html#swachh" class="focus-visible" role="menuitem">
+                        <i class="fas fa-broom"></i> स्वच्छ भारत
+                    </a>
+                    <a href="/govet_schemes/index.html#jaljeevan" class="focus-visible" role="menuitem">
+                        <i class="fas fa-tint"></i> जलजीवन
+                    </a>
+
+                    <div class="px-4 py-2 border-b border-gray-100 mt-2">
+                        <p class="text-xs font-semibold text-olive">आवास योजना</p>
+                    </div>
+                    <a href="/govet_schemes/index.html#ramai" class="focus-visible" role="menuitem">
+                        <i class="fas fa-home"></i> रमाई आवास
+                    </a>
+                    <a href="/govet_schemes/index.html#shabari" class="focus-visible" role="menuitem">
+                        <i class="fas fa-house-user"></i> शबरी आवास
+                    </a>
+
+                    <div class="px-4 py-2 border-b border-gray-100 mt-2">
+                        <p class="text-xs font-semibold text-olive">आर्थिक योजना</p>
+                    </div>
+                    <a href="/govet_schemes/index.html#pesa" class="focus-visible" role="menuitem">
+                        <i class="fas fa-leaf"></i> पेसा निधी
+                    </a>
+                    <a href="/govet_schemes/index.html#finance" class="focus-visible" role="menuitem">
+                        <i class="fas fa-coins"></i> वित्त आयोग
+                    </a>
+                </div>
+            </li>
+
+            <!-- Help Center -->
+            <li role="none">
+                <a href="/help_center/index.html" class="focus-visible" role="menuitem">
+                    <i class="fas fa-headset"></i> हेल्प सेंटर
+                </a>
+            </li>
+
+            <!-- Contact -->
+            <li role="none">
+                <a href="/contact/index.html" class="focus-visible" role="menuitem">
+                    <i class="fas fa-address-book"></i> संपर्क
+                </a>
+            </li>
+
+            <!-- Facilities -->
+            <li role="none">
+                <a href="/facilities/index.html" class="focus-visible" role="menuitem">
+                    <i class="fas fa-city"></i> सुविधा
+                </a>
+            </li>
+
+            <!-- Gallery -->
+            <li role="none">
+                <a href="/photo_gallery/index.html" class="focus-visible" role="menuitem">
+                    <i class="fas fa-images"></i> गॅलरी
+                </a>
+            </li>
+
+            <!-- Quick Downloads -->
+            <li role="none">
+                <a href="/documents/index.html" class="focus-visible" role="menuitem">
+                    <i class="fas fa-file-pdf"></i> दस्तऐवज
+                </a>
+            </li>
+        </ul>
+
+        <!-- Quick Action Buttons -->
+        <div class="mt-8 pt-8 border-t border-gray-200">
+            <h4 class="font-bold text-olive mb-4 text-lg">द्रुत क्रिया</h4>
+            <div class="grid grid-cols-2 gap-3">
+                <a href="/complaint/index.html"
+                    class="text-center bg-orange-custom text-white hover:bg-opacity-90 py-3 rounded-lg text-sm font-medium flex items-center justify-center gap-2 focus-visible">
+                    <i class="fas fa-comment-medical"></i> तक्रार नोंदवा
+                </a>
+                <a href="/appointemnet/index.html"
+                    class="text-center bg-olive text-white hover:bg-opacity-90 py-3 rounded-lg text-sm font-medium flex items-center justify-center gap-2 focus-visible">
+                    <i class="fas fa-calendar-check"></i> अपॉइंटमेंट
+                </a>
+                <a href="/form/index.html"
+                    class="text-center bg-blue-600 text-white hover:bg-blue-700 py-3 rounded-lg text-sm font-medium flex items-center justify-center gap-2 focus-visible">
+                    <i class="fas fa-file-certificate"></i> प्रमाणपत्रे
+                </a>
+                <a href="/online-payment.html"
+                    class="text-center bg-green-custom text-white hover:bg-opacity-90 py-3 rounded-lg text-sm font-medium flex items-center justify-center gap-2 focus-visible">
+                    <i class="fas fa-credit-card"></i> पेमेंट करा
+                </a>
+            </div>
+        </div>
+
+        <!-- Contact Info in Mobile Menu -->
+        <div class="mt-8 pt-8 border-t border-gray-200">
+            <h4 class="font-bold text-olive mb-4 text-lg">संपर्क माहिती</h4>
+            <div class="space-y-4">
+                <div class="flex items-center text-gray-700 bg-gray-50 p-3 rounded-lg">
+                    <i class="fas fa-envelope text-olive mr-3 w-5"></i>
+                    <div>
+                        <p class="text-sm font-medium">ईमेल</p>
+                        <p class="text-sm">gpadachiwadi1819@gmail.com</p>
+                    </div>
+                </div>
+                <div class="flex items-center text-gray-700 bg-gray-50 p-3 rounded-lg">
+                    <i class="fas fa-phone text-olive mr-3 w-5"></i>
+                    <div>
+                        <p class="text-sm font-medium">दूरध्वनी</p>
+                        <p class="text-sm">+९१ ९६०७०४२८०६</p>
+                    </div>
+                </div>
+                <div class="flex items-center text-gray-700 bg-gray-50 p-3 rounded-lg">
+                    <i class="fas fa-clock text-olive mr-3 w-5"></i>
+                    <div>
+                        <p class="text-sm font-medium">कार्यालयीन वेळ</p>
+                        <p class="text-sm">सकाळी १० ते सायंकाळी ६:००</p>
+                    </div>
+                </div>
+                <div class="flex justify-center space-x-4 mt-4">
+                    <a href="https://www.facebook.com/profile.php?id=61584820430103"
+                        class="text-gray-500 hover:text-blue-600 transition-colors text-xl focus-visible p-2 rounded-full hover:bg-blue-50"
+                        aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://www.instagram.com/gpbharsingi?igsh=MTEzZWZmaDl4ZWJrcQ=="
+                        class="text-gray-500 hover:text-pink-600 transition-colors text-xl focus-visible p-2 rounded-full hover:bg-pink-50"
+                        aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://wa.me/919607042806"
+                        class="text-gray-500 hover:text-green-600 transition-colors text-xl focus-visible p-2 rounded-full hover:bg-green-50"
+                        aria-label="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer in Mobile Menu -->
+        <div class="mt-8 pt-8 border-t border-gray-200 text-center">
+            <p class="text-xs text-gray-500">© 2024 ग्रामपंचायत भारसिंगी (सहजापूर)</p>
+            <p class="text-xs text-gray-400 mt-1">सर्व हक्क राखीव</p>
+        </div>
+    </div>
+
+
+     <!-- Decorative background elements -->
+    <div class="absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-[#51491E]/5 to-transparent -z-10"></div>
+    <div class="absolute bottom-0 right-0 w-64 h-64 bg-gradient-to-tl from-[#6B6130]/5 to-transparent -z-10"></div>
+
+    <section class="py-12 md:py-16">
+        <div class="max-w-7xl mx-auto px-4">
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <div
+                    class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-[#51491E]/10 to-[#6B6130]/10 mb-6">
+                    <i class="fas fa-file-download text-3xl text-[#6B6130]"></i>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-bold mb-4 header-gradient">
+                    📄 आवश्यक फॉर्म डाउनलोड
+                </h1>
+                <p class="text-gray-600 text-lg max-w-3xl mx-auto">
+                    ग्रामपंचायत संबंधित सर्व फॉर्म PDF स्वरूपात डाउनलोड करा. एकूण <span
+                        class="font-bold text-[#51491E]">८ फॉर्म</span> उपलब्ध आहेत.
+                </p>
+            </div>
+
+            <!-- Stats and Search -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div class="stats-card">
+                    <div class="flex items-center">
+                        <div class="bg-orange-100 p-3 rounded-lg mr-4">
+                            <i class="fas fa-file-alt text-orange-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-gray-500 text-sm">एकूण फॉर्म</p>
+                            <p class="text-2xl font-bold text-gray-800">८</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-card">
+                    <div class="flex items-center">
+                        <div class="bg-green-100 p-3 rounded-lg mr-4">
+                            <i class="fas fa-download text-green-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-gray-500 text-sm">डाउनलोड केले</p>
+                            <p class="text-2xl font-bold text-gray-800">१२४७</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- <div class="stats-card">
+                    <div class="flex items-center">
+                        <div class="bg-blue-100 p-3 rounded-lg mr-4">
+                            <i class="fas fa-clock text-blue-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <!-- <p class="text-gray-500 text-sm">अद्ययावत</p> -->
+                <!-- <p class="text-2xl font-bold text-gray-800">२ एप्रिल २०२४</p> -->
+            </div>
+        </div>
+        </div> -->
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-container">
+            <div class="relative">
+                <input type="text" id="searchInput" placeholder="फॉर्म शोधा (उदा. विधवा, कुटुंब, शौचालय...)"
+                    class="w-full p-4 pl-14 rounded-2xl border border-gray-300 focus:border-[#6B6130] focus:ring-2 focus:ring-[#6B6130]/20 shadow-sm outline-none transition-all">
+                <div class="absolute left-5 top-1/2 transform -translate-y-1/2">
+                    <i class="fas fa-search text-gray-400"></i>
+                </div>
+                <div class="absolute right-5 top-1/2 transform -translate-y-1/2">
+                    <button id="clearSearch" class="text-gray-400 hover:text-gray-600 hidden">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <p class="text-gray-500 text-sm mt-2 text-center">
+                टंकशब्द लिहून फॉर्म शोधा किंवा खाली दिलेल्या फॉर्म पसंत करा
+            </p>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="category-filter">
+            <button class="category-btn active" data-category="all">सर्व फॉर्म</button>
+            <button class="category-btn" data-category="declaration">स्वयंघोषणापत्र</button>
+            <button class="category-btn" data-category="certificate">प्रमाणपत्र</button>
+            <button class="category-btn" data-category="utility">उपयुक्तता</button>
+        </div>
+
+        <!-- Forms Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="formsGrid">
+            <!-- Form cards will be dynamically filtered -->
+
+            <!-- 1 -->
+            <div class="form-card" data-category="declaration"
+                data-search="कोणत्याही योजनेचा लाभ न घेतल्याचे स्वयंघोषणापत्र">
+                <div class="form-icon">
+                    <i class="fas fa-file-signature text-2xl text-[#51491E]"></i>
+                </div>
+                <div class="badge">स्वयंघोषणापत्र</div>
+                <h3 class="font-bold text-lg mb-3 text-gray-800">
+                    कोणत्याही योजनेचा लाभ न घेतल्याचे स्वयंघोषणापत्र
+                </h3>
+                <p class="text-gray-600 mb-6 flex-grow">
+                    कोणत्याही योजनेचा लाभ न घेतल्याचे स्वयंघोषणापत्र
+                </p>
+                <div class="file-size">
+                    <i class="fas fa-hdd mr-2"></i> आकार: १२५ KB
+                </div>
+                <a href="/assets/documents/कोणत्याही-योजनेचा-लाभ-न-घेतल्याचे-स्वयंघोषणापत्र.pdf" download
+                    class="download-btn mt-6">
+                    <i class="fas fa-download mr-3"></i> डाउनलोड करा
+                </a>
+            </div>
+
+            <!-- 2 -->
+            <div class="form-card" data-category="declaration" data-search="परिवार असल्याबाबत स्वयंघोषणापत्र कुटुंब">
+                <div class="form-icon">
+                    <i class="fas fa-users text-2xl text-[#51491E]"></i>
+                </div>
+                <div class="badge">स्वयंघोषणापत्र</div>
+                <h3 class="font-bold text-lg mb-3 text-gray-800">
+                    परिवार असल्याबाबत स्वयंघोषणापत्र
+                </h3>
+                <p class="text-gray-600 mb-6 flex-grow">
+                    कुटुंब असल्याचे प्रमाणपत्र
+                </p>
+                <div class="file-size">
+                    <i class="fas fa-hdd mr-2"></i> आकार: ११० KB
+                </div>
+                <a href="/assets/documents/कोणत्याही-योजनेचा-लाभ-न-घेतल्याचे-स्वयंघोषणापत्र.pdf" download
+                    class="download-btn mt-6">
+                    <i class="fas fa-download mr-3"></i> डाउनलोड करा
+                </a>
+            </div>
+
+            <!-- 3 -->
+            <div class="form-card" data-category="certificate" data-search="रहिवासी दाखला स्वयंघोषणापत्र स्थानिक">
+                <div class="form-icon">
+                    <i class="fas fa-home text-2xl text-[#51491E]"></i>
+                </div>
+                <div class="badge">प्रमाणपत्र</div>
+                <h3 class="font-bold text-lg mb-3 text-gray-800">
+                    रहिवासी दाखला स्वयंघोषणापत्र
+                </h3>
+                <p class="text-gray-600 mb-6 flex-grow">
+                    स्थानिक रहिवासी असल्याचे प्रमाणपत्र
+                </p>
+                <div class="file-size">
+                    <i class="fas fa-hdd mr-2"></i> आकार: ९८ KB
+                </div>
+                <a href="/assets/documents/रहिवाशी_दाखला_स्व_घोषणापत्र.pdf" download class="download-btn mt-6">
+                    <i class="fas fa-download mr-3"></i> डाउनलोड करा
+                </a>
+            </div>
+
+            <!-- 4 -->
+            <div class="form-card" data-category="declaration" data-search="विधवा असल्याबाबत स्वयंघोषणापत्र आवृत्ती १">
+                <div class="form-icon">
+                    <i class="fas fa-female text-2xl text-[#51491E]"></i>
+                </div>
+                <div class="badge">स्वयंघोषणापत्र</div>
+                <h3 class="font-bold text-lg mb-3 text-gray-800">
+                    विधवा असल्याबाबत स्वयंघोषणापत्र (आवृत्ती 1)
+                </h3>
+                <p class="text-gray-600 mb-6 flex-grow">
+                    विधवा प्रमाणपत्र (आवृत्ती 1)
+                </p>
+                <div class="file-size">
+                    <i class="fas fa-hdd mr-2"></i> आकार: १३५ KB
+                </div>
+                <a href="/assets/documents/विधवा-असल्याबाबत-स्वयंघोषणापत्र-1.pdf" download class="download-btn mt-6">
+                    <i class="fas fa-download mr-3"></i> डाउनलोड करा
+                </a>
+            </div>
+
+            <!-- 5 -->
+            <div class="form-card" data-category="declaration" data-search="विभक्त कुटुंब असल्यास स्वयंघोषणापत्र">
+                <div class="form-icon">
+                    <i class="fas fa-user-friends text-2xl text-[#51491E]"></i>
+                </div>
+                <div class="badge">स्वयंघोषणापत्र</div>
+                <h3 class="font-bold text-lg mb-3 text-gray-800">
+                    विभक्त-कुटुंब-असल्यास-स्वयंघोषणापत्र
+                </h3>
+                <p class="text-gray-600 mb-6 flex-grow">
+                    विभक्त-कुटुंब-असल्यास-स्वयंघोषणापत्र
+                </p>
+                <div class="file-size">
+                    <i class="fas fa-hdd mr-2"></i> आकार: १०५ KB
+                </div>
+                <a href="/assets/documents/विभक्त-कुटुंब-असल्यास-स्वयंघोषणापत्र.pdf" download class="download-btn mt-6">
+                    <i class="fas fa-download mr-3"></i> डाउनलोड करा
+                </a>
+            </div>
+
+            <!-- 6 -->
+            <div class="form-card" data-category="utility" data-search="विज जोडणी स्वयंघोषणापत्र वीज">
+                <div class="form-icon">
+                    <i class="fas fa-bolt text-2xl text-[#51491E]"></i>
+                </div>
+                <div class="badge">उपयुक्तता</div>
+                <h3 class="font-bold text-lg mb-3 text-gray-800">
+                    विज जोडणी स्वयंघोषणापत्र
+                </h3>
+                <p class="text-gray-600 mb-6 flex-grow">
+                    वीज जोडणीसाठी आवश्यक स्वयंघोषणा
+                </p>
+                <div class="file-size">
+                    <i class="fas fa-hdd mr-2"></i> आकार: १५० KB
+                </div>
+                <a href="/assets/documents/वीज-जोडणी-स्वयंघोषणापत्र.pdf" download class="download-btn mt-6">
+                    <i class="fas fa-download mr-3"></i> डाउनलोड करा
+                </a>
+            </div>
+
+            <!-- 7 -->
+            <div class="form-card" data-category="utility" data-search="शौचालय असल्याबाबत स्वयंघोषणापत्र">
+                <div class="form-icon">
+                    <i class="fas fa-toilet text-2xl text-[#51491E]"></i>
+                </div>
+                <div class="badge">उपयुक्तता</div>
+                <h3 class="font-bold text-lg mb-3 text-gray-800">
+                    शौचालय-असल्याबाबत-स्वयंघोषणापत्र
+                </h3>
+                <p class="text-gray-600 mb-6 flex-grow">
+                    शौचालय-असल्याबाबत-स्वयंघोषणापत्र
+                </p>
+                <div class="file-size">
+                    <i class="fas fa-hdd mr-2"></i> आकार: ९५ KB
+                </div>
+                <a href="/assets/documents/शौचालय-असल्याबाबत-स्वयंघोषणापत्र.pdf" download class="download-btn mt-6">
+                    <i class="fas fa-download mr-3"></i> डाउनलोड करा
+                </a>
+            </div>
+
+            <!-- 8 -->
+            <div class="form-card" data-category="declaration" data-search="विधवा असल्याबाबत स्वयंघोषणापत्र सामान्य">
+                <div class="form-icon">
+                    <i class="fas fa-file-contract text-2xl text-[#51491E]"></i>
+                </div>
+                <div class="badge">स्वयंघोषणापत्र</div>
+                <h3 class="font-bold text-lg mb-3 text-gray-800">
+                    विधवा असल्याबाबत स्वयंघोषणापत्र
+                </h3>
+                <p class="text-gray-600 mb-6 flex-grow">
+                    विधवा प्रमाणपत्र (सामान्य)
+                </p>
+                <div class="file-size">
+                    <i class="fas fa-hdd mr-2"></i> आकार: १२० KB
+                </div>
+                <a href="/assets/documents/हयात-असल्याबाबत-स्वयंघोषणापत्र.pdf" download class="download-btn mt-6">
+                    <i class="fas fa-download mr-3"></i> डाउनलोड करा
+                </a>
+            </div>
+        </div>
+
+        <!-- No Results Message -->
+        <div id="noResults" class="text-center py-12 hidden">
+            <div class="bg-gray-50 rounded-2xl p-8 max-w-md mx-auto">
+                <i class="fas fa-file-search text-5xl text-gray-400 mb-4"></i>
+                <h3 class="text-xl font-bold text-gray-700 mb-2">फॉर्म सापडले नाही</h3>
+                <p class="text-gray-600">तुमच्या शोधाशी जुळणारा फॉर्म सापडला नाही. कृपया वेगळे शब्द वापरून पहा.</p>
+            </div>
+        </div>
+
+        <!-- Footer Note -->
+        <div class="mt-12 pt-8 border-t border-gray-200 text-center">
+            <p class="text-gray-600">
+                <i class="fas fa-info-circle text-[#6B6130] mr-2"></i>
+                सर्व फॉर्म PDF स्वरूपात आहेत. डाउनलोड केल्यानंतर ते प्रिंट करून भरा.
+            </p>
+            <!-- <p class="text-gray-500 text-sm mt-2">
+                    अंतिम अद्ययावत: २ एप्रिल २०२४ | ग्रामपंचायत कार्यालय, महाराष्ट्र
+                </p> -->
+        </div>
+        </div>
+    </section>
+
+
+
+
+    <script>
+        // All Schemes Data
+        const schemesData = [
+            {
+                id: 1,
+                name: "जलजीवन मिशन",
+                category: "water",
+                department: "जल शक्ति मंत्रालय",
+                description: "या योजनेअंतर्गत प्रत्येक ग्रामीण घराला २०२४ पर्यंत नळाद्वारे शुद्ध पिण्याचे पाणी पुरवण्याचे उद्दिष्ट आहे. गावांमध्ये पाणीपुरवठा यंत्रणा सुदृढ करण्यावर भर दिला जातो.",
+                benefits: "प्रत्येक ग्रामीण घराला नळ पाणी पुरवठा, पाणी गुणवत्ता तपासणी सुविधा, पाणी संवर्धन प्रकल्प",
+                eligibility: "सर्व ग्रामीण कुटुंबे, विशेषतः पाणीटंचाई असलेले गाव",
+                documents: "आधार कार्ड, रहिवासी दाखला, पत्ता प्रमाणपत्र, बँक पासबुक",
+                helpline: "१८००-११५-५६६",
+                website: "https://jaljeevanmission.gov.in",
+                launched: "२०१९",
+                status: "सक्रिय",
+                icon: "fas fa-water",
+                tags: ["पाणी", "ग्रामीण", "पायाभूत सुविधा"]
+            },
+            {
+                id: 2,
+                name: "आयुष्मान भारत योजना",
+                category: "health",
+                department: "केंद्रीय आरोग्य मंत्रालय",
+                description: "आयुष्मान भारत योजनेअंतर्गत पात्र कुटुंबांना दरवर्षी ₹5 लाखांपर्यंत मोफत आरोग्य विमा संरक्षण देण्यात येते. या योजनेमुळे गरीब व वंचित नागरिकांना दर्जेदार आरोग्य सेवा मिळते.",
+                benefits: "दरवर्षी ₹5 लाखांचे आरोग्य विमा कव्हर, १५००+ प्रक्रिया समाविष्ट, द्वितीय अपायकारक उपचार",
+                eligibility: "आर्थिक दृष्ट्या दुर्बल वर्ग, SEC डेटाबेसमधील कुटुंबे, BPL कार्डधारक",
+                documents: "आधार कार्ड, रेशन कार्ड, आय प्रमाणपत्र, बँक पासबुक, फोटो",
+                helpline: "14555",
+                website: "https://pmjay.gov.in",
+                launched: "२०१८",
+                status: "सक्रिय",
+                icon: "fas fa-heartbeat",
+                tags: ["आरोग्य", "विमा", "मोफत उपचार"]
+            },
+            {
+                id: 3,
+                name: "पेसा ५% अबंध निधी योजना",
+                category: "tribal",
+                department: "आदिवासी कल्याण विभाग",
+                description: "या योजनेअंतर्गत वन अधिकार कायद्याखालील आदिवासी समुदायांना विकास कार्यासाठी ५% अबंध निधी उपलब्ध करून दिली जाते. हा निधी स्थानिक स्वराज्य संस्थांद्वारे वापरला जातो.",
+                benefits: "आदिवासी क्षेत्रांसाठी विशेष विकास निधी, स्थानिक स्वराज्य संस्थांद्वारे व्यवस्थापन",
+                eligibility: "वन अधिकार कायद्याखाली मान्यता प्राप्त आदिवासी समुदाय, ग्रामसभा",
+                documents: "वन अधिकार मान्यता पत्र, ग्रामसभा ठराव, आधार कार्ड, बँक पासबुक",
+                helpline: "१८००-११-६४४६",
+                website: "https://tribal.nic.in",
+                launched: "२००६",
+                status: "सक्रिय",
+                icon: "fas fa-tree",
+                tags: ["आदिवासी", "विकास निधी", "वन अधिकार"]
+            },
+            {
+                id: 4,
+                name: "प्रधानमंत्री मातृ वंदना योजना",
+                category: "women",
+                department: "महिला व बालविकास विभाग",
+                description: "या योजनेअंतर्गत गरोदर व स्तनपान करवणाऱ्या मातांना आर्थिक सहाय्य देण्यात येते. हे सहाय्य मातेच्या आरोग्य व बाळाच्या पोषणासाठी वापरले जाते.",
+                benefits: "प्रथम जिवंत जन्मासाठी ₹५०००, दुसऱ्या जिवंत जन्मासाठी ₹६००० आर्थिक सहाय्य",
+                eligibility: "१९ वर्षांपेक्षा जास्त वयाच्या गरोदर महिला, पहिले दोन जिवंत जन्म",
+                documents: "आधार कार्ड, गरोदरपणाचे प्रमाणपत्र, बँक पासबुक, फोटो",
+                helpline: "१८१",
+                website: "https://wcd.nic.in",
+                launched: "२०१७",
+                status: "सक्रिय",
+                icon: "fas fa-baby",
+                tags: ["माता", "आर्थिक सहाय्य", "बालसंगोपन"]
+            },
+            {
+                id: 5,
+                name: "भाग्यश्री लेक माझी लाडकी योजना",
+                category: "women",
+                department: "महिला व बालविकास विभाग",
+                description: "या योजनेअंतर्गत कन्या जन्माला प्रोत्साहन देण्यासाठी आर्थिक सहाय्य दिले जाते. मुलींचे शिक्षण व आरोग्य सुधारणे हे या योजनेचे उद्दिष्ट आहे.",
+                benefits: "कन्या जन्माला ₹२५,००० आर्थिक सहाय्य, शिक्षणासाठी अतिरिक्त मदत",
+                eligibility: "महाराष्ट्रातील मूळ निवासी, गरीबी रेषेखालील कुटुंब, कन्या जन्म",
+                documents: "आधार कार्ड, जन्म प्रमाणपत्र, आय प्रमाणपत्र, बँक पासबुक",
+                helpline: "१८१",
+                website: "https://mahila.maharashtra.gov.in",
+                launched: "२०१६",
+                status: "सक्रिय",
+                icon: "fas fa-child",
+                tags: ["कन्या", "शिक्षण", "आर्थिक सहाय्य"]
+            },
+            {
+                id: 6,
+                name: "रमाई आवास योजना",
+                category: "housing",
+                department: "ग्रामीण विकास विभाग",
+                description: "या योजनेअंतर्गत गरीबी रेषेखालील दलित समुदायाच्या कुटुंबांना घर बांधकामासाठी आर्थिक मदत दिली जाते. स्वत:चे घर असण्याचे स्वप्न साकार करणे हे उद्दिष्ट आहे.",
+                benefits: "घर बांधकामासाठी ₹२ लाख पर्यंत अनुदान, अतिरिक्त मदत सुविधा",
+                eligibility: "BPL दलित कुटुंब, घर नसलेले, महाराष्ट्रातील मूळ निवासी",
+                documents: "आधार कार्ड, जातीचे प्रमाणपत्र, आय प्रमाणपत्र, जमीन दाखला",
+                helpline: "१८००-२२-१४३३",
+                website: "https://gramvikas.maharashtra.gov.in",
+                launched: "२०१५",
+                status: "सक्रिय",
+                icon: "fas fa-house-user",
+                tags: ["आवास", "दलित", "ग्रामीण विकास"]
+            },
+            {
+                id: 7,
+                name: "लाडकी बहीण योजना",
+                category: "women",
+                department: "महिला व बालविकास विभाग",
+                description: "लाडकी बहीण योजनेद्वारे राज्यातील पात्र महिलांना आर्थिक सहाय्य देण्यात येते. महिलांचे सामाजिक व आर्थिक सक्षमीकरण हे या योजनेचे मुख्य उद्दिष्ट आहे.",
+                benefits: "मासिक ₹१५०० आर्थिक सहाय्य, कौशल्य प्रशिक्षण, रोजगार मार्गदर्शन",
+                eligibility: "१८ ते ६० वर्षे वयोगटातील महिला, आय प्रमाणपत्र, महाराष्ट्रातील मूळ निवासी",
+                documents: "आधार कार्ड, रहिवासी दाखला, आय प्रमाणपत्र, फोटो, बँक पासबुक",
+                helpline: "१८१",
+                website: "https://mahila.maharashtra.gov.in",
+                launched: "२०२१",
+                status: "सक्रिय",
+                icon: "fas fa-female",
+                tags: ["महिला", "आर्थिक सहाय्य", "सक्षमीकरण"]
+            },
+            {
+                id: 8,
+                name: "शबरी आवास योजना",
+                category: "housing",
+                department: "आदिवासी कल्याण विभाग",
+                description: "या योजनेअंतर्गत आदिवासी समुदायाच्या कुटुंबांना घर बांधकामासाठी आर्थिक मदत दिली जाते. आदिवासी भागातील घरनिर्माण प्रक्रिया सुलभ करणे हे उद्दिष्ट आहे.",
+                benefits: "घर बांधकामासाठी ₹२.५ लाख पर्यंत अनुदान, अतिरिक्त मदत सुविधा",
+                eligibility: "आदिवासी कुटुंब, घर नसलेले, महाराष्ट्रातील मूळ निवासी",
+                documents: "आधार कार्ड, आदिवासी प्रमाणपत्र, आय प्रमाणपत्र, जमीन दाखला",
+                helpline: "१८००-११-६४४६",
+                website: "https://tribal.maharashtra.gov.in",
+                launched: "२०१८",
+                status: "सक्रिय",
+                icon: "fas fa-home",
+                tags: ["आवास", "आदिवासी", "ग्रामीण विकास"]
+            },
+            {
+                id: 9,
+                name: "स्वच्छ भारत मिशन",
+                category: "sanitation",
+                department: "पेयजल व स्वच्छता मंत्रालय",
+                description: "स्वच्छ भारत मिशन अंतर्गत स्वच्छता, शौचालय बांधकाम व खुलेत शौचमुक्त गाव निर्मितीवर भर दिला जातो. स्वच्छ व आरोग्यदायी वातावरण निर्माण करणे हा या योजनेचा हेतू आहे.",
+                benefits: "शौचालय बांधकामासाठी ₹१२,००० अनुदान, स्वच्छता किट, जागरूकता कार्यक्रम",
+                eligibility: "शौचालय नसलेले ग्रामीण कुटुंब, BPL/APL दोन्ही पात्र",
+                documents: "आधार कार्ड, जमीन दाखला, बँक पासबुक, फोटो, रहिवासी दाखला",
+                helpline: "१९६९",
+                website: "https://swachhbharatmission.gov.in",
+                launched: "२०१४",
+                status: "सक्रिय",
+                icon: "fas fa-broom",
+                tags: ["स्वच्छता", "शौचालय", "पर्यावरण"]
+            },
+            {
+                id: 10,
+                name: "१५वा वित्त आयोग",
+                category: "finance",
+                department: "वित्त मंत्रालय",
+                description: "या आयोगाद्वारे राज्य सरकार व स्थानिक स्वराज्य संस्थांना वित्तीय अनुदान वाटप केले जाते. सार्वजनिक सेवा सुधारणे व पायाभूत सुविधा विकसित करणे हे उद्दिष्ट आहे.",
+                benefits: "राज्य सरकारला वित्तीय अनुदान, स्थानिक स्वराज्य संस्थांना निधी, विशेष प्रकल्पांसाठी निधी",
+                eligibility: "राज्य सरकार, जिल्हा परिषद, पंचायत समिती, ग्रामपंचायत",
+                documents: "वार्षिक अहवाल, वित्तीय विवरणे, प्रकल्प प्रस्ताव, कामगिरी अहवाल",
+                helpline: "०११-२३०९२६३४",
+                website: "https://fincomindia.nic.in",
+                launched: "२०२०",
+                status: "सक्रिय",
+                icon: "fas fa-chart-line",
+                tags: ["वित्त", "अनुदान", "विकास निधी"]
+            }
+        ];
+
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const overlay = document.getElementById('mobileMenuOverlay');
+            const closeBtn = document.getElementById('closeMobileMenu');
+
+            function openMenu() {
+                mobileMenu.classList.add('open');
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden'; // Stop scrolling
+            }
+
+            function closeMenu() {
+                mobileMenu.classList.remove('open');
+                overlay.classList.remove('active');
+                document.body.style.overflow = ''; // Resume scrolling
+            }
+
+            mobileMenuBtn.addEventListener('click', openMenu);
+            closeBtn.addEventListener('click', closeMenu);
+            overlay.addEventListener('click', closeMenu);
+
+            // Mobile Dropdown/Accordion Logic
+            const mobileDropdowns = document.querySelectorAll('.mobile-dropdown button');
+            mobileDropdowns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const submenu = btn.nextElementSibling;
+                    const icon = btn.querySelector('.fa-chevron-down');
+
+                    // Close other submenus if needed (Optional)
+                    // Toggle current
+                    if (submenu.style.maxHeight) {
+                        submenu.style.maxHeight = null;
+                        icon.classList.remove('rotate-180');
+                    } else {
+                        submenu.style.maxHeight = submenu.scrollHeight + "px";
+                        icon.classList.add('rotate-180');
+                    }
+                });
+            });
+        });
+
+
+
+
+
+
+        // DOM Elements
+        const schemeCardsContainer = document.getElementById('schemeCards');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        // const searchInput = document.getElementById('searchInput');
+        const totalCountElement = document.getElementById('totalCount');
+        const schemeModal = document.getElementById('schemeModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalBody = document.getElementById('modalBody');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalIcon = document.getElementById('modalIcon');
+
+        let currentFilter = 'all';
+        let filteredData = [...schemesData];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function () {
+            renderSchemes(schemesData);
+
+            // Filter functionality
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const category = this.getAttribute('data-category');
+
+                    // Update active button
+                    filterButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    // Apply filter
+                    currentFilter = category;
+                    filterSchemes(category, searchInput.value);
+                });
+            });
+
+            // Search functionality
+            searchInput.addEventListener('input', function () {
+                filterSchemes(currentFilter, this.value);
+            });
+
+            // Close modal
+            closeModal.addEventListener('click', () => {
+                schemeModal.classList.remove('active');
+            });
+
+            // Close modal on overlay click
+            schemeModal.addEventListener('click', (e) => {
+                if (e.target === schemeModal) {
+                    schemeModal.classList.remove('active');
+                }
+            });
+        });
+
+        // Render schemes
+        function renderSchemes(data) {
+            schemeCardsContainer.innerHTML = '';
+            totalCountElement.textContent = data.length;
+
+            if (data.length === 0) {
+                schemeCardsContainer.innerHTML = `
+            <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-light);">
+                <i class="fas fa-search" style="font-size: 48px; margin-bottom: 20px; opacity: 0.3;"></i>
+                <h3 style="margin-bottom: 10px;">कोणतीही योजना सापडली नाही</h3>
+                <p>कृपया वेगळी शोध क्वेरी किंवा फिल्टर वापरून पहा.</p>
+            </div>
+        `;
+                return;
+            }
+
+            data.forEach(scheme => {
+                const card = document.createElement('div');
+                card.className = 'scheme-card';
+                card.setAttribute('data-category', scheme.category);
+
+                card.innerHTML = `
+            <div class="card-header">
+                <div class="scheme-icon ${scheme.category}">
+                    <i class="${scheme.icon}"></i>
+                </div>
+                <div>
+                    <h3 class="scheme-title">${scheme.name}</h3>
+                    <p class="scheme-department">${scheme.department}</p>
+                </div>
+            </div>
+            
+            <p class="scheme-description">
+                ${scheme.description}
+            </p>
+            
+            <div class="scheme-details">
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <div class="detail-content">
+                        <h4>मुख्य लाभ</h4>
+                        <p>${scheme.benefits.split(',')[0]}</p>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="detail-content">
+                        <h4>स्थिती</h4>
+                        <p>${scheme.status}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="scheme-tags">
+                ${scheme.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+            </div>
+            
+            <div class="card-footer">
+                <button class="action-btn info-btn" onclick="showSchemeDetails(${scheme.id})">
+                    <i class="fas fa-info-circle"></i> अधिक माहिती
+                </button>
+                <button class="action-btn apply-btn" onclick="applyScheme(${scheme.id})">
+                    <i class="fas fa-file-alt"></i> अर्ज करा
+                </button>
+            </div>
+        `;
+
+                schemeCardsContainer.appendChild(card);
+            });
+        }
+
+        // Filter schemes
+        function filterSchemes(category, searchTerm = '') {
+            let result = schemesData;
+
+            // Apply category filter
+            if (category !== 'all') {
+                result = result.filter(scheme => scheme.category === category);
+            }
+
+            // Apply search filter
+            if (searchTerm) {
+                const term = searchTerm.toLowerCase();
+                result = result.filter(scheme =>
+                    scheme.name.toLowerCase().includes(term) ||
+                    scheme.description.toLowerCase().includes(term) ||
+                    scheme.department.toLowerCase().includes(term) ||
+                    scheme.tags.some(tag => tag.toLowerCase().includes(term))
+                );
+            }
+
+            filteredData = result;
+            renderSchemes(result);
+        }
+
+        // Show scheme details
+        function showSchemeDetails(id) {
+            const scheme = schemesData.find(s => s.id === id);
+            if (!scheme) return;
+
+            modalTitle.textContent = scheme.name;
+            modalIcon.innerHTML = `<i class="${scheme.icon}"></i>`;
+
+            modalBody.innerHTML = `
+        <div class="modal-description">
+            ${scheme.description}
+        </div>
+        
+        <div class="detail-section">
+            <h3><i class="fas fa-gift"></i> योजना लाभ</h3>
+            <p>${scheme.benefits}</p>
+        </div>
+        
+        <div class="detail-section">
+            <h3><i class="fas fa-user-check"></i> पात्रता निकष</h3>
+            <p>${scheme.eligibility}</p>
+        </div>
+        
+        <div class="detail-section">
+            <h3><i class="fas fa-file-alt"></i> आवश्यक कागदपत्रे</h3>
+            <p>${scheme.documents}</p>
+        </div>
+        
+        <div class="detail-section">
+            <h3><i class="fas fa-info-circle"></i> अधिक माहिती</h3>
+            <div class="details-grid">
+                <div class="detail-row">
+                    <span class="label">विभाग:</span>
+                    <span class="value">${scheme.department}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">सुरू केली:</span>
+                    <span class="value">${scheme.launched}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">स्थिती:</span>
+                    <span class="value">${scheme.status}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">हेल्पलाइन:</span>
+                    <span class="value">${scheme.helpline}</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="modal-actions">
+            <button class="action-btn apply-btn" onclick="applyScheme(${scheme.id})" style="flex: 1;">
+                <i class="fas fa-file-alt"></i> ऑनलाइन अर्ज करा
+            </button>
+            <button class="action-btn info-btn" onclick="window.open('${scheme.website}', '_blank')">
+                <i class="fas fa-external-link-alt"></i> अधिकृत वेबसाइट
+            </button>
+        </div>
+    `;
+
+            schemeModal.classList.add('active');
+        }
+
+        // Apply for scheme
+        function applyScheme(id) {
+            const scheme = schemesData.find(s => s.id === id);
+            if (!scheme) return;
+
+            showNotification(`${scheme.name} साठी अर्ज करण्यासाठी पुढील पाऊल उचलले जात आहे...`, 'info');
+
+            // Simulate redirect to application portal
+            setTimeout(() => {
+                window.open(scheme.website, '_blank');
+            }, 1000);
+        }
+
+        // Show notification
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+        <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'}"></i>
+        <span>${message}</span>
+    `;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // Add slideOut animation
+        const slideOutStyle = document.createElement('style');
+        slideOutStyle.textContent = `
+    @keyframes slideOut {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(100%); opacity: 0; }
+    }`;
+        document.head.appendChild(slideOutStyle);
+
+
+
+        // =============================
+        // ENHANCED MOBILE MENU TOGGLE
+        // =============================
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+
+        function openMobileNav() {
+            mobileMenu.classList.add('open');
+            mobileMenuOverlay.classList.add('active');
+            mobileMenuBtn.setAttribute('aria-expanded', 'true');
+            mobileMenu.setAttribute('aria-hidden', 'false');
+            mobileMenuOverlay.setAttribute('aria-hidden', 'false');
+            mobileMenuBtn.innerHTML = '<i class="fas fa-times"></i>';
+            document.body.style.overflow = 'hidden';
+
+            // Focus first element in mobile menu for accessibility
+            setTimeout(() => {
+                const firstFocusable = mobileMenu.querySelector('a, button, input');
+                if (firstFocusable) firstFocusable.focus();
+            }, 300);
+        }
+
+        function closeMobileNav() {
+            mobileMenu.classList.remove('open');
+            mobileMenuOverlay.classList.remove('active');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            mobileMenu.setAttribute('aria-hidden', 'true');
+            mobileMenuOverlay.setAttribute('aria-hidden', 'true');
+            mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            document.body.style.overflow = '';
+
+            // Return focus to menu button
+            mobileMenuBtn.focus();
+        }
+
+        if (mobileMenuBtn && mobileMenu && closeMobileMenu) {
+            // Open mobile menu
+            mobileMenuBtn.addEventListener('click', openMobileNav);
+
+            // Close mobile menu (X button)
+            closeMobileMenu.addEventListener('click', closeMobileNav);
+
+            // Close menu when clicking overlay
+            mobileMenuOverlay.addEventListener('click', closeMobileNav);
+
+            // Close menu on ESC key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+                    closeMobileNav();
+                }
+            });
+        }
+
+        // =============================
+        // ENHANCED MOBILE DROPDOWN TOGGLE
+        // =============================
+        document.querySelectorAll('.dropdown-toggle').forEach(button => {
+            button.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const dropdown = this.nextElementSibling;
+                const isOpen = dropdown.classList.contains('open');
+
+                // Close all other dropdowns
+                document.querySelectorAll('.mobile-dropdown').forEach(d => {
+                    if (d !== dropdown) {
+                        d.classList.remove('open');
+                        const prevBtn = d.previousElementSibling;
+                        if (prevBtn && prevBtn.classList.contains('dropdown-toggle')) {
+                            prevBtn.classList.remove('open');
+                            prevBtn.setAttribute('aria-expanded', 'false');
+                        }
+                    }
+                });
+
+                // Toggle current dropdown
+                if (isOpen) {
+                    dropdown.classList.remove('open');
+                    this.classList.remove('open');
+                    this.setAttribute('aria-expanded', 'false');
+                } else {
+                    dropdown.classList.add('open');
+                    this.classList.add('open');
+                    this.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
+
+        // =============================
+        // CLOSE DROPDOWNS WHEN CLICKING OUTSIDE
+        // =============================
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('.dropdown-toggle') && !e.target.closest('.mobile-dropdown')) {
+                document.querySelectorAll('.mobile-dropdown').forEach(dropdown => {
+                    dropdown.classList.remove('open');
+                });
+                document.querySelectorAll('.dropdown-toggle').forEach(button => {
+                    button.classList.remove('open');
+                    button.setAttribute('aria-expanded', 'false');
+                });
+            }
+        });
+
+        // =============================
+        // HANDLE MOBILE MENU ITEM CLICKS
+        // =============================
+        document.querySelectorAll('#mobileMenu a[href]').forEach(link => {
+            link.addEventListener('click', function (e) {
+                // Don't close for dropdown links
+                if (!this.parentElement.classList.contains('mobile-dropdown')) {
+                    // Add loading indicator
+                    const originalHTML = this.innerHTML;
+                    this.innerHTML = originalHTML + '<span class="loading-dots"><span></span><span></span><span></span></span>';
+
+                    setTimeout(() => {
+                        closeMobileNav();
+                        // Reset button content after navigation
+                        this.innerHTML = originalHTML;
+                    }, 300);
+                }
+            });
+        });
+
+        // =============================
+        // STICKY HEADER EFFECT
+        // =============================
+        const mainNav = document.getElementById('mainNav');
+        let lastScrollTop = 0;
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+            // Add/remove sticky class
+            if (scrollTop > 100) {
+                mainNav.classList.add('sticky-header');
+            } else {
+                mainNav.classList.remove('sticky-header');
+            }
+
+            // Hide/show on scroll direction
+            if (scrollTop > lastScrollTop && scrollTop > 200) {
+                // Scrolling down
+                mainNav.style.transform = 'translateY(-100%)';
+            } else {
+                // Scrolling up
+                mainNav.style.transform = 'translateY(0)';
+            }
+
+            lastScrollTop = scrollTop;
+        });
+
+        // =============================
+        // ACTIVE NAV LINK ON SCROLL
+        // =============================
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('section[id]');
+
+        function setActiveNavLink() {
+            let current = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 150;
+                const sectionHeight = section.offsetHeight;
+
+                if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('nav-active');
+                if (link.dataset.section === current) {
+                    link.classList.add('nav-active');
+                    link.setAttribute('aria-current', 'page');
+                } else {
+                    link.removeAttribute('aria-current');
+                }
+            });
+        }
+
+        if (sections.length > 0 && navLinks.length > 0) {
+            window.addEventListener('scroll', setActiveNavLink);
+            // Initialize on load
+            setActiveNavLink();
+        }
+
+        // =============================
+        // ENHANCED SMOOTH SCROLLING
+        // =============================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#' || targetId === '#!') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    e.preventDefault();
+
+                    // Close mobile menu if open
+                    if (mobileMenu.classList.contains('open')) {
+                        closeMobileNav();
+                    }
+
+                    // Smooth scroll to target
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+
+                    // Update URL without page reload
+                    history.pushState(null, '', targetId);
+
+                    // Add focus to target for accessibility
+                    setTimeout(() => {
+                        targetElement.setAttribute('tabindex', '-1');
+                        targetElement.focus();
+                        targetElement.removeAttribute('tabindex');
+                    }, 1000);
+                }
+            });
+        });
+
+        // =============================
+        // TOUCH DEVICE SUPPORT ENHANCEMENT
+        // =============================
+        if ('ontouchstart' in window) {
+            // Add hover delay for touch devices
+            let hoverTimeout;
+
+            document.querySelectorAll('.nav-item.group').forEach(group => {
+                const trigger = group.querySelector('a');
+                const dropdown = group.querySelector('.dropdown-menu');
+
+                if (trigger && dropdown) {
+                    // Touch start
+                    trigger.addEventListener('touchstart', function (e) {
+                        if (window.innerWidth > 1024) {
+                            e.preventDefault();
+                            hoverTimeout = setTimeout(() => {
+                                // Show dropdown
+                                document.querySelectorAll('.dropdown-menu').forEach(d => {
+                                    d.style.display = 'none';
+                                    d.style.opacity = '0';
+                                    d.style.visibility = 'hidden';
+                                });
+
+                                dropdown.style.display = 'block';
+                                dropdown.style.opacity = '1';
+                                dropdown.style.visibility = 'visible';
+                            }, 300);
+                        }
+                    });
+
+                    // Touch end - clear timeout if user didn't hold
+                    trigger.addEventListener('touchend', function () {
+                        clearTimeout(hoverTimeout);
+                    });
+
+                    // Prevent dropdown close when touching inside
+                    dropdown.addEventListener('touchstart', function (e) {
+                        e.stopPropagation();
+                    });
+                }
+            });
+
+            // Close dropdowns when touching outside
+            document.addEventListener('touchstart', function (e) {
+                if (window.innerWidth > 1024 && !e.target.closest('.nav-item.group')) {
+                    document.querySelectorAll('.dropdown-menu').forEach(dropdown => {
+                        dropdown.style.display = 'none';
+                        dropdown.style.opacity = '0';
+                        dropdown.style.visibility = 'hidden';
+                    });
+                }
+            });
+        }
+
+        // =============================
+        // WINDOW RESIZE HANDLING
+        // =============================
+        window.addEventListener('resize', function () {
+            // Close mobile menu on resize to desktop
+            if (window.innerWidth > 1024 && mobileMenu.classList.contains('open')) {
+                closeMobileNav();
+            }
+
+            // Reset dropdowns on resize
+            document.querySelectorAll('.mobile-dropdown').forEach(dropdown => {
+                dropdown.classList.remove('open');
+            });
+            document.querySelectorAll('.dropdown-toggle').forEach(button => {
+                button.classList.remove('open');
+                button.setAttribute('aria-expanded', 'false');
+            });
+
+            // Reset desktop dropdowns
+            if (window.innerWidth > 1024) {
+                document.querySelectorAll('.dropdown-menu').forEach(dropdown => {
+                    dropdown.style.display = '';
+                    dropdown.style.opacity = '';
+                    dropdown.style.visibility = '';
+                });
+            }
+        });
+
+        // =============================
+        // SEARCH FUNCTIONALITY
+        // =============================
+        const searchInput = document.querySelector('input[type="search"]');
+        if (searchInput) {
+            searchInput.addEventListener('input', function (e) {
+                const searchTerm = e.target.value.toLowerCase();
+                const menuItems = document.querySelectorAll('#mobileMenu a, #mobileMenu .dropdown-toggle');
+
+                menuItems.forEach(item => {
+                    const text = item.textContent.toLowerCase();
+                    if (text.includes(searchTerm)) {
+                        item.style.display = '';
+                        item.parentElement.style.display = '';
+                    } else {
+                        item.style.display = 'none';
+                        item.parentElement.style.display = 'none';
+                    }
+                });
+            });
+        }
+
+        // =============================
+        // KEYBOARD NAVIGATION ENHANCEMENT
+        // =============================
+        document.addEventListener('keydown', function (e) {
+            // Tab key navigation in mobile menu
+            if (mobileMenu.classList.contains('open') && e.key === 'Tab') {
+                const focusableElements = mobileMenu.querySelectorAll('a, button, input');
+                const firstElement = focusableElements[0];
+                const lastElement = focusableElements[focusableElements.length - 1];
+
+                // Trap focus within mobile menu
+                if (e.shiftKey && document.activeElement === firstElement) {
+                    e.preventDefault();
+                    lastElement.focus();
+                } else if (!e.shiftKey && document.activeElement === lastElement) {
+                    e.preventDefault();
+                    firstElement.focus();
+                }
+            }
+        });
+
+        // =============================
+        // INITIALIZE ON LOAD
+        // =============================
+        document.addEventListener('DOMContentLoaded', function () {
+            // Add loading state to body
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.3s ease';
+
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+
+            // Check office hours and update status
+            const now = new Date();
+            const hours = now.getHours();
+            const isOfficeOpen = hours >= 10 && hours < 18;
+            const statusIndicator = document.querySelector('.status-indicator');
+
+            if (statusIndicator) {
+                if (isOfficeOpen) {
+                    statusIndicator.style.backgroundColor = '#10b981';
+                    statusIndicator.title = 'कार्यालय सध्या उघडे आहे';
+                } else {
+                    statusIndicator.style.backgroundColor = '#ef4444';
+                    statusIndicator.title = 'कार्यालय सध्या बंद आहे';
+                    statusIndicator.style.animation = 'none';
+                }
+            }
+
+            // Log page view (for analytics)
+            console.log('ग्रामपंचायत भारसिंगी (सहजापूर) - वेबसाइट लोड झाली');
+        });
+
+
+    </script>
+
+
+</body>
+
+</html>

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="mr">
+
 <head>
     <meta charset="UTF-8">
     <title> ग्रामपंचायत भारसिंगी | फॉर्म डाउनलोड</title>
@@ -7,217 +8,245 @@
 
     <!-- Tailwind -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    
+
     <!-- Google Fonts for Devanagari -->
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
 
     <style>
         /* ============================= */
-/* BASE STYLES */
-/* ============================= */
-body {
-  background: linear-gradient(135deg, #FDF7EB 0%, #fefaf2 100%);
-  font-family: 'Noto Sans Devanagari', sans-serif;
-  min-height: 100vh;
-}
+        /* BASE STYLES */
+        /* ============================= */
+        body {
+            background: linear-gradient(135deg, #FDF7EB 0%, #fefaf2 100%);
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            min-height: 100vh;
+        }
 
-/* ============================= */
-/* ROOT VARIABLES */
-/* ============================= */
-:root {
-  --primary-olive: #51491e;
-  --accent-orange: #e67e22;
-  --dark-cream: #f5eed9;
-  --light-olive: #6b6130;
-  --success-green: #10b981;
-}
+        /* ============================= */
+        /* ROOT VARIABLES */
+        /* ============================= */
+        :root {
+            --primary-olive: #51491e;
+            --accent-orange: #e67e22;
+            --dark-cream: #f5eed9;
+            --light-olive: #6b6130;
+            --success-green: #10b981;
+        }
 
-/* ============================= */
-/* COMMON UTILITIES */
-/* ============================= */
-.text-olive { color: var(--primary-olive); }
-.bg-olive { background-color: var(--primary-olive); }
-.bg-orange-custom { background-color: var(--accent-orange); }
-.bg-green-custom { background-color: var(--success-green); }
+        /* ============================= */
+        /* COMMON UTILITIES */
+        /* ============================= */
+        .text-olive {
+            color: var(--primary-olive);
+        }
 
-/* ============================= */
-/* TOP HEADER */
-/* ============================= */
-.header-top {
-  background: linear-gradient(135deg, var(--primary-olive), #6b6130);
-  color: white;
-}
+        .bg-olive {
+            background-color: var(--primary-olive);
+        }
 
-.header-top a,
-.header-top span {
-  color: rgba(255, 255, 255, 0.9);
-}
+        .bg-orange-custom {
+            background-color: var(--accent-orange);
+        }
 
-.header-top a:hover { color: #fff; }
-.header-top i { color: var(--dark-cream); }
+        .bg-green-custom {
+            background-color: var(--success-green);
+        }
 
-/* ============================= */
-/* STATUS INDICATOR */
-/* ============================= */
-.status-indicator {
-  width: 8px;
-  height: 8px;
-  background: var(--success-green);
-  border-radius: 50%;
-  margin-right: 6px;
-  display: inline-block;
-  animation: pulse 2s infinite;
-}
+        /* ============================= */
+        /* TOP HEADER */
+        /* ============================= */
+        .header-top {
+            background: linear-gradient(135deg, var(--primary-olive), #6b6130);
+            color: white;
+        }
 
-/* ============================= */
-/* NAVIGATION */
-/* ============================= */
-.nav-item { position: relative; }
-.nav-item > a:hover { color: var(--accent-orange); }
+        .header-top a,
+        .header-top span {
+            color: rgba(255, 255, 255, 0.9);
+        }
 
-/* ============================= */
-/* DROPDOWN MENU (DESKTOP) */
-/* ============================= */
-.nav-item.group:hover .dropdown-menu {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-  display: block;
-}
+        .header-top a:hover {
+            color: #fff;
+        }
 
-.dropdown-menu {
-  position: absolute;
-  top: 100%;
-  left: -10px;
-  min-width: 300px;
-  background: #fff;
-  border-top: 3px solid var(--accent-orange);
-  border-radius: 0 0 12px 12px;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(15px);
-  transition: all 0.3s ease;
-  z-index: 1000;
-}
+        .header-top i {
+            color: var(--dark-cream);
+        }
 
-.dropdown-menu a {
-  display: flex;
-  align-items: center;
-  padding: 14px 24px;
-  font-weight: 500;
-  color: #374151;
-  border-bottom: 1px solid rgba(0,0,0,0.05);
-}
+        /* ============================= */
+        /* STATUS INDICATOR */
+        /* ============================= */
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            background: var(--success-green);
+            border-radius: 50%;
+            margin-right: 6px;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
 
-.dropdown-menu a:hover {
-  background: linear-gradient(to right, rgba(230,126,34,0.05), rgba(230,126,34,0.1));
-  padding-left: 30px;
-  color: var(--primary-olive);
-}
+        /* ============================= */
+        /* NAVIGATION */
+        /* ============================= */
+        .nav-item {
+            position: relative;
+        }
 
-.dropdown-menu a i {
-  margin-right: 12px;
-  color: var(--accent-orange);
-  width: 20px;
-}
+        .nav-item>a:hover {
+            color: var(--accent-orange);
+        }
 
-/* ============================= */
-/* MOBILE MENU */
-/* ============================= */
-.mobile-menu {
-  transform: translateX(-100%);
-  transition: transform 0.4s ease;
-  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
-}
+        /* ============================= */
+        /* DROPDOWN MENU (DESKTOP) */
+        /* ============================= */
+        .nav-item.group:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            display: block;
+        }
 
-.mobile-menu.open {
-  transform: translateX(0);
-  box-shadow: 20px 0 40px rgba(0,0,0,0.2);
-}
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: -10px;
+            min-width: 300px;
+            background: #fff;
+            border-top: 3px solid var(--accent-orange);
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(15px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
 
-.mobile-menu-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.5);
-  opacity: 0;
-  visibility: hidden;
-  transition: 0.3s;
-  z-index: 49;
-}
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            padding: 14px 24px;
+            font-weight: 500;
+            color: #374151;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
 
-.mobile-menu-overlay.active {
-  opacity: 1;
-  visibility: visible;
-}
+        .dropdown-menu a:hover {
+            background: linear-gradient(to right, rgba(230, 126, 34, 0.05), rgba(230, 126, 34, 0.1));
+            padding-left: 30px;
+            color: var(--primary-olive);
+        }
 
-/* ============================= */
-/* FORM CARDS */
-/* ============================= */
-.form-card {
-  background: #fff;
-  border-radius: 16px;
-  padding: 24px;
-  border: 1px solid rgba(229,231,235,0.8);
-  box-shadow: 0 6px 20px rgba(0,0,0,0.05);
-  transition: 0.3s;
-  position: relative;
-}
+        .dropdown-menu a i {
+            margin-right: 12px;
+            color: var(--accent-orange);
+            width: 20px;
+        }
 
-.form-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 12px 30px rgba(107,97,48,0.12);
-}
+        /* ============================= */
+        /* MOBILE MENU */
+        /* ============================= */
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.4s ease;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        }
 
-/* ============================= */
-/* DOWNLOAD BUTTON */
-/* ============================= */
-.download-btn {
-  margin-top: auto;
-  background: linear-gradient(to right, #51491E, #6B6130);
-  color: #fff;
-  padding: 14px;
-  border-radius: 12px;
-  font-weight: 600;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  transition: 0.3s;
-}
+        .mobile-menu.open {
+            transform: translateX(0);
+            box-shadow: 20px 0 40px rgba(0, 0, 0, 0.2);
+        }
 
-.download-btn:hover {
-  background: linear-gradient(to right, #E67E22, #f97316);
-  transform: translateY(-2px);
-}
+        .mobile-menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+            z-index: 49;
+        }
 
-/* ============================= */
-/* CATEGORY FILTER */
-/* ============================= */
-.category-btn {
-  padding: 8px 20px;
-  border-radius: 20px;
-  background: #fff;
-  border: 1px solid #d1d5db;
-  transition: 0.2s;
-}
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
 
-.category-btn.active,
-.category-btn:hover {
-  background: linear-gradient(to right, #51491E, #6B6130);
-  color: #fff;
-}
+        /* ============================= */
+        /* FORM CARDS */
+        /* ============================= */
+        .form-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid rgba(229, 231, 235, 0.8);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+            position: relative;
+        }
 
-/* ============================= */
-/* ANIMATIONS (SINGLE SOURCE) */
-/* ============================= */
-@keyframes pulse {
-  0%,100% { opacity: 1; }
-  50% { opacity: 0.7; }
-}
+        .form-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(107, 97, 48, 0.12);
+        }
 
+        /* ============================= */
+        /* DOWNLOAD BUTTON */
+        /* ============================= */
+        .download-btn {
+            margin-top: auto;
+            background: linear-gradient(to right, #51491E, #6B6130);
+            color: #fff;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 600;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 0.3s;
+        }
+
+        .download-btn:hover {
+            background: linear-gradient(to right, #E67E22, #f97316);
+            transform: translateY(-2px);
+        }
+
+        /* ============================= */
+        /* CATEGORY FILTER */
+        /* ============================= */
+        .category-btn {
+            padding: 8px 20px;
+            border-radius: 20px;
+            background: #fff;
+            border: 1px solid #d1d5db;
+            transition: 0.2s;
+        }
+
+        .category-btn.active,
+        .category-btn:hover {
+            background: linear-gradient(to right, #51491E, #6B6130);
+            color: #fff;
+        }
+
+        /* ============================= */
+        /* ANIMATIONS (SINGLE SOURCE) */
+        /* ============================= */
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
     </style>
 </head>
 
@@ -228,11 +257,11 @@ body {
         <div class="max-w-7xl mx-auto px-6 py-3 flex flex-col md:flex-row justify-between items-center text-sm">
             <div class="flex flex-wrap gap-4 md:gap-6 mb-2 md:mb-0">
                 <span class="flex items-center">
-                    <i class="fas fa-envelope mr-2"></i> 
+                    <i class="fas fa-envelope mr-2"></i>
                     asskbharsingi@gmail.com
                 </span>
                 <span class="flex items-center">
-                    <i class="fas fa-clock mr-2"></i> 
+                    <i class="fas fa-clock mr-2"></i>
                     कार्यालयीन वेळ: सकाळी १० ते सायंकाळी ६:००
                     <span class="status-indicator ml-2" title="कार्यालय सध्या उघडे आहे"></span>
                 </span>
@@ -247,10 +276,12 @@ body {
                     +९१ ९६०७०४२८०६
                 </span -->
                 <div class="flex space-x-3">
-                    <a href="https://www.facebook.com/profile.php?id=61584820430103" class="hover:text-white transition-colors" aria-label="Facebook">
+                    <a href="https://www.facebook.com/profile.php?id=61584820430103"
+                        class="hover:text-white transition-colors" aria-label="Facebook">
                         <i class="fab fa-facebook-f text-lg"></i>
                     </a>
-                    <a href="https://www.instagram.com/gpbharsingi?igsh=MTEzZWZmaDl4ZWJrcQ==" class="hover:text-white transition-colors" aria-label="Instagram">
+                    <a href="https://www.instagram.com/gpbharsingi?igsh=MTEzZWZmaDl4ZWJrcQ=="
+                        class="hover:text-white transition-colors" aria-label="Instagram">
                         <i class="fab fa-instagram text-lg"></i>
                     </a>
                     <!-- <a href="https://wa.me/919607042806" class="hover:text-white transition-colors" aria-label="WhatsApp">
@@ -264,9 +295,9 @@ body {
     <!-- Main Navigation -->
     <nav class="bg-white shadow-md sticky top-0 z-50 px-4 md:px-6 py-3 flex justify-between items-center" id="mainNav">
         <div class="flex items-center space-x-3 md:space-x-4">
-            <img src="/assets/logo-image/WhatsApp Image 2025-12-19 at 23.56.47.jpeg" 
-                 alt="ग्रामपंचायत भारसिंगी (सहजापूर) चिन्ह" 
-                 class="h-10 md:h-12 w-auto rounded-lg border-2 border-olive p-1">
+            <img src="../assets/logo-image/WhatsApp Image 2025-12-19 at 23.56.47.jpeg"
+                alt="ग्रामपंचायत भारसिंगी (सहजापूर) चिन्ह"
+                class="h-10 md:h-12 w-auto rounded-lg border-2 border-olive p-1">
             <div class="hidden lg:block border-l pl-3 md:pl-4 border-gray-300">
                 <p class="text-sm md:text-base font-bold text-olive uppercase tracking-wide">
                     ग्रामपंचायत भारसिंगी (सहजापूर)
@@ -281,41 +312,39 @@ body {
         </div>
 
         <!-- Desktop Navigation -->
-        <ul class="hidden lg:flex space-x-1 xl:space-x-2 font-medium text-gray-700 desktop-nav" aria-label="Main navigation">
+        <ul class="hidden lg:flex space-x-1 xl:space-x-2 font-medium text-gray-700 desktop-nav"
+            aria-label="Main navigation">
             <!-- Home -->
             <li class="relative nav-item">
-                <a href="/home.html" 
-                   class="hover:text-olive py-4 px-3 xl:px-4 flex items-center nav-link focus-visible" 
-                   data-section="home"
-                   aria-current="page">
+                <a href="./client-side/home.html"
+                    class="hover:text-olive py-4 px-3 xl:px-4 flex items-center nav-link focus-visible"
+                    data-section="home" aria-current="page">
                     <i class="fas fa-home mr-2"></i> मुख्यपृष्ठ
                 </a>
             </li>
 
             <!-- About Us - UPDATED -->
             <li class="relative nav-item group">
-                <a href="/amchyavishai/index.html" 
-                   class="hover:text-olive py-4 px-3 xl:px-4 flex items-center focus-visible" 
-                   data-section="about"
-                   aria-haspopup="true" 
-                   aria-expanded="false">
+                <a href="../amchyavishai/index.html"
+                    class="hover:text-olive py-4 px-3 xl:px-4 flex items-center focus-visible" data-section="about"
+                    aria-haspopup="true" aria-expanded="false">
                     <i class="fas fa-info-circle mr-2"></i> आमच्याविषयी
                     <i class="fas fa-chevron-down ml-2 text-xs"></i>
                 </a>
                 <div class="dropdown-menu" aria-label="आमच्याविषयी उप-मेनू">
-                    <a href="/amchyabaddal/index.html" class="focus-visible">
+                    <a href="../amchyabaddal/index.html" class="focus-visible">
                         <i class="fas fa-info-circle"></i> आमच्याबद्दल
                     </a>
-                    <a href="/padhadhikari/index.html" class="focus-visible">
+                    <a href="../padhadhikari/index.html" class="focus-visible">
                         <i class="fas fa-user-tie"></i> अधिकारी/पदाधिकारी
                     </a>
                     <a href="/" class="focus-visible">
                         <i class="fas fa-users-cog"></i> कार्यकारी मंडळ व समित्या
                     </a>
-                    <a href="/photo_gallery/index.html" class="focus-visible">
+                    <a href="../photo_gallery/index.html" class="focus-visible">
                         <i class="fas fa-images"></i> फोटो गॅलरी
                     </a>
-                    <a href="/govet_schemes/index.html" class="focus-visible">
+                    <a href="../govet_schemes/index.html" class="focus-visible">
                         <i class="fas fa-list-alt"></i> शासकीय योजना
                     </a>
                 </div>
@@ -323,21 +352,19 @@ body {
 
             <!-- Administration -->
             <li class="relative nav-item group">
-                <a href="#" 
-                   class="hover:text-olive py-4 px-3 xl:px-4 flex items-center focus-visible" 
-                   aria-haspopup="true" 
-                   aria-expanded="false">
+                <a href="#" class="hover:text-olive py-4 px-3 xl:px-4 flex items-center focus-visible"
+                    aria-haspopup="true" aria-expanded="false">
                     <i class="fas fa-university mr-2"></i> प्रशासन
                     <i class="fas fa-chevron-down ml-2 text-xs"></i>
                 </a>
                 <div class="dropdown-menu" aria-label="प्रशासन उप-मेनू">
-                    <a href="/management_team/index.html" class="focus-visible">
+                    <a href="../management_team/index.html" class="focus-visible">
                         <i class="fas fa-users-cog"></i> व्यवस्थापन समिती
                     </a>
-                    <a href="/padhadhikari/index.html" class="focus-visible">
+                    <a href="../padhadhikari/index.html" class="focus-visible">
                         <i class="fas fa-user-tie"></i> पदाधिकारी
                     </a>
-                    <a href="/organizational-structure.html" class="focus-visible">
+                    <a href="../organizational-structure.html" class="focus-visible">
                         <i class="fas fa-sitemap"></i> संघटनात्मक रचना
                     </a>
                 </div>
@@ -345,10 +372,8 @@ body {
 
             <!-- Services - UPDATED WITH SUB-OPTIONS -->
             <li class="relative nav-item group">
-                <a href="#services" 
-                   class="hover:text-olive py-4 px-3 xl:px-4 flex items-center focus-visible" 
-                   aria-haspopup="true" 
-                   aria-expanded="false">
+                <a href="#services" class="hover:text-olive py-4 px-3 xl:px-4 flex items-center focus-visible"
+                    aria-haspopup="true" aria-expanded="false">
                     <i class="fas fa-hands-helping mr-2"></i> सेवा
                     <i class="fas fa-chevron-down ml-2 text-xs"></i>
                     <span class="notification-badge">5</span>
@@ -377,25 +402,25 @@ body {
                     <a href="/form/index.html#caste-certificate" class="focus-visible">
                         <i class="fas fa-users"></i> जाती दाखला
                     </a> -->
-                    
+
                     <!-- Online Services -->
                     <div class="px-4 py-2 mt-2">
                         <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">ऑनलाईन सेवा</p>
                     </div>
-                    <a href="/complaint/index.html" class="focus-visible">
+                    <a href="./complaint/index.html" class="focus-visible">
                         <i class="fas fa-comment-medical"></i> तक्रार नोंदवा
                         <span class="popular-badge">नवीन</span>
                     </a>
-                    <a href="/appointemnet/index.html" class="focus-visible">
+                    <a href="./appointemnet/index.html" class="focus-visible">
                         <i class="fas fa-calendar-check"></i> अपॉइंटमेंट बुक करा
                     </a>
                     <!-- <a href="/online-payment.html" class="focus-visible">
                         <i class="fas fa-credit-card"></i> ऑनलाईन पेमेंट
                     </a> -->
-                    <a href="/form/index.html" class="focus-visible">
+                    <a href="./form/index.html" class="focus-visible">
                         <i class="fas fa-download"></i> फॉर्म डाउनलोड
                     </a>
-                    <a href="/important_links/index.html" class="focus-visible">
+                    <a href="./important_links/index.html" class="focus-visible">
                         <i class="fas fa-link"></i> जनसुविधा लिंक्स
                     </a>
                 </div>
@@ -403,10 +428,9 @@ body {
 
             <!-- Schemes - UPDATED WITH SUB-OPTIONS -->
             <li class="relative nav-item group">
-                <a href="/govet_schemes/index.html" 
-                   class="hover:text-olive py-4 px-3 xl:px-4 flex items-center focus-visible" 
-                   aria-haspopup="true" 
-                   aria-expanded="false">
+                <a href="./govet_schemes/index.html"
+                    class="hover:text-olive py-4 px-3 xl:px-4 flex items-center focus-visible" aria-haspopup="true"
+                    aria-expanded="false">
                     <i class="fas fa-list-alt mr-2"></i> योजना
                     <i class="fas fa-chevron-down ml-2 text-xs"></i>
                 </a>
@@ -415,57 +439,57 @@ body {
                         <p class="text-sm font-semibold text-olive">सर्व सरकारी योजना</p>
                         <p class="text-xs text-gray-500">लाभार्थी माहिती आणि अर्ज</p>
                     </div>
-                    
+
                     <!-- Health Schemes -->
                     <div class="px-4 py-2 mt-2">
                         <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">आरोग्य योजना</p>
                     </div>
-                    <a href="/govet_schemes/index.html#ayushman" class="focus-visible">
+                    <a href="./govet_schemes/index.html#ayushman" class="focus-visible">
                         <i class="fas fa-heartbeat"></i> आयुष्मान भारत योजना
                         <span class="popular-badge">लोकप्रिय</span>
                     </a>
-                    
+
                     <!-- Women & Child Schemes -->
                     <div class="px-4 py-2 mt-2">
                         <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">महिला व बालकल्याण</p>
                     </div>
-                    <a href="/govet_schemes/index.html#ladki" class="focus-visible">
+                    <a href="./govet_schemes/index.html#ladki" class="focus-visible">
                         <i class="fas fa-heart"></i> लाडकी बहीण योजना
                     </a>
-                    <a href="/govet_schemes/index.html#matru" class="focus-visible">
+                    <a href="./govet_schemes/index.html#matru" class="focus-visible">
                         <i class="fas fa-baby"></i> प्रधानमंत्री मातृ वंदना योजना
                     </a>
-                    
+
                     <!-- Infrastructure Schemes -->
                     <div class="px-4 py-2 mt-2">
                         <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">पायाभूत सुविधा</p>
                     </div>
-                    <a href="/govet_schemes/index.html#swachh" class="focus-visible">
+                    <a href="./govet_schemes/index.html#swachh" class="focus-visible">
                         <i class="fas fa-broom"></i> स्वच्छ भारत मिशन
                     </a>
-                    <a href="/govet_schemes/index.html#jaljeevan" class="focus-visible">
+                    <a href="./govet_schemes/index.html#jaljeevan" class="focus-visible">
                         <i class="fas fa-tint"></i> जलजीवन मिशन
                     </a>
-                    
+
                     <!-- Housing Schemes -->
                     <div class="px-4 py-2 mt-2">
                         <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">आवास योजना</p>
                     </div>
-                    <a href="/govet_schemes/index.html#ramai" class="focus-visible">
+                    <a href="./govet_schemes/index.html#ramai" class="focus-visible">
                         <i class="fas fa-home"></i> रमाई आवास योजना
                     </a>
-                    <a href="/govet_schemes/index.html#shabari" class="focus-visible">
+                    <a href="./govet_schemes/index.html#shabari" class="focus-visible">
                         <i class="fas fa-house-user"></i> शबरी आवास योजना
                     </a>
-                    
+
                     <!-- Financial Schemes -->
                     <div class="px-4 py-2 mt-2">
                         <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">आर्थिक योजना</p>
                     </div>
-                    <a href="/govet_schemes/index.html#pesa" class="focus-visible">
+                    <a href="./govet_schemes/index.html#pesa" class="focus-visible">
                         <i class="fas fa-leaf"></i> पेसा ५% अबंध निधी योजना
                     </a>
-                    <a href="/govet_schemes/index.html#finance" class="focus-visible">
+                    <a href="./govet_schemes/index.html#finance" class="focus-visible">
                         <i class="fas fa-coins"></i> १५वा वित्त आयोग
                     </a>
                 </div>
@@ -473,18 +497,18 @@ body {
 
             <!-- Help Center -->
             <li class="relative nav-item">
-                <a href="/help_center/index.html" 
-                   class="hover:text-olive py-4 px-3 xl:px-4 flex items-center nav-link focus-visible" 
-                   data-section="help">
+                <a href="./help_center/index.html"
+                    class="hover:text-olive py-4 px-3 xl:px-4 flex items-center nav-link focus-visible"
+                    data-section="help">
                     <i class="fas fa-headset mr-2"></i> हेल्प सेंटर
                 </a>
             </li>
 
             <!-- Contact -->
             <li class="relative nav-item">
-                <a href="/contact/index.html" 
-                   class="hover:text-olive py-4 px-3 xl:px-4 flex items-center nav-link focus-visible" 
-                   data-section="contact">
+                <a href="./contact/index.html"
+                    class="hover:text-olive py-4 px-3 xl:px-4 flex items-center nav-link focus-visible"
+                    data-section="contact">
                     <i class="fas fa-address-book mr-2"></i> संपर्क
                 </a>
             </li>
@@ -492,32 +516,28 @@ body {
 
         <div class="flex items-center space-x-3 md:space-x-4">
             <button class="complaint-btn lg-only hidden lg:block">
-                <a href="/complaint/index.html">
+                <a href="./complaint/index.html">
                     <i class="fas fa-comment-medical mr-2"></i> तक्रार नोंदवा
                 </a>
             </button>
-            
+
             <!-- Quick Action Buttons -->
             <div class="hidden lg:flex items-center space-x-2">
-                <a href="/appointemnet/index.html" 
-                   class="bg-olive text-white p-2 rounded-lg hover:bg-opacity-90 transition-colors focus-visible"
-                   aria-label="अपॉइंटमेंट बुक करा"
-                   title="अपॉइंटमेंट बुक करा">
+                <a href="./appointemnet/index.html"
+                    class="bg-olive text-white p-2 rounded-lg hover:bg-opacity-90 transition-colors focus-visible"
+                    aria-label="अपॉइंटमेंट बुक करा" title="अपॉइंटमेंट बुक करा">
                     <i class="fas fa-calendar-alt"></i>
                 </a>
-                <a href="/important_links/index.html" 
-                   class="bg-blue-600 text-white p-2 rounded-lg hover:bg-blue-700 transition-colors focus-visible"
-                   aria-label="उपयुक्त लिंक्स"
-                   title="उपयुक्त लिंक्स">
+                <a href="./important_links/index.html"
+                    class="bg-blue-600 text-white p-2 rounded-lg hover:bg-blue-700 transition-colors focus-visible"
+                    aria-label="उपयुक्त लिंक्स" title="उपयुक्त लिंक्स">
                     <i class="fas fa-external-link-alt"></i>
                 </a>
             </div>
-            
-            <button id="mobileMenuBtn" 
-                    class="text-2xl text-olive focus:outline-none mobile-menu-btn focus-visible p-2 rounded-lg hover:bg-gray-100"
-                    aria-label="मोबाईल मेनू उघडा"
-                    aria-expanded="false"
-                    aria-controls="mobileMenu">
+
+            <button id="mobileMenuBtn"
+                class="text-2xl text-olive focus:outline-none mobile-menu-btn focus-visible p-2 rounded-lg hover:bg-gray-100"
+                aria-label="मोबाईल मेनू उघडा" aria-expanded="false" aria-controls="mobileMenu">
                 <i class="fas fa-bars"></i>
             </button>
         </div>
@@ -527,16 +547,13 @@ body {
     <div id="mobileMenuOverlay" class="mobile-menu-overlay" aria-hidden="true"></div>
 
     <!-- Mobile Menu -->
-    <div id="mobileMenu" 
-         class="mobile-menu fixed inset-y-0 left-0 z-50 bg-white w-80 max-w-full shadow-2xl p-6 overflow-y-auto"
-         aria-label="मोबाईल नेव्हिगेशन मेनू"
-         aria-hidden="true"
-         role="dialog">
+    <div id="mobileMenu"
+        class="mobile-menu fixed inset-y-0 left-0 z-50 bg-white w-80 max-w-full shadow-2xl p-6 overflow-y-auto"
+        aria-label="मोबाईल नेव्हिगेशन मेनू" aria-hidden="true" role="dialog">
         <div class="flex justify-between items-center mb-8">
             <div class="flex items-center space-x-3">
-                <img src="/assets/logo-image/WhatsApp Image 2025-12-19 at 23.56.47.jpeg" 
-                     alt="Logo" 
-                     class="h-10 w-auto rounded-lg border-2 border-olive p-1">
+                <img src="./assets/logo-image/WhatsApp Image 2025-12-19 at 23.56.47.jpeg" alt="Logo"
+                    class="h-10 w-auto rounded-lg border-2 border-olive p-1">
                 <div>
                     <p class="font-bold text-olive">भारसिंगी (सहजापूर) ग्रामपंचायत</p>
                     <p class="text-xs text-gray-500 flex items-center">
@@ -544,9 +561,9 @@ body {
                     </p>
                 </div>
             </div>
-            <button id="closeMobileMenu" 
-                    class="text-2xl text-gray-500 hover:text-gray-700 focus:outline-none focus-visible p-2 rounded-lg"
-                    aria-label="मेनू बंद करा">
+            <button id="closeMobileMenu"
+                class="text-2xl text-gray-500 hover:text-gray-700 focus:outline-none focus-visible p-2 rounded-lg"
+                aria-label="मेनू बंद करा">
                 <i class="fas fa-times"></i>
             </button>
         </div>
@@ -554,83 +571,75 @@ body {
         <!-- Search in Mobile Menu -->
         <div class="mb-6">
             <div class="relative">
-                <input type="search" 
-                       placeholder="सेवा शोधा..." 
-                       class="w-full px-4 py-3 pl-10 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-olive focus:border-transparent">
+                <input type="search" placeholder="सेवा शोधा..."
+                    class="w-full px-4 py-3 pl-10 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-olive focus:border-transparent">
                 <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
             </div>
         </div>
 
         <ul class="space-y-1" role="menubar">
             <li role="none">
-                <a href="/home.html" 
-                   class="focus-visible" 
-                   role="menuitem"
-                   aria-current="page">
+                <a href="./client-side/home.html" class="focus-visible" role="menuitem" aria-current="page">
                     <i class="fas fa-home"></i> मुख्यपृष्ठ
                 </a>
             </li>
-            
+
             <!-- About Us Mobile Dropdown - UPDATED -->
             <li role="none">
-                <button class="dropdown-toggle focus-visible" 
-                        role="menuitem" 
-                        aria-expanded="false"
-                        aria-controls="about-dropdown">
+                <div> class="dropdown-toggle focus-visible"
+                    role="menuitem"
+                    aria-expanded="false"
+                    aria-controls="about-dropdown">
                     <div class="flex items-center">
-                        <i class="fas fa-info-circle"></i> आमच्याविषयी
+                        <i class="fas fa-info-circle"></i> 12sdfasdf
                     </div>
                     <i class="fas fa-chevron-down text-xs"></i>
-                </button>
+                </div>
                 <div id="about-dropdown" class="mobile-dropdown" role="menu">
-                    <a href="/amchyabaddal/index.html" class="focus-visible" role="menuitem">
-                        <i class="fas fa-info-circle"></i> आमच्याबद्दल
+                    <a href="../amchyabaddal/index.html" class="focus-visible" role="menuitem">
+                        <i class="fas fa-info-circle"></i> आमच्याबद्दल 123asdfasdf
                     </a>
-                    <a href="/padhadhikari/index.html" class="focus-visible" role="menuitem">
-                        <i class="fas fa-user-tie"></i> अधिकारी/पदाधिकारी
+                    <a href="../padhadhikari/index.html" class="focus-visible" role="menuitem">
+                        <i class="fas fa-user-tie"></i> अधिकारी/पदाधिकारी asdfasd
                     </a>
-                    <a href="/samitya/index.html" class="focus-visible" role="menuitem">
-                        <i class="fas fa-users-cog"></i> कार्यकारी मंडळ व समित्या
+                    <a href="../../samitya/index.html" class="focus-visible" role="menuitem">
+                        <i class="fas fa-users-cog"></i> कार्यकारी मंडळ व समित्या asdfasdf
                     </a>
-                    <a href="/photo_gallery/index.html" class="focus-visible" role="menuitem">
+                    <a href="../photo_gallery/index.html" class="focus-visible" role="menuitem">
                         <i class="fas fa-images"></i> फोटो गॅलरी
                     </a>
-                    <a href="/govet_schemes/index.html" class="focus-visible" role="menuitem">
-                        <i class="fas fa-list-alt"></i> शासकीय योजना
+                    <a href="../govet_schemes/index.html" class="focus-visible" role="menuitem">
+                        <i class="fas fa-list-alt"></i> asdadf शासकीय योजना assdfasdfa
                     </a>
                 </div>
             </li>
-            
+
             <!-- Administration Mobile Dropdown -->
             <li role="none">
-                <button class="dropdown-toggle focus-visible" 
-                        role="menuitem" 
-                        aria-expanded="false"
-                        aria-controls="admin-dropdown">
+                <button class="dropdown-toggle focus-visible" role="menuitem" aria-expanded="false"
+                    aria-controls="admin-dropdown">
                     <div class="flex items-center">
                         <i class="fas fa-university"></i> प्रशासन
                     </div>
                     <i class="fas fa-chevron-down text-xs"></i>
                 </button>
                 <div id="admin-dropdown" class="mobile-dropdown" role="menu">
-                    <a href="/management_team/index.html" class="focus-visible" role="menuitem">
+                    <a href="./management_team/index.html" class="focus-visible" role="menuitem">
                         <i class="fas fa-users-cog"></i> व्यवस्थापन समिती
                     </a>
-                    <a href="/padhadhikari/index.html" class="focus-visible" role="menuitem">
+                    <a href="./padhadhikari/index.html" class="focus-visible" role="menuitem">
                         <i class="fas fa-user-tie"></i> पदाधिकारी
                     </a>
-                    <a href="/organizational-structure.html" class="focus-visible" role="menuitem">
+                    <a href="./organizational-structure.html" class="focus-visible" role="menuitem">
                         <i class="fas fa-sitemap"></i> संघटनात्मक रचना
                     </a>
                 </div>
             </li>
-            
+
             <!-- Services Mobile Dropdown - UPDATED -->
             <li role="none">
-                <button class="dropdown-toggle focus-visible" 
-                        role="menuitem" 
-                        aria-expanded="false"
-                        aria-controls="services-dropdown">
+                <button class="dropdown-toggle focus-visible" role="menuitem" aria-expanded="false"
+                    aria-controls="services-dropdown">
                     <div class="flex items-center">
                         <i class="fas fa-hands-helping"></i> सेवा
                         <span class="notification-badge">5</span>
@@ -656,34 +665,32 @@ body {
                     <a href="/form/index.html#caste-certificate" class="focus-visible" role="menuitem">
                         <i class="fas fa-users"></i> जाती दाखला
                     </a> -->
-                    
+
                     <div class="px-4 py-2 border-b border-gray-100 mt-2">
                         <p class="text-xs font-semibold text-olive">ऑनलाईन सेवा</p>
                     </div>
-                    <a href="/complaint/index.html" class="focus-visible" role="menuitem">
+                    <a href="./complaint/index.html" class="focus-visible" role="menuitem">
                         <i class="fas fa-comment-medical"></i> तक्रार नोंदवा
                     </a>
-                    <a href="/appointemnet/index.html" class="focus-visible" role="menuitem">
+                    <a href="./appointemnet/index.html" class="focus-visible" role="menuitem">
                         <i class="fas fa-calendar-check"></i> अपॉइंटमेंट बुक करा
                     </a>
                     <!-- <a href="/online-payment.html" class="focus-visible" role="menuitem">
                         <i class="fas fa-credit-card"></i> ऑनलाईन पेमेंट
                     </a> -->
-                    <a href="/form/index.html" class="focus-visible" role="menuitem">
+                    <a href="./form/index.html" class="focus-visible" role="menuitem">
                         <i class="fas fa-download"></i> फॉर्म डाउनलोड
                     </a>
-                    <a href="/important_links/index.html" class="focus-visible" role="menuitem">
+                    <a href="./important_links/index.html" class="focus-visible" role="menuitem">
                         <i class="fas fa-link"></i> जनसुविधा लिंक्स
                     </a>
                 </div>
             </li>
-            
+
             <!-- Schemes Mobile Dropdown - UPDATED -->
             <li role="none">
-                <button class="dropdown-toggle focus-visible" 
-                        role="menuitem" 
-                        aria-expanded="false"
-                        aria-controls="schemes-dropdown">
+                <button class="dropdown-toggle focus-visible" role="menuitem" aria-expanded="false"
+                    aria-controls="schemes-dropdown">
                     <div class="flex items-center">
                         <i class="fas fa-list-alt"></i> योजना
                     </div>
@@ -693,44 +700,44 @@ body {
                     <div class="px-4 py-2 border-b border-gray-100">
                         <p class="text-xs font-semibold text-olive">आरोग्य योजना</p>
                     </div>
-                    <a href="/govet_schemes/index.html#ayushman" class="focus-visible" role="menuitem">
+                    <a href="./govet_schemes/index.html#ayushman" class="focus-visible" role="menuitem">
                         <i class="fas fa-heartbeat"></i> आयुष्मान भारत
                     </a>
-                    
+
                     <div class="px-4 py-2 border-b border-gray-100 mt-2">
                         <p class="text-xs font-semibold text-olive">महिला व बालकल्याण</p>
                     </div>
-                    <a href="/govet_schemes/index.html#ladki" class="focus-visible" role="menuitem">
+                    <a href="./govet_schemes/index.html#ladki" class="focus-visible" role="menuitem">
                         <i class="fas fa-heart"></i> लाडकी बहीण
                     </a>
-                    <a href="/govet_schemes/index.html#matru" class="focus-visible" role="menuitem">
+                    <a href="./govet_schemes/index.html#matru" class="focus-visible" role="menuitem">
                         <i class="fas fa-baby"></i> मातृ वंदना
                     </a>
-                    
+
                     <div class="px-4 py-2 border-b border-gray-100 mt-2">
                         <p class="text-xs font-semibold text-olive">पायाभूत सुविधा</p>
                     </div>
-                    <a href="/govet_schemes/index.html#swachh" class="focus-visible" role="menuitem">
+                    <a href="./govet_schemes/index.html#swachh" class="focus-visible" role="menuitem">
                         <i class="fas fa-broom"></i> स्वच्छ भारत
                     </a>
-                    <a href="/govet_schemes/index.html#jaljeevan" class="focus-visible" role="menuitem">
+                    <a href="./govet_schemes/index.html#jaljeevan" class="focus-visible" role="menuitem">
                         <i class="fas fa-tint"></i> जलजीवन
                     </a>
-                    
+
                     <div class="px-4 py-2 border-b border-gray-100 mt-2">
                         <p class="text-xs font-semibold text-olive">आवास योजना</p>
                     </div>
-                    <a href="/govet_schemes/index.html#ramai" class="focus-visible" role="menuitem">
+                    <a href="./govet_schemes/index.html#ramai" class="focus-visible" role="menuitem">
                         <i class="fas fa-home"></i> रमाई आवास
                     </a>
-                    <a href="/govet_schemes/index.html#shabari" class="focus-visible" role="menuitem">
+                    <a href="./govet_schemes/index.html#shabari" class="focus-visible" role="menuitem">
                         <i class="fas fa-house-user"></i> शबरी आवास
                     </a>
-                    
+
                     <div class="px-4 py-2 border-b border-gray-100 mt-2">
                         <p class="text-xs font-semibold text-olive">आर्थिक योजना</p>
                     </div>
-                    <a href="/govet_schemes/index.html#pesa" class="focus-visible" role="menuitem">
+                    <a href="./govet_schemes/index.html#pesa" class="focus-visible" role="menuitem">
                         <i class="fas fa-leaf"></i> पेसा निधी
                     </a>
                     <a href="/govet_schemes/index.html#finance" class="focus-visible" role="menuitem">
@@ -738,48 +745,38 @@ body {
                     </a>
                 </div>
             </li>
-            
+
             <!-- Help Center -->
             <li role="none">
-                <a href="/help_center/index.html" 
-                   class="focus-visible" 
-                   role="menuitem">
+                <a href="./help_center/index.html" class="focus-visible" role="menuitem">
                     <i class="fas fa-headset"></i> हेल्प सेंटर
                 </a>
             </li>
-            
+
             <!-- Contact -->
             <li role="none">
-                <a href="/contact/index.html" 
-                   class="focus-visible" 
-                   role="menuitem">
+                <a href="./contact/index.html" class="focus-visible" role="menuitem">
                     <i class="fas fa-address-book"></i> संपर्क
                 </a>
             </li>
-            
+
             <!-- Facilities -->
             <li role="none">
-                <a href="/facilities/index.html" 
-                   class="focus-visible" 
-                   role="menuitem">
+                <a href="/facilities/index.html" class="focus-visible" role="menuitem">
                     <i class="fas fa-city"></i> सुविधा
                 </a>
             </li>
-            
+
             <!-- Gallery -->
             <li role="none">
-                <a href="/photo_gallery/index.html" 
-                   class="focus-visible" 
-                   role="menuitem">
+                <a href="/photo_gallery/index.html" class="focus-visible" role="menuitem">
                     <i class="fas fa-images"></i> गॅलरी
                 </a>
             </li>
 
             <!-- Quick Downloads -->
             <li role="none">
-                <a href="/documents/index.html" 
-                   class="focus-visible" 
-                   role="menuitem">
+                <a href="/documents/index.html" class="focus-visible" role="menuitem">
                     <i class="fas fa-file-pdf"></i> दस्तऐवज
                 </a>
             </li>
@@ -789,25 +786,25 @@ body {
         <div class="mt-8 pt-8 border-t border-gray-200">
             <h4 class="font-bold text-olive mb-4 text-lg">द्रुत क्रिया</h4>
             <div class="grid grid-cols-2 gap-3">
-                <a href="/complaint/index.html" 
-                   class="text-center bg-orange-custom text-white hover:bg-opacity-90 py-3 rounded-lg text-sm font-medium flex items-center justify-center gap-2 focus-visible">
+                <a href="/complaint/index.html"
+                    class="text-center bg-orange-custom text-white hover:bg-opacity-90 py-3 rounded-lg text-sm font-medium flex items-center justify-center gap-2 focus-visible">
                     <i class="fas fa-comment-medical"></i> तक्रार नोंदवा
                 </a>
-                <a href="/appointemnet/index.html" 
-                   class="text-center bg-olive text-white hover:bg-opacity-90 py-3 rounded-lg text-sm font-medium flex items-center justify-center gap-2 focus-visible">
+                <a href="/appointemnet/index.html"
+                    class="text-center bg-olive text-white hover:bg-opacity-90 py-3 rounded-lg text-sm font-medium flex items-center justify-center gap-2 focus-visible">
                     <i class="fas fa-calendar-check"></i> अपॉइंटमेंट
                 </a>
-                <a href="/form/index.html" 
-                   class="text-center bg-blue-600 text-white hover:bg-blue-700 py-3 rounded-lg text-sm font-medium flex items-center justify-center gap-2 focus-visible">
+                <a href="/form/index.html"
+                    class="text-center bg-blue-600 text-white hover:bg-blue-700 py-3 rounded-lg text-sm font-medium flex items-center justify-center gap-2 focus-visible">
                     <i class="fas fa-file-certificate"></i> प्रमाणपत्रे
                 </a>
-                <a href="/online-payment.html" 
-                   class="text-center bg-green-custom text-white hover:bg-opacity-90 py-3 rounded-lg text-sm font-medium flex items-center justify-center gap-2 focus-visible">
+                <a href="/online-payment.html"
+                    class="text-center bg-green-custom text-white hover:bg-opacity-90 py-3 rounded-lg text-sm font-medium flex items-center justify-center gap-2 focus-visible">
                     <i class="fas fa-credit-card"></i> पेमेंट करा
                 </a>
             </div>
         </div>
-        
+
         <!-- Contact Info in Mobile Menu -->
         <div class="mt-8 pt-8 border-t border-gray-200">
             <h4 class="font-bold text-olive mb-4 text-lg">संपर्क माहिती</h4>
@@ -834,19 +831,19 @@ body {
                     </div>
                 </div>
                 <div class="flex justify-center space-x-4 mt-4">
-                    <a href="https://www.facebook.com/profile.php?id=61584820430103" 
-                       class="text-gray-500 hover:text-blue-600 transition-colors text-xl focus-visible p-2 rounded-full hover:bg-blue-50"
-                       aria-label="Facebook">
+                    <a href="https://www.facebook.com/profile.php?id=61584820430103"
+                        class="text-gray-500 hover:text-blue-600 transition-colors text-xl focus-visible p-2 rounded-full hover:bg-blue-50"
+                        aria-label="Facebook">
                         <i class="fab fa-facebook-f"></i>
                     </a>
-                    <a href="https://www.instagram.com/gpbharsingi?igsh=MTEzZWZmaDl4ZWJrcQ==" 
-                       class="text-gray-500 hover:text-pink-600 transition-colors text-xl focus-visible p-2 rounded-full hover:bg-pink-50"
-                       aria-label="Instagram">
+                    <a href="https://www.instagram.com/gpbharsingi?igsh=MTEzZWZmaDl4ZWJrcQ=="
+                        class="text-gray-500 hover:text-pink-600 transition-colors text-xl focus-visible p-2 rounded-full hover:bg-pink-50"
+                        aria-label="Instagram">
                         <i class="fab fa-instagram"></i>
                     </a>
-                    <a href="https://wa.me/919607042806" 
-                       class="text-gray-500 hover:text-green-600 transition-colors text-xl focus-visible p-2 rounded-full hover:bg-green-50"
-                       aria-label="WhatsApp">
+                    <a href="https://wa.me/919607042806"
+                        class="text-gray-500 hover:text-green-600 transition-colors text-xl focus-visible p-2 rounded-full hover:bg-green-50"
+                        aria-label="WhatsApp">
                         <i class="fab fa-whatsapp"></i>
                     </a>
                 </div>
@@ -859,22 +856,26 @@ body {
             <p class="text-xs text-gray-400 mt-1">सर्व हक्क राखीव</p>
         </div>
     </div>
+
+    
     <!-- Decorative background elements -->
     <div class="absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-[#51491E]/5 to-transparent -z-10"></div>
     <div class="absolute bottom-0 right-0 w-64 h-64 bg-gradient-to-tl from-[#6B6130]/5 to-transparent -z-10"></div>
-    
+
     <section class="py-12 md:py-16">
         <div class="max-w-7xl mx-auto px-4">
             <!-- Header -->
             <div class="text-center mb-12">
-                <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-[#51491E]/10 to-[#6B6130]/10 mb-6">
+                <div
+                    class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-[#51491E]/10 to-[#6B6130]/10 mb-6">
                     <i class="fas fa-file-download text-3xl text-[#6B6130]"></i>
                 </div>
                 <h1 class="text-4xl md:text-5xl font-bold mb-4 header-gradient">
                     📄 आवश्यक फॉर्म डाउनलोड
                 </h1>
                 <p class="text-gray-600 text-lg max-w-3xl mx-auto">
-                    ग्रामपंचायत संबंधित सर्व फॉर्म PDF स्वरूपात डाउनलोड करा. एकूण <span class="font-bold text-[#51491E]">८ फॉर्म</span> उपलब्ध आहेत.
+                    ग्रामपंचायत संबंधित सर्व फॉर्म PDF स्वरूपात डाउनलोड करा. एकूण <span
+                        class="font-bold text-[#51491E]">८ फॉर्म</span> उपलब्ध आहेत.
                 </p>
             </div>
 
@@ -891,7 +892,7 @@ body {
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="stats-card">
                     <div class="flex items-center">
                         <div class="bg-green-100 p-3 rounded-lg mr-4">
@@ -903,7 +904,7 @@ body {
                         </div>
                     </div>
                 </div>
-                
+
                 <!-- <div class="stats-card">
                     <div class="flex items-center">
                         <div class="bg-blue-100 p-3 rounded-lg mr-4">
@@ -911,348 +912,352 @@ body {
                         </div>
                         <div>
                             <!-- <p class="text-gray-500 text-sm">अद्ययावत</p> -->
-                            <!-- <p class="text-2xl font-bold text-gray-800">२ एप्रिल २०२४</p> -->
-                        </div>
-                    </div>
-                </div> -->
+                <!-- <p class="text-2xl font-bold text-gray-800">२ एप्रिल २०२४</p> -->
             </div>
+        </div>
+        </div> -->
+        </div>
 
-            <!-- Search Bar -->
-            <div class="search-container">
-                <div class="relative">
-                    <input type="text" id="searchInput" placeholder="फॉर्म शोधा (उदा. विधवा, कुटुंब, शौचालय...)" 
-                           class="w-full p-4 pl-14 rounded-2xl border border-gray-300 focus:border-[#6B6130] focus:ring-2 focus:ring-[#6B6130]/20 shadow-sm outline-none transition-all">
-                    <div class="absolute left-5 top-1/2 transform -translate-y-1/2">
-                        <i class="fas fa-search text-gray-400"></i>
-                    </div>
-                    <div class="absolute right-5 top-1/2 transform -translate-y-1/2">
-                        <button id="clearSearch" class="text-gray-400 hover:text-gray-600 hidden">
-                            <i class="fas fa-times"></i>
-                        </button>
-                    </div>
+        <!-- Search Bar -->
+        <div class="search-container">
+            <div class="relative">
+                <input type="text" id="searchInput" placeholder="फॉर्म शोधा (उदा. विधवा, कुटुंब, शौचालय...)"
+                    class="w-full p-4 pl-14 rounded-2xl border border-gray-300 focus:border-[#6B6130] focus:ring-2 focus:ring-[#6B6130]/20 shadow-sm outline-none transition-all">
+                <div class="absolute left-5 top-1/2 transform -translate-y-1/2">
+                    <i class="fas fa-search text-gray-400"></i>
                 </div>
-                <p class="text-gray-500 text-sm mt-2 text-center">
-                    टंकशब्द लिहून फॉर्म शोधा किंवा खाली दिलेल्या फॉर्म पसंत करा
+                <div class="absolute right-5 top-1/2 transform -translate-y-1/2">
+                    <button id="clearSearch" class="text-gray-400 hover:text-gray-600 hidden">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <p class="text-gray-500 text-sm mt-2 text-center">
+                टंकशब्द लिहून फॉर्म शोधा किंवा खाली दिलेल्या फॉर्म पसंत करा
+            </p>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="category-filter">
+            <button class="category-btn active" data-category="all">सर्व फॉर्म</button>
+            <button class="category-btn" data-category="declaration">स्वयंघोषणापत्र</button>
+            <button class="category-btn" data-category="certificate">प्रमाणपत्र</button>
+            <button class="category-btn" data-category="utility">उपयुक्तता</button>
+        </div>
+
+        <!-- Forms Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="formsGrid">
+            <!-- Form cards will be dynamically filtered -->
+
+            <!-- 1 -->
+            <div class="form-card" data-category="declaration"
+                data-search="कोणत्याही योजनेचा लाभ न घेतल्याचे स्वयंघोषणापत्र">
+                <div class="form-icon">
+                    <i class="fas fa-file-signature text-2xl text-[#51491E]"></i>
+                </div>
+                <div class="badge">स्वयंघोषणापत्र</div>
+                <h3 class="font-bold text-lg mb-3 text-gray-800">
+                    कोणत्याही योजनेचा लाभ न घेतल्याचे स्वयंघोषणापत्र
+                </h3>
+                <p class="text-gray-600 mb-6 flex-grow">
+                    कोणत्याही योजनेचा लाभ न घेतल्याचे स्वयंघोषणापत्र
                 </p>
+                <div class="file-size">
+                    <i class="fas fa-hdd mr-2"></i> आकार: १२५ KB
+                </div>
+                <a href="/assets/documents/कोणत्याही-योजनेचा-लाभ-न-घेतल्याचे-स्वयंघोषणापत्र.pdf" download
+                    class="download-btn mt-6">
+                    <i class="fas fa-download mr-3"></i> डाउनलोड करा
+                </a>
             </div>
 
-            <!-- Category Filter -->
-            <div class="category-filter">
-                <button class="category-btn active" data-category="all">सर्व फॉर्म</button>
-                <button class="category-btn" data-category="declaration">स्वयंघोषणापत्र</button>
-                <button class="category-btn" data-category="certificate">प्रमाणपत्र</button>
-                <button class="category-btn" data-category="utility">उपयुक्तता</button>
-            </div>
-
-            <!-- Forms Grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="formsGrid">
-                <!-- Form cards will be dynamically filtered -->
-                
-                <!-- 1 -->
-                <div class="form-card" data-category="declaration" data-search="कोणत्याही योजनेचा लाभ न घेतल्याचे स्वयंघोषणापत्र">
-                    <div class="form-icon">
-                        <i class="fas fa-file-signature text-2xl text-[#51491E]"></i>
-                    </div>
-                    <div class="badge">स्वयंघोषणापत्र</div>
-                    <h3 class="font-bold text-lg mb-3 text-gray-800">
-                        कोणत्याही योजनेचा लाभ न घेतल्याचे स्वयंघोषणापत्र
-                    </h3>
-                    <p class="text-gray-600 mb-6 flex-grow">
-                        कोणत्याही योजनेचा लाभ न घेतल्याचे स्वयंघोषणापत्र
-                    </p>
-                    <div class="file-size">
-                        <i class="fas fa-hdd mr-2"></i> आकार: १२५ KB
-                    </div>
-                    <a href="/assets/documents/कोणत्याही-योजनेचा-लाभ-न-घेतल्याचे-स्वयंघोषणापत्र.pdf" download class="download-btn mt-6">
-                        <i class="fas fa-download mr-3"></i> डाउनलोड करा
-                    </a>
+            <!-- 2 -->
+            <div class="form-card" data-category="declaration" data-search="परिवार असल्याबाबत स्वयंघोषणापत्र कुटुंब">
+                <div class="form-icon">
+                    <i class="fas fa-users text-2xl text-[#51491E]"></i>
                 </div>
-
-                <!-- 2 -->
-                <div class="form-card" data-category="declaration" data-search="परिवार असल्याबाबत स्वयंघोषणापत्र कुटुंब">
-                    <div class="form-icon">
-                        <i class="fas fa-users text-2xl text-[#51491E]"></i>
-                    </div>
-                    <div class="badge">स्वयंघोषणापत्र</div>
-                    <h3 class="font-bold text-lg mb-3 text-gray-800">
-                        परिवार असल्याबाबत स्वयंघोषणापत्र
-                    </h3>
-                    <p class="text-gray-600 mb-6 flex-grow">
-                        कुटुंब असल्याचे प्रमाणपत्र
-                    </p>
-                    <div class="file-size">
-                        <i class="fas fa-hdd mr-2"></i> आकार: ११० KB
-                    </div>
-                    <a href="/assets/documents/कोणत्याही-योजनेचा-लाभ-न-घेतल्याचे-स्वयंघोषणापत्र.pdf" download class="download-btn mt-6">
-                        <i class="fas fa-download mr-3"></i> डाउनलोड करा
-                    </a>
-                </div>
-
-                <!-- 3 -->
-                <div class="form-card" data-category="certificate" data-search="रहिवासी दाखला स्वयंघोषणापत्र स्थानिक">
-                    <div class="form-icon">
-                        <i class="fas fa-home text-2xl text-[#51491E]"></i>
-                    </div>
-                    <div class="badge">प्रमाणपत्र</div>
-                    <h3 class="font-bold text-lg mb-3 text-gray-800">
-                        रहिवासी दाखला स्वयंघोषणापत्र
-                    </h3>
-                    <p class="text-gray-600 mb-6 flex-grow">
-                        स्थानिक रहिवासी असल्याचे प्रमाणपत्र
-                    </p>
-                    <div class="file-size">
-                        <i class="fas fa-hdd mr-2"></i> आकार: ९८ KB
-                    </div>
-                    <a href="/assets/documents/रहिवाशी_दाखला_स्व_घोषणापत्र.pdf" download class="download-btn mt-6">
-                        <i class="fas fa-download mr-3"></i> डाउनलोड करा
-                    </a>
-                </div>
-
-                <!-- 4 -->
-                <div class="form-card" data-category="declaration" data-search="विधवा असल्याबाबत स्वयंघोषणापत्र आवृत्ती १">
-                    <div class="form-icon">
-                        <i class="fas fa-female text-2xl text-[#51491E]"></i>
-                    </div>
-                    <div class="badge">स्वयंघोषणापत्र</div>
-                    <h3 class="font-bold text-lg mb-3 text-gray-800">
-                        विधवा असल्याबाबत स्वयंघोषणापत्र (आवृत्ती 1)
-                    </h3>
-                    <p class="text-gray-600 mb-6 flex-grow">
-                        विधवा प्रमाणपत्र (आवृत्ती 1)
-                    </p>
-                    <div class="file-size">
-                        <i class="fas fa-hdd mr-2"></i> आकार: १३५ KB
-                    </div>
-                    <a href="/assets/documents/विधवा-असल्याबाबत-स्वयंघोषणापत्र-1.pdf" download class="download-btn mt-6">
-                        <i class="fas fa-download mr-3"></i> डाउनलोड करा
-                    </a>
-                </div>
-
-                <!-- 5 -->
-                <div class="form-card" data-category="declaration" data-search="विभक्त कुटुंब असल्यास स्वयंघोषणापत्र">
-                    <div class="form-icon">
-                        <i class="fas fa-user-friends text-2xl text-[#51491E]"></i>
-                    </div>
-                    <div class="badge">स्वयंघोषणापत्र</div>
-                    <h3 class="font-bold text-lg mb-3 text-gray-800">
-                        विभक्त-कुटुंब-असल्यास-स्वयंघोषणापत्र
-                    </h3>
-                    <p class="text-gray-600 mb-6 flex-grow">
-                        विभक्त-कुटुंब-असल्यास-स्वयंघोषणापत्र
-                    </p>
-                    <div class="file-size">
-                        <i class="fas fa-hdd mr-2"></i> आकार: १०५ KB
-                    </div>
-                    <a href="/assets/documents/विभक्त-कुटुंब-असल्यास-स्वयंघोषणापत्र.pdf" download class="download-btn mt-6">
-                        <i class="fas fa-download mr-3"></i> डाउनलोड करा
-                    </a>
-                </div>
-
-                <!-- 6 -->
-                <div class="form-card" data-category="utility" data-search="विज जोडणी स्वयंघोषणापत्र वीज">
-                    <div class="form-icon">
-                        <i class="fas fa-bolt text-2xl text-[#51491E]"></i>
-                    </div>
-                    <div class="badge">उपयुक्तता</div>
-                    <h3 class="font-bold text-lg mb-3 text-gray-800">
-                        विज जोडणी स्वयंघोषणापत्र
-                    </h3>
-                    <p class="text-gray-600 mb-6 flex-grow">
-                        वीज जोडणीसाठी आवश्यक स्वयंघोषणा
-                    </p>
-                    <div class="file-size">
-                        <i class="fas fa-hdd mr-2"></i> आकार: १५० KB
-                    </div>
-                    <a href="/assets/documents/वीज-जोडणी-स्वयंघोषणापत्र.pdf" download class="download-btn mt-6">
-                        <i class="fas fa-download mr-3"></i> डाउनलोड करा
-                    </a>
-                </div>
-
-                <!-- 7 -->
-                <div class="form-card" data-category="utility" data-search="शौचालय असल्याबाबत स्वयंघोषणापत्र">
-                    <div class="form-icon">
-                        <i class="fas fa-toilet text-2xl text-[#51491E]"></i>
-                    </div>
-                    <div class="badge">उपयुक्तता</div>
-                    <h3 class="font-bold text-lg mb-3 text-gray-800">
-                        शौचालय-असल्याबाबत-स्वयंघोषणापत्र
-                    </h3>
-                    <p class="text-gray-600 mb-6 flex-grow">
-                        शौचालय-असल्याबाबत-स्वयंघोषणापत्र
-                    </p>
-                    <div class="file-size">
-                        <i class="fas fa-hdd mr-2"></i> आकार: ९५ KB
-                    </div>
-                    <a href="/assets/documents/शौचालय-असल्याबाबत-स्वयंघोषणापत्र.pdf" download class="download-btn mt-6">
-                        <i class="fas fa-download mr-3"></i> डाउनलोड करा
-                    </a>
-                </div>
-
-                <!-- 8 -->
-                <div class="form-card" data-category="declaration" data-search="विधवा असल्याबाबत स्वयंघोषणापत्र सामान्य">
-                    <div class="form-icon">
-                        <i class="fas fa-file-contract text-2xl text-[#51491E]"></i>
-                    </div>
-                    <div class="badge">स्वयंघोषणापत्र</div>
-                    <h3 class="font-bold text-lg mb-3 text-gray-800">
-                        विधवा असल्याबाबत स्वयंघोषणापत्र
-                    </h3>
-                    <p class="text-gray-600 mb-6 flex-grow">
-                        विधवा प्रमाणपत्र (सामान्य)
-                    </p>
-                    <div class="file-size">
-                        <i class="fas fa-hdd mr-2"></i> आकार: १२० KB
-                    </div>
-                    <a href="/assets/documents/हयात-असल्याबाबत-स्वयंघोषणापत्र.pdf" download class="download-btn mt-6">
-                        <i class="fas fa-download mr-3"></i> डाउनलोड करा
-                    </a>
-                </div>
-            </div>
-
-            <!-- No Results Message -->
-            <div id="noResults" class="text-center py-12 hidden">
-                <div class="bg-gray-50 rounded-2xl p-8 max-w-md mx-auto">
-                    <i class="fas fa-file-search text-5xl text-gray-400 mb-4"></i>
-                    <h3 class="text-xl font-bold text-gray-700 mb-2">फॉर्म सापडले नाही</h3>
-                    <p class="text-gray-600">तुमच्या शोधाशी जुळणारा फॉर्म सापडला नाही. कृपया वेगळे शब्द वापरून पहा.</p>
-                </div>
-            </div>
-
-            <!-- Footer Note -->
-            <div class="mt-12 pt-8 border-t border-gray-200 text-center">
-                <p class="text-gray-600">
-                    <i class="fas fa-info-circle text-[#6B6130] mr-2"></i>
-                    सर्व फॉर्म PDF स्वरूपात आहेत. डाउनलोड केल्यानंतर ते प्रिंट करून भरा.
+                <div class="badge">स्वयंघोषणापत्र</div>
+                <h3 class="font-bold text-lg mb-3 text-gray-800">
+                    परिवार असल्याबाबत स्वयंघोषणापत्र
+                </h3>
+                <p class="text-gray-600 mb-6 flex-grow">
+                    कुटुंब असल्याचे प्रमाणपत्र
                 </p>
-                <!-- <p class="text-gray-500 text-sm mt-2">
+                <div class="file-size">
+                    <i class="fas fa-hdd mr-2"></i> आकार: ११० KB
+                </div>
+                <a href="/assets/documents/कोणत्याही-योजनेचा-लाभ-न-घेतल्याचे-स्वयंघोषणापत्र.pdf" download
+                    class="download-btn mt-6">
+                    <i class="fas fa-download mr-3"></i> डाउनलोड करा
+                </a>
+            </div>
+
+            <!-- 3 -->
+            <div class="form-card" data-category="certificate" data-search="रहिवासी दाखला स्वयंघोषणापत्र स्थानिक">
+                <div class="form-icon">
+                    <i class="fas fa-home text-2xl text-[#51491E]"></i>
+                </div>
+                <div class="badge">प्रमाणपत्र</div>
+                <h3 class="font-bold text-lg mb-3 text-gray-800">
+                    रहिवासी दाखला स्वयंघोषणापत्र
+                </h3>
+                <p class="text-gray-600 mb-6 flex-grow">
+                    स्थानिक रहिवासी असल्याचे प्रमाणपत्र
+                </p>
+                <div class="file-size">
+                    <i class="fas fa-hdd mr-2"></i> आकार: ९८ KB
+                </div>
+                <a href="/assets/documents/रहिवाशी_दाखला_स्व_घोषणापत्र.pdf" download class="download-btn mt-6">
+                    <i class="fas fa-download mr-3"></i> डाउनलोड करा
+                </a>
+            </div>
+
+            <!-- 4 -->
+            <div class="form-card" data-category="declaration" data-search="विधवा असल्याबाबत स्वयंघोषणापत्र आवृत्ती १">
+                <div class="form-icon">
+                    <i class="fas fa-female text-2xl text-[#51491E]"></i>
+                </div>
+                <div class="badge">स्वयंघोषणापत्र</div>
+                <h3 class="font-bold text-lg mb-3 text-gray-800">
+                    विधवा असल्याबाबत स्वयंघोषणापत्र (आवृत्ती 1)
+                </h3>
+                <p class="text-gray-600 mb-6 flex-grow">
+                    विधवा प्रमाणपत्र (आवृत्ती 1)
+                </p>
+                <div class="file-size">
+                    <i class="fas fa-hdd mr-2"></i> आकार: १३५ KB
+                </div>
+                <a href="/assets/documents/विधवा-असल्याबाबत-स्वयंघोषणापत्र-1.pdf" download class="download-btn mt-6">
+                    <i class="fas fa-download mr-3"></i> डाउनलोड करा
+                </a>
+            </div>
+
+            <!-- 5 -->
+            <div class="form-card" data-category="declaration" data-search="विभक्त कुटुंब असल्यास स्वयंघोषणापत्र">
+                <div class="form-icon">
+                    <i class="fas fa-user-friends text-2xl text-[#51491E]"></i>
+                </div>
+                <div class="badge">स्वयंघोषणापत्र</div>
+                <h3 class="font-bold text-lg mb-3 text-gray-800">
+                    विभक्त-कुटुंब-असल्यास-स्वयंघोषणापत्र
+                </h3>
+                <p class="text-gray-600 mb-6 flex-grow">
+                    विभक्त-कुटुंब-असल्यास-स्वयंघोषणापत्र
+                </p>
+                <div class="file-size">
+                    <i class="fas fa-hdd mr-2"></i> आकार: १०५ KB
+                </div>
+                <a href="/assets/documents/विभक्त-कुटुंब-असल्यास-स्वयंघोषणापत्र.pdf" download class="download-btn mt-6">
+                    <i class="fas fa-download mr-3"></i> डाउनलोड करा
+                </a>
+            </div>
+
+            <!-- 6 -->
+            <div class="form-card" data-category="utility" data-search="विज जोडणी स्वयंघोषणापत्र वीज">
+                <div class="form-icon">
+                    <i class="fas fa-bolt text-2xl text-[#51491E]"></i>
+                </div>
+                <div class="badge">उपयुक्तता</div>
+                <h3 class="font-bold text-lg mb-3 text-gray-800">
+                    विज जोडणी स्वयंघोषणापत्र
+                </h3>
+                <p class="text-gray-600 mb-6 flex-grow">
+                    वीज जोडणीसाठी आवश्यक स्वयंघोषणा
+                </p>
+                <div class="file-size">
+                    <i class="fas fa-hdd mr-2"></i> आकार: १५० KB
+                </div>
+                <a href="/assets/documents/वीज-जोडणी-स्वयंघोषणापत्र.pdf" download class="download-btn mt-6">
+                    <i class="fas fa-download mr-3"></i> डाउनलोड करा
+                </a>
+            </div>
+
+            <!-- 7 -->
+            <div class="form-card" data-category="utility" data-search="शौचालय असल्याबाबत स्वयंघोषणापत्र">
+                <div class="form-icon">
+                    <i class="fas fa-toilet text-2xl text-[#51491E]"></i>
+                </div>
+                <div class="badge">उपयुक्तता</div>
+                <h3 class="font-bold text-lg mb-3 text-gray-800">
+                    शौचालय-असल्याबाबत-स्वयंघोषणापत्र
+                </h3>
+                <p class="text-gray-600 mb-6 flex-grow">
+                    शौचालय-असल्याबाबत-स्वयंघोषणापत्र
+                </p>
+                <div class="file-size">
+                    <i class="fas fa-hdd mr-2"></i> आकार: ९५ KB
+                </div>
+                <a href="/assets/documents/शौचालय-असल्याबाबत-स्वयंघोषणापत्र.pdf" download class="download-btn mt-6">
+                    <i class="fas fa-download mr-3"></i> डाउनलोड करा
+                </a>
+            </div>
+
+            <!-- 8 -->
+            <div class="form-card" data-category="declaration" data-search="विधवा असल्याबाबत स्वयंघोषणापत्र सामान्य">
+                <div class="form-icon">
+                    <i class="fas fa-file-contract text-2xl text-[#51491E]"></i>
+                </div>
+                <div class="badge">स्वयंघोषणापत्र</div>
+                <h3 class="font-bold text-lg mb-3 text-gray-800">
+                    विधवा असल्याबाबत स्वयंघोषणापत्र
+                </h3>
+                <p class="text-gray-600 mb-6 flex-grow">
+                    विधवा प्रमाणपत्र (सामान्य)
+                </p>
+                <div class="file-size">
+                    <i class="fas fa-hdd mr-2"></i> आकार: १२० KB
+                </div>
+                <a href="/assets/documents/हयात-असल्याबाबत-स्वयंघोषणापत्र.pdf" download class="download-btn mt-6">
+                    <i class="fas fa-download mr-3"></i> डाउनलोड करा
+                </a>
+            </div>
+        </div>
+
+        <!-- No Results Message -->
+        <div id="noResults" class="text-center py-12 hidden">
+            <div class="bg-gray-50 rounded-2xl p-8 max-w-md mx-auto">
+                <i class="fas fa-file-search text-5xl text-gray-400 mb-4"></i>
+                <h3 class="text-xl font-bold text-gray-700 mb-2">फॉर्म सापडले नाही</h3>
+                <p class="text-gray-600">तुमच्या शोधाशी जुळणारा फॉर्म सापडला नाही. कृपया वेगळे शब्द वापरून पहा.</p>
+            </div>
+        </div>
+
+        <!-- Footer Note -->
+        <div class="mt-12 pt-8 border-t border-gray-200 text-center">
+            <p class="text-gray-600">
+                <i class="fas fa-info-circle text-[#6B6130] mr-2"></i>
+                सर्व फॉर्म PDF स्वरूपात आहेत. डाउनलोड केल्यानंतर ते प्रिंट करून भरा.
+            </p>
+            <!-- <p class="text-gray-500 text-sm mt-2">
                     अंतिम अद्ययावत: २ एप्रिल २०२४ | ग्रामपंचायत कार्यालय, महाराष्ट्र
                 </p> -->
-            </div>
+        </div>
         </div>
     </section>
 
     <script>
-        
-document.addEventListener('DOMContentLoaded', function () {
 
-    /* ================= SEARCH & FILTER ================= */
-    const searchInput = document.getElementById('searchInput');
-    const clearSearchBtn = document.getElementById('clearSearch');
-    const formCards = document.querySelectorAll('.form-card');
-    const formsGrid = document.getElementById('formsGrid');
-    const noResults = document.getElementById('noResults');
-    const categoryBtns = document.querySelectorAll('.category-btn');
+        document.addEventListener('DOMContentLoaded', function () {
 
-    if (searchInput) {
-        searchInput.addEventListener('input', function () {
-            const searchTerm = this.value.toLowerCase().trim();
-            let visible = 0;
+            /* ================= SEARCH & FILTER ================= */
+            const searchInput = document.getElementById('searchInput');
+            const clearSearchBtn = document.getElementById('clearSearch');
+            const formCards = document.querySelectorAll('.form-card');
+            const formsGrid = document.getElementById('formsGrid');
+            const noResults = document.getElementById('noResults');
+            const categoryBtns = document.querySelectorAll('.category-btn');
 
-            clearSearchBtn?.classList.toggle('hidden', !searchTerm);
+            if (searchInput) {
+                searchInput.addEventListener('input', function () {
+                    const searchTerm = this.value.toLowerCase().trim();
+                    let visible = 0;
 
-            formCards.forEach(card => {
-                const data = (card.dataset.search || '').toLowerCase();
-                const show = data.includes(searchTerm) || !searchTerm;
-                card.style.display = show ? 'flex' : 'none';
-                if (show) visible++;
+                    clearSearchBtn?.classList.toggle('hidden', !searchTerm);
+
+                    formCards.forEach(card => {
+                        const data = (card.dataset.search || '').toLowerCase();
+                        const show = data.includes(searchTerm) || !searchTerm;
+                        card.style.display = show ? 'flex' : 'none';
+                        if (show) visible++;
+                    });
+
+                    noResults?.classList.toggle('hidden', visible !== 0);
+                    formsGrid?.classList.toggle('hidden', visible === 0);
+                });
+            }
+
+            clearSearchBtn?.addEventListener('click', () => {
+                searchInput.value = '';
+                searchInput.focus();
+                clearSearchBtn.classList.add('hidden');
+
+                formCards.forEach(card => card.style.display = 'flex');
+                noResults?.classList.add('hidden');
+                formsGrid?.classList.remove('hidden');
             });
 
-            noResults?.classList.toggle('hidden', visible !== 0);
-            formsGrid?.classList.toggle('hidden', visible === 0);
-        });
-    }
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
 
-    clearSearchBtn?.addEventListener('click', () => {
-        searchInput.value = '';
-        searchInput.focus();
-        clearSearchBtn.classList.add('hidden');
+                    const cat = this.dataset.category;
+                    let visible = 0;
 
-        formCards.forEach(card => card.style.display = 'flex');
-        noResults?.classList.add('hidden');
-        formsGrid?.classList.remove('hidden');
-    });
+                    formCards.forEach(card => {
+                        const show = cat === 'all' || card.dataset.category === cat;
+                        card.style.display = show ? 'flex' : 'none';
+                        if (show) visible++;
+                    });
 
-    categoryBtns.forEach(btn => {
-        btn.addEventListener('click', function () {
-            categoryBtns.forEach(b => b.classList.remove('active'));
-            this.classList.add('active');
+                    noResults?.classList.toggle('hidden', visible !== 0);
+                    formsGrid?.classList.toggle('hidden', visible === 0);
 
-            const cat = this.dataset.category;
-            let visible = 0;
-
-            formCards.forEach(card => {
-                const show = cat === 'all' || card.dataset.category === cat;
-                card.style.display = show ? 'flex' : 'none';
-                if (show) visible++;
+                    searchInput.value = '';
+                    clearSearchBtn?.classList.add('hidden');
+                });
             });
 
-            noResults?.classList.toggle('hidden', visible !== 0);
-            formsGrid?.classList.toggle('hidden', visible === 0);
+            /* ================= MOBILE MENU ================= */
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const closeMobileMenu = document.getElementById('closeMobileMenu');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
 
-            searchInput.value = '';
-            clearSearchBtn?.classList.add('hidden');
+            function openMobileNav() {
+                mobileMenu?.classList.add('open');
+                mobileMenuOverlay?.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeMobileNav() {
+                mobileMenu?.classList.remove('open');
+                mobileMenuOverlay?.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            mobileMenuBtn?.addEventListener('click', openMobileNav);
+            closeMobileMenu?.addEventListener('click', closeMobileNav);
+            mobileMenuOverlay?.addEventListener('click', closeMobileNav);
+
+            /* ================= STICKY HEADER ================= */
+            const mainNav = document.getElementById('mainNav');
+            let lastScroll = 0;
+
+            window.addEventListener('scroll', () => {
+                if (!mainNav) return;
+
+                const top = window.scrollY;
+                mainNav.classList.toggle('sticky-header', top > 100);
+                mainNav.style.transform =
+                    top > lastScroll && top > 200 ? 'translateY(-100%)' : 'translateY(0)';
+                lastScroll = top;
+            });
+
+            /* ================= SMOOTH SCROLL ================= */
+            document.querySelectorAll('a[href^="#"]').forEach(a => {
+                a.addEventListener('click', e => {
+                    const target = document.querySelector(a.getAttribute('href'));
+                    if (!target) return;
+                    e.preventDefault();
+                    closeMobileNav();
+                    window.scrollTo({ top: target.offsetTop - 100, behavior: 'smooth' });
+                });
+            });
+
+            /* ================= PAGE STATUS ================= */
+            const statusIndicator = document.querySelector('.status-indicator');
+            if (statusIndicator) {
+                const h = new Date().getHours();
+                statusIndicator.style.background =
+                    h >= 10 && h < 18 ? '#10b981' : '#ef4444';
+            }
+
+            console.log('ग्रामपंचायत भारसिंगी वेबसाइट JS loaded successfully');
         });
-    });
+    </script>
 
-    /* ================= MOBILE MENU ================= */
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const closeMobileMenu = document.getElementById('closeMobileMenu');
-    const mobileMenu = document.getElementById('mobileMenu');
-    const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
 
-    function openMobileNav() {
-        mobileMenu?.classList.add('open');
-        mobileMenuOverlay?.classList.add('active');
-        document.body.style.overflow = 'hidden';
-    }
-
-    function closeMobileNav() {
-        mobileMenu?.classList.remove('open');
-        mobileMenuOverlay?.classList.remove('active');
-        document.body.style.overflow = '';
-    }
-
-    mobileMenuBtn?.addEventListener('click', openMobileNav);
-    closeMobileMenu?.addEventListener('click', closeMobileNav);
-    mobileMenuOverlay?.addEventListener('click', closeMobileNav);
-
-    /* ================= STICKY HEADER ================= */
-    const mainNav = document.getElementById('mainNav');
-    let lastScroll = 0;
-
-    window.addEventListener('scroll', () => {
-        if (!mainNav) return;
-
-        const top = window.scrollY;
-        mainNav.classList.toggle('sticky-header', top > 100);
-        mainNav.style.transform =
-            top > lastScroll && top > 200 ? 'translateY(-100%)' : 'translateY(0)';
-        lastScroll = top;
-    });
-
-    /* ================= SMOOTH SCROLL ================= */
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-        a.addEventListener('click', e => {
-            const target = document.querySelector(a.getAttribute('href'));
-            if (!target) return;
-            e.preventDefault();
-            closeMobileNav();
-            window.scrollTo({ top: target.offsetTop - 100, behavior: 'smooth' });
-        });
-    });
-
-    /* ================= PAGE STATUS ================= */
-    const statusIndicator = document.querySelector('.status-indicator');
-    if (statusIndicator) {
-        const h = new Date().getHours();
-        statusIndicator.style.background =
-            h >= 10 && h < 18 ? '#10b981' : '#ef4444';
-    }
-
-    console.log('ग्रामपंचायत भारसिंगी वेबसाइट JS loaded successfully');
-});
-</script>
-
-    
 </body>
+
 </html>

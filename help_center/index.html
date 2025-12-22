@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="mr">
+
 <head>
     <meta charset="UTF-8">
     <title> ग्रामपंचायत भारसिंगी | फॉर्म डाउनलोड</title>
@@ -7,12 +8,15 @@
 
     <!-- Tailwind -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    
+
     <!-- Google Fonts for Devanagari -->
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../utility/headers_style.css">
 
     <style>
         body {
@@ -21,783 +25,259 @@
             min-height: 100vh;
         }
 
-            /* ============================= */
-        /* ROOT VARIABLES (Header Uses) */
-        /* ============================= */
+        /* ===== VARIABLES & RESET ===== */
         :root {
-      --primary-olive: #51491e;
-      --accent-orange: #e67e22;
-      --dark-cream: #f5eed9;
-      --light-olive: #6b6130;
-      --success-green: #10b981;
-    }
-
-    /* ============================= */
-    /* COMMON HEADER UTILITIES */
-    /* ============================= */
-    .text-olive {
-      color: var(--primary-olive);
-    }
-    .bg-olive {
-      background-color: var(--primary-olive);
-    }
-    .bg-orange-custom {
-      background-color: var(--accent-orange);
-    }
-    .bg-green-custom {
-      background-color: var(--success-green);
-    }
-
-    /* ============================= */
-    /* TOP HEADER BAR - ENHANCED */
-    /* ============================= */
-    .header-top {
-      background: linear-gradient(
-        135deg,
-        var(--primary-olive) 0%,
-        #6b6130 100%
-      );
-      border-bottom: none;
-      color: white;
-    }
-
-    .header-top a {
-      color: rgba(255, 255, 255, 0.9);
-    }
-    .header-top a:hover {
-      color: white;
-    }
-    .header-top i {
-      color: var(--dark-cream);
-    }
-    .header-top span {
-      color: rgba(255, 255, 255, 0.9);
-    }
-
-    /* Status Indicator */
-    .status-indicator {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      background-color: #10b981;
-      border-radius: 50%;
-      margin-right: 6px;
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%,
-      100% {
-        opacity: 1;
-      }
-      50% {
-        opacity: 0.5;
-      }
-    }
-
-    /* ============================= */
-    /* MAIN NAVIGATION - ENHANCED */
-    /* ============================= */
-    .nav-item {
-      position: relative;
-    }
-
-    /* Hover effect for all nav items */
-    .nav-item > a:hover {
-      color: var(--accent-orange);
-    }
-
-    /* ============================= */
-    /* DROPDOWN MENU (DESKTOP) - ENHANCED */
-    /* ============================= */
-    .nav-item.group:hover .dropdown-menu {
-      display: block;
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-    }
-
-    .dropdown-menu {
-      display: none;
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(15px);
-      position: absolute;
-      top: 100%;
-      left: -10px;
-      min-width: 300px;
-      background-color: #ffffff;
-      border-top: 3px solid var(--accent-orange);
-      border-radius: 0 0 12px 12px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-      transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-      z-index: 1000;
-      overflow: hidden;
-    }
-
-    .dropdown-menu a {
-      display: flex;
-      align-items: center;
-      padding: 14px 24px;
-      color: #374151;
-      font-size: 0.95rem;
-      font-weight: 500;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-      transition: all 0.2s ease;
-      position: relative;
-    }
-
-    .dropdown-menu a:hover {
-      background: linear-gradient(
-        to right,
-        rgba(230, 126, 34, 0.05),
-        rgba(230, 126, 34, 0.1)
-      );
-      color: var(--primary-olive);
-      padding-left: 30px;
-    }
-
-    .dropdown-menu a:hover::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 4px;
-      background: var(--accent-orange);
-      border-radius: 0 2px 2px 0;
-    }
-
-    .dropdown-menu a i {
-      margin-right: 12px;
-      color: var(--accent-orange);
-      width: 20px;
-      text-align: center;
-      font-size: 1rem;
-    }
-
-    /* Popular badge */
-    .popular-badge {
-      background: linear-gradient(135deg, var(--accent-orange), #e67e22);
-      color: white;
-      padding: 2px 8px;
-      border-radius: 12px;
-      font-size: 0.7rem;
-      margin-left: 8px;
-      animation: pulse 2s infinite;
-    }
-
-    /* ============================= */
-    /* MOBILE MENU - ENHANCED */
-    /* ============================= */
-    .mobile-menu {
-      transform: translateX(-100%);
-      transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-    }
-
-    .mobile-menu.open {
-      transform: translateX(0);
-      box-shadow: 20px 0 40px rgba(0, 0, 0, 0.2);
-    }
-
-    /* Overlay for mobile menu */
-    .mobile-menu-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(0, 0, 0, 0.5);
-      z-index: 49;
-      opacity: 0;
-      visibility: hidden;
-      transition: all 0.3s ease;
-    }
-
-    .mobile-menu-overlay.active {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    /* ============================= */
-    /* MOBILE DROPDOWN STYLES - ENHANCED */
-    /* ============================= */
-    .mobile-dropdown {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-      background: #ffffff;
-      border-radius: 10px;
-      margin: 8px 0;
-      border: 1px solid #e5e7eb;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    }
-
-    .mobile-dropdown.open {
-      max-height: 1000px;
-    }
-
-    .mobile-dropdown a {
-      display: flex;
-      align-items: center;
-      padding: 14px 20px 14px 48px;
-      color: #4b5563;
-      text-decoration: none;
-      border-bottom: 1px solid #f3f4f6;
-      font-weight: 500;
-      transition: all 0.2s ease;
-    }
-
-    .mobile-dropdown a:hover {
-      background-color: #f9fafb;
-      color: var(--primary-olive);
-      padding-left: 52px;
-    }
-
-    .mobile-dropdown a:last-child {
-      border-bottom: none;
-    }
-
-    .mobile-dropdown a i {
-      margin-right: 12px;
-      color: var(--accent-orange);
-      width: 18px;
-      text-align: center;
-    }
-
-    .dropdown-toggle {
-      width: 100%;
-      text-align: left;
-      padding: 16px;
-      border-radius: 12px;
-      transition: all 0.3s ease;
-      background: white;
-      border: 1px solid #e5e7eb;
-      font-size: 1rem;
-      font-weight: 600;
-      color: #374151;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 8px 0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    }
-
-    .dropdown-toggle:hover {
-      background: linear-gradient(
-        to right,
-        rgba(81, 73, 30, 0.05),
-        rgba(81, 73, 30, 0.1)
-      );
-      border-color: var(--primary-olive);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(81, 73, 30, 0.1);
-    }
-
-    .dropdown-toggle.open {
-      background: linear-gradient(
-        to right,
-        rgba(230, 126, 34, 0.1),
-        rgba(230, 126, 34, 0.05)
-      );
-      border-color: var(--accent-orange);
-      color: var(--primary-olive);
-    }
-
-    .dropdown-toggle i.fa-chevron-down {
-      transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-      font-size: 0.9rem;
-    }
-
-    .dropdown-toggle.open i.fa-chevron-down {
-      transform: rotate(180deg);
-      color: var(--accent-orange);
-    }
-
-    /* ============================= */
-    /* MOBILE MENU LINKS - ENHANCED */
-    /* ============================= */
-    .mobile-menu a:not(.dropdown-toggle) {
-      display: flex;
-      align-items: center;
-      font-weight: 600;
-      color: #374151;
-      padding: 16px;
-      border-radius: 12px;
-      transition: all 0.3s ease;
-      background: white;
-      border: 1px solid #e5e7eb;
-      margin: 8px 0;
-      text-decoration: none;
-    }
-
-    .mobile-menu a:not(.dropdown-toggle):hover {
-      background: linear-gradient(
-        to right,
-        rgba(81, 73, 30, 0.05),
-        rgba(81, 73, 30, 0.1)
-      );
-      border-color: var(--primary-olive);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(81, 73, 30, 0.1);
-    }
-
-    .mobile-menu a i {
-      color: var(--primary-olive);
-      margin-right: 16px;
-      width: 20px;
-      text-align: center;
-      font-size: 1.1rem;
-    }
-
-    /* ============================= */
-    /* BUTTONS IN HEADER - ENHANCED */
-    /* ============================= */
-    .complaint-btn {
-      background: linear-gradient(
-        135deg,
-        var(--accent-orange) 0%,
-        #d35400 100%
-      );
-      color: white;
-      padding: 12px 24px;
-      border-radius: 10px;
-      font-weight: 600;
-      border: none;
-      box-shadow: 0 8px 20px rgba(230, 126, 34, 0.3);
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .complaint-btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 25px rgba(230, 126, 34, 0.4);
-    }
-
-    .complaint-btn:active {
-      transform: translateY(-1px);
-    }
-
-    .complaint-btn i {
-      margin-right: 8px;
-    }
-
-    /* ============================= */
-    /* ACTIVE NAVIGATION INDICATOR */
-    /* ============================= */
-    .nav-active {
-      color: var(--accent-orange) !important;
-      font-weight: 700;
-    }
-
-    .nav-active::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 60%;
-      height: 3px;
-      background: linear-gradient(
-        to right,
-        var(--accent-orange),
-        var(--primary-olive)
-      );
-      border-radius: 3px 3px 0 0;
-      animation: slideIn 0.3s ease;
-    }
-
-    @keyframes slideIn {
-      from {
-        width: 0;
-      }
-      to {
-        width: 60%;
-      }
-    }
-
-    /* ============================= */
-    /* STICKY HEADER EFFECT */
-    /* ============================= */
-    .sticky-header {
-      animation: slideDown 0.3s ease;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-    }
-
-    @keyframes slideDown {
-      from {
-        transform: translateY(-100%);
-      }
-      to {
-        transform: translateY(0);
-      }
-    }
-
-    /* ============================= */
-    /* NOTIFICATION BADGE */
-    /* ============================= */
-    .notification-badge {
-      position: absolute;
-      top: -5px;
-      right: -5px;
-      background: linear-gradient(135deg, #ef4444, #dc2626);
-      color: white;
-      font-size: 0.7rem;
-      padding: 2px 6px;
-      border-radius: 10px;
-      min-width: 18px;
-      text-align: center;
-      animation: bounce 2s infinite;
-    }
-
-    @keyframes bounce {
-      0%,
-      20%,
-      50%,
-      80%,
-      100% {
-        transform: translateY(0);
-      }
-      40% {
-        transform: translateY(-5px);
-      }
-      60% {
-        transform: translateY(-3px);
-      }
-    }
-
-    /* ============================= */
-    /* LOADING ANIMATION */
-    /* ============================= */
-    .loading-dots {
-      display: inline-flex;
-      gap: 4px;
-      margin-left: 8px;
-    }
-
-    .loading-dots span {
-      width: 6px;
-      height: 6px;
-      background: currentColor;
-      border-radius: 50%;
-      animation: bounce 1.4s infinite ease-in-out both;
-    }
-
-    .loading-dots span:nth-child(1) {
-      animation-delay: -0.32s;
-    }
-    .loading-dots span:nth-child(2) {
-      animation-delay: -0.16s;
-    }
-
-    /* ============================= */
-    /* RESPONSIVE BREAKPOINTS */
-    /* ============================= */
-    @media (max-width: 1024px) {
-      .desktop-nav {
-        display: none !important;
-      }
-      .mobile-menu-btn {
-        display: block !important;
-      }
-      .header-top {
-        display: none !important;
-      }
-      .complaint-btn.lg-only {
-        display: none !important;
-      }
-    }
-
-    @media (min-width: 1025px) {
-      .mobile-menu-btn {
-        display: none !important;
-      }
-      .complaint-btn.mobile-only {
-        display: none !important;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .header-top .flex {
-        flex-direction: column;
-        gap: 8px;
-      }
-      .header-top .space-x-4 {
-        justify-content: center;
-      }
-    }
-
-    /* ============================= */
-    /* ACCESSIBILITY ENHANCEMENTS */
-    /* ============================= */
-    .focus-visible:focus-visible {
-      outline: 2px solid var(--accent-orange);
-      outline-offset: 2px;
-    }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    /* ============================= */
-    /* DARK MODE SUPPORT */
-    /* ============================= */
-    @media (prefers-color-scheme: dark) {
-      .dark\:bg-gray-900 {
-        background-color: #111827;
-      }
-      .dark\:text-white {
-        color: white;
-      }
-      .dark\:border-gray-800 {
-        border-color: #374151;
-      }
-    }
-
-    /* ===== VARIABLES & RESET ===== */
-:root {
-    --primary: #2a7c3e;
-    --primary-dark: #1e5a2e;
-    --primary-light: #4da65c;
-    --secondary: #e63946;
-    --accent: #f6b21a;
-    --accent-light: #ffd166;
-
-    --text-dark: #1a1a1a;
-    --text-medium: #333;
-    --text-light: #555;
-
-    --bg-light: #f9fdfa;
-    --bg-card: #ffffff;
-    --border: #e0e0e0;
-
-    --shadow-sm: 0 4px 12px rgba(0,0,0,.05);
-    --shadow-md: 0 10px 30px rgba(0,0,0,.08);
-    --shadow-lg: 0 15px 40px rgba(0,0,0,.12);
-
-    --radius: 12px;
-    --transition: all .3s cubic-bezier(.4,0,.2,1);
-}
-
-*,
-*::before,
-*::after {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-/* ===== BODY ===== */
-body {
-    font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
-    background: linear-gradient(135deg, #f0f9ff, #e8f5e9);
-    min-height: 100vh;
-    color: var(--text-dark);
-    line-height: 1.6;
-}
-
-/* ===== MAIN CONTAINER ===== */
-.helpline-container {
-    max-width: 800px;
-    margin: 40px auto;
-    background: var(--bg-card);
-    border-radius: 20px;
-    box-shadow: var(--shadow-md);
-    overflow: hidden;
-    animation: fadeIn .6s ease-out;
-}
-
-/* ===== ANIMATION ===== */
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: none; }
-}
-
-/* ===== HEADER ===== */
-.helpline-header {
-    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-    color: #fff;
-    padding: 30px;
-    text-align: center;
-    position: relative;
-}
-
-.emergency-icon {
-    width: 80px;
-    height: 80px;
-    margin: 0 auto 15px;
-    border-radius: 50%;
-    background: rgba(255,255,255,.15);
-    border: 3px solid var(--accent);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 36px;
-    color: var(--accent-light);
-    animation: pulse-ring 2s infinite;
-}
-
-@keyframes pulse-ring {
-    0% { box-shadow: 0 0 0 0 rgba(246,178,26,.5); }
-    70% { box-shadow: 0 0 0 14px rgba(246,178,26,0); }
-    100% { box-shadow: 0 0 0 0 rgba(246,178,26,0); }
-}
-
-.helpline-header h1 {
-    font-size: 28px;
-    font-weight: 700;
-}
-
-.helpline-header p {
-    font-size: 15px;
-    opacity: .9;
-    max-width: 680px;
-    margin: 8px auto 0;
-}
-
-/* ===== CONTROLS ===== */
-.controls-bar {
-    background: var(--bg-light);
-    padding: 15px 30px;
-    display: flex;
-    gap: 15px;
-    flex-wrap: wrap;
-    border-bottom: 1px solid var(--border);
-}
-
-.search-box {
-    flex: 1;
-    position: relative;
-}
-
-.search-box input {
-    width: 100%;
-    padding: 12px 18px 12px 44px;
-    border-radius: 10px;
-    border: 1.5px solid var(--border);
-}
-
-.search-box input:focus {
-    outline: 2px solid rgba(42,124,62,.3);
-    border-color: var(--primary);
-}
-
-/* ===== TABLE ===== */
-.helpline-table-container {
-    overflow-x: auto;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-}
-
-.helpline-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 700px;
-}
-
-.helpline-table thead {
-    background: linear-gradient(135deg, var(--primary), var(--primary-light));
-}
-
-.helpline-table th,
-.helpline-table td {
-    padding: 16px 18px;
-    text-align: left;
-}
-
-.helpline-table th {
-    color: #fff;
-    font-weight: 600;
-}
-
-.helpline-table tbody tr {
-    border-bottom: 1px solid var(--border);
-}
-
-.helpline-table tbody tr:hover {
-    background: var(--bg-light);
-    box-shadow: inset 0 0 0 9999px rgba(0,0,0,.01);
-}
-
-.number-cell {
-    font-weight: 700;
-    color: var(--primary);
-}
-
-/* ===== ACTION BUTTONS ===== */
-.call-btn,
-.sms-btn,
-.info-btn {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: none;
-    color: #fff;
-    cursor: pointer;
-    transition: var(--transition);
-}
-
-.call-btn { background: var(--primary); }
-.sms-btn { background: var(--accent); }
-.info-btn { background: var(--text-light); }
-
-.call-btn:hover,
-.sms-btn:hover,
-.info-btn:hover {
-    box-shadow: var(--shadow-sm);
-}
-
-/* ===== FOOTER ===== */
-.helpline-footer {
-    padding: 25px;
-    text-align: center;
-    background: var(--bg-light);
-    border-top: 1px solid var(--border);
-}
-
-/* ===== ACCESSIBILITY ===== */
-button:focus-visible,
-input:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-}
-
-/* ===== RESPONSIVE ===== */
-@media (max-width: 768px) {
-    .helpline-container {
-        margin: 20px;
-    }
-
-    .helpline-header h1 {
-        font-size: 24px;
-    }
-}
-
-@media (max-width: 480px) {
-    .helpline-header h1 {
-        font-size: 22px;
-    }
-
-    .emergency-icon {
-        width: 70px;
-        height: 70px;
-        font-size: 30px;
-    }
-}
-
-        
-        
+            --primary: #2a7c3e;
+            --primary-dark: #1e5a2e;
+            --primary-light: #4da65c;
+            --secondary: #e63946;
+            --accent: #f6b21a;
+            --accent-light: #ffd166;
+
+            --text-dark: #1a1a1a;
+            --text-medium: #333;
+            --text-light: #555;
+
+            --bg-light: #f9fdfa;
+            --bg-card: #ffffff;
+            --border: #e0e0e0;
+
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, .05);
+            --shadow-md: 0 10px 30px rgba(0, 0, 0, .08);
+            --shadow-lg: 0 15px 40px rgba(0, 0, 0, .12);
+
+            --radius: 12px;
+            --transition: all .3s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ===== BODY ===== */
+        body {
+            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff, #e8f5e9);
+            min-height: 100vh;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .helpline-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            animation: fadeIn .6s ease-out;
+        }
+
+        /* ===== ANIMATION ===== */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        /* ===== HEADER ===== */
+        .helpline-header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: #fff;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .emergency-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .15);
+            border: 3px solid var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: var(--accent-light);
+            animation: pulse-ring 2s infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                box-shadow: 0 0 0 0 rgba(246, 178, 26, .5);
+            }
+
+            70% {
+                box-shadow: 0 0 0 14px rgba(246, 178, 26, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(246, 178, 26, 0);
+            }
+        }
+
+        .helpline-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .helpline-header p {
+            font-size: 15px;
+            opacity: .9;
+            max-width: 680px;
+            margin: 8px auto 0;
+        }
+
+        /* ===== CONTROLS ===== */
+        .controls-bar {
+            background: var(--bg-light);
+            padding: 15px 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .search-box {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 18px 12px 44px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+        }
+
+        .search-box input:focus {
+            outline: 2px solid rgba(42, 124, 62, .3);
+            border-color: var(--primary);
+        }
+
+        /* ===== TABLE ===== */
+        .helpline-table-container {
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+        }
+
+        .helpline-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        .helpline-table thead {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+        }
+
+        .helpline-table th,
+        .helpline-table td {
+            padding: 16px 18px;
+            text-align: left;
+        }
+
+        .helpline-table th {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .helpline-table tbody tr {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .helpline-table tbody tr:hover {
+            background: var(--bg-light);
+            box-shadow: inset 0 0 0 9999px rgba(0, 0, 0, .01);
+        }
+
+        .number-cell {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* ===== ACTION BUTTONS ===== */
+        .call-btn,
+        .sms-btn,
+        .info-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .call-btn {
+            background: var(--primary);
+        }
+
+        .sms-btn {
+            background: var(--accent);
+        }
+
+        .info-btn {
+            background: var(--text-light);
+        }
+
+        .call-btn:hover,
+        .sms-btn:hover,
+        .info-btn:hover {
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* ===== FOOTER ===== */
+        .helpline-footer {
+            padding: 25px;
+            text-align: center;
+            background: var(--bg-light);
+            border-top: 1px solid var(--border);
+        }
+
+        /* ===== ACCESSIBILITY ===== */
+        button:focus-visible,
+        input:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .helpline-container {
+                margin: 20px;
+            }
+
+            .helpline-header h1 {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .helpline-header h1 {
+                font-size: 22px;
+            }
+
+            .emergency-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 30px;
+            }
+        }
     </style>
 </head>
 
@@ -808,11 +288,11 @@ input:focus-visible {
         <div class="max-w-7xl mx-auto px-6 py-3 flex flex-col md:flex-row justify-between items-center text-sm">
             <div class="flex flex-wrap gap-4 md:gap-6 mb-2 md:mb-0">
                 <span class="flex items-center">
-                    <i class="fas fa-envelope mr-2"></i> 
+                    <i class="fas fa-envelope mr-2"></i>
                     asskbharsingi@gmail.com
                 </span>
                 <span class="flex items-center">
-                    <i class="fas fa-clock mr-2"></i> 
+                    <i class="fas fa-clock mr-2"></i>
                     कार्यालयीन वेळ: सकाळी १० ते सायंकाळी ६:००
                     <span class="status-indicator ml-2" title="कार्यालय सध्या उघडे आहे"></span>
                 </span>
@@ -827,10 +307,12 @@ input:focus-visible {
                     +९१ ९६०७०४२८०६
                 </span -->
                 <div class="flex space-x-3">
-                    <a href="https://www.facebook.com/profile.php?id=61584820430103" class="hover:text-white transition-colors" aria-label="Facebook">
+                    <a href="https://www.facebook.com/profile.php?id=61584820430103"
+                        class="hover:text-white transition-colors" aria-label="Facebook">
                         <i class="fab fa-facebook-f text-lg"></i>
                     </a>
-                    <a href="https://www.instagram.com/gpbharsingi?igsh=MTEzZWZmaDl4ZWJrcQ==" class="hover:text-white transition-colors" aria-label="Instagram">
+                    <a href="https://www.instagram.com/gpbharsingi?igsh=MTEzZWZmaDl4ZWJrcQ=="
+                        class="hover:text-white transition-colors" aria-label="Instagram">
                         <i class="fab fa-instagram text-lg"></i>
                     </a>
                     <!-- <a href="https://wa.me/919607042806" class="hover:text-white transition-colors" aria-label="WhatsApp">
@@ -844,9 +326,9 @@ input:focus-visible {
     <!-- Main Navigation -->
     <nav class="bg-white shadow-md sticky top-0 z-50 px-4 md:px-6 py-3 flex justify-between items-center" id="mainNav">
         <div class="flex items-center space-x-3 md:space-x-4">
-            <img src="/assets/logo-image/WhatsApp Image 2025-12-19 at 23.56.47.jpeg" 
-                 alt="ग्रामपंचायत भारसिंगी (सहजापूर) चिन्ह" 
-                 class="h-10 md:h-12 w-auto rounded-lg border-2 border-olive p-1">
+            <img src="/assets/logo-image/WhatsApp Image 2025-12-19 at 23.56.47.jpeg"
+                alt="ग्रामपंचायत भारसिंगी (सहजापूर) चिन्ह"
+                class="h-10 md:h-12 w-auto rounded-lg border-2 border-olive p-1">
             <div class="hidden lg:block border-l pl-3 md:pl-4 border-gray-300">
                 <p class="text-sm md:text-base font-bold text-olive uppercase tracking-wide">
                     ग्रामपंचायत भारसिंगी (सहजापूर)
@@ -861,24 +343,21 @@ input:focus-visible {
         </div>
 
         <!-- Desktop Navigation -->
-        <ul class="hidden lg:flex space-x-1 xl:space-x-2 font-medium text-gray-700 desktop-nav" aria-label="Main navigation">
+        <ul class="hidden lg:flex space-x-1 xl:space-x-2 font-medium text-gray-700 desktop-nav"
+            aria-label="Main navigation">
             <!-- Home -->
             <li class="relative nav-item">
-                <a href="/home.html" 
-                   class="hover:text-olive py-4 px-3 xl:px-4 flex items-center nav-link focus-visible" 
-                   data-section="home"
-                   aria-current="page">
+                <a href="/home.html" class="hover:text-olive py-4 px-3 xl:px-4 flex items-center nav-link focus-visible"
+                    data-section="home" aria-current="page">
                     <i class="fas fa-home mr-2"></i> मुख्यपृष्ठ
                 </a>
             </li>
 
             <!-- About Us - UPDATED -->
             <li class="relative nav-item group">
-                <a href="/amchyavishai/index.html" 
-                   class="hover:text-olive py-4 px-3 xl:px-4 flex items-center focus-visible" 
-                   data-section="about"
-                   aria-haspopup="true" 
-                   aria-expanded="false">
+                <a href="/amchyavishai/index.html"
+                    class="hover:text-olive py-4 px-3 xl:px-4 flex items-center focus-visible" data-section="about"
+                    aria-haspopup="true" aria-expanded="false">
                     <i class="fas fa-info-circle mr-2"></i> आमच्याविषयी
                     <i class="fas fa-chevron-down ml-2 text-xs"></i>
                 </a>
@@ -903,10 +382,8 @@ input:focus-visible {
 
             <!-- Administration -->
             <li class="relative nav-item group">
-                <a href="#" 
-                   class="hover:text-olive py-4 px-3 xl:px-4 flex items-center focus-visible" 
-                   aria-haspopup="true" 
-                   aria-expanded="false">
+                <a href="#" class="hover:text-olive py-4 px-3 xl:px-4 flex items-center focus-visible"
+                    aria-haspopup="true" aria-expanded="false">
                     <i class="fas fa-university mr-2"></i> प्रशासन
                     <i class="fas fa-chevron-down ml-2 text-xs"></i>
                 </a>
@@ -925,10 +402,8 @@ input:focus-visible {
 
             <!-- Services - UPDATED WITH SUB-OPTIONS -->
             <li class="relative nav-item group">
-                <a href="#services" 
-                   class="hover:text-olive py-4 px-3 xl:px-4 flex items-center focus-visible" 
-                   aria-haspopup="true" 
-                   aria-expanded="false">
+                <a href="#services" class="hover:text-olive py-4 px-3 xl:px-4 flex items-center focus-visible"
+                    aria-haspopup="true" aria-expanded="false">
                     <i class="fas fa-hands-helping mr-2"></i> सेवा
                     <i class="fas fa-chevron-down ml-2 text-xs"></i>
                     <span class="notification-badge">5</span>
@@ -957,7 +432,7 @@ input:focus-visible {
                     <a href="/form/index.html#caste-certificate" class="focus-visible">
                         <i class="fas fa-users"></i> जाती दाखला
                     </a> -->
-                    
+
                     <!-- Online Services -->
                     <div class="px-4 py-2 mt-2">
                         <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">ऑनलाईन सेवा</p>
@@ -983,10 +458,9 @@ input:focus-visible {
 
             <!-- Schemes - UPDATED WITH SUB-OPTIONS -->
             <li class="relative nav-item group">
-                <a href="/govet_schemes/index.html" 
-                   class="hover:text-olive py-4 px-3 xl:px-4 flex items-center focus-visible" 
-                   aria-haspopup="true" 
-                   aria-expanded="false">
+                <a href="/govet_schemes/index.html"
+                    class="hover:text-olive py-4 px-3 xl:px-4 flex items-center focus-visible" aria-haspopup="true"
+                    aria-expanded="false">
                     <i class="fas fa-list-alt mr-2"></i> योजना
                     <i class="fas fa-chevron-down ml-2 text-xs"></i>
                 </a>
@@ -995,7 +469,7 @@ input:focus-visible {
                         <p class="text-sm font-semibold text-olive">सर्व सरकारी योजना</p>
                         <p class="text-xs text-gray-500">लाभार्थी माहिती आणि अर्ज</p>
                     </div>
-                    
+
                     <!-- Health Schemes -->
                     <div class="px-4 py-2 mt-2">
                         <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">आरोग्य योजना</p>
@@ -1004,7 +478,7 @@ input:focus-visible {
                         <i class="fas fa-heartbeat"></i> आयुष्मान भारत योजना
                         <span class="popular-badge">लोकप्रिय</span>
                     </a>
-                    
+
                     <!-- Women & Child Schemes -->
                     <div class="px-4 py-2 mt-2">
                         <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">महिला व बालकल्याण</p>
@@ -1015,7 +489,7 @@ input:focus-visible {
                     <a href="/govet_schemes/index.html#matru" class="focus-visible">
                         <i class="fas fa-baby"></i> प्रधानमंत्री मातृ वंदना योजना
                     </a>
-                    
+
                     <!-- Infrastructure Schemes -->
                     <div class="px-4 py-2 mt-2">
                         <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">पायाभूत सुविधा</p>
@@ -1026,7 +500,7 @@ input:focus-visible {
                     <a href="/govet_schemes/index.html#jaljeevan" class="focus-visible">
                         <i class="fas fa-tint"></i> जलजीवन मिशन
                     </a>
-                    
+
                     <!-- Housing Schemes -->
                     <div class="px-4 py-2 mt-2">
                         <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">आवास योजना</p>
@@ -1037,7 +511,7 @@ input:focus-visible {
                     <a href="/govet_schemes/index.html#shabari" class="focus-visible">
                         <i class="fas fa-house-user"></i> शबरी आवास योजना
                     </a>
-                    
+
                     <!-- Financial Schemes -->
                     <div class="px-4 py-2 mt-2">
                         <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">आर्थिक योजना</p>
@@ -1053,18 +527,18 @@ input:focus-visible {
 
             <!-- Help Center -->
             <li class="relative nav-item">
-                <a href="/help_center/index.html" 
-                   class="hover:text-olive py-4 px-3 xl:px-4 flex items-center nav-link focus-visible" 
-                   data-section="help">
+                <a href="/help_center/index.html"
+                    class="hover:text-olive py-4 px-3 xl:px-4 flex items-center nav-link focus-visible"
+                    data-section="help">
                     <i class="fas fa-headset mr-2"></i> हेल्प सेंटर
                 </a>
             </li>
 
             <!-- Contact -->
             <li class="relative nav-item">
-                <a href="/contact/index.html" 
-                   class="hover:text-olive py-4 px-3 xl:px-4 flex items-center nav-link focus-visible" 
-                   data-section="contact">
+                <a href="/contact/index.html"
+                    class="hover:text-olive py-4 px-3 xl:px-4 flex items-center nav-link focus-visible"
+                    data-section="contact">
                     <i class="fas fa-address-book mr-2"></i> संपर्क
                 </a>
             </li>
@@ -1076,28 +550,24 @@ input:focus-visible {
                     <i class="fas fa-comment-medical mr-2"></i> तक्रार नोंदवा
                 </a>
             </button>
-            
+
             <!-- Quick Action Buttons -->
             <div class="hidden lg:flex items-center space-x-2">
-                <a href="/appointemnet/index.html" 
-                   class="bg-olive text-white p-2 rounded-lg hover:bg-opacity-90 transition-colors focus-visible"
-                   aria-label="अपॉइंटमेंट बुक करा"
-                   title="अपॉइंटमेंट बुक करा">
+                <a href="/appointemnet/index.html"
+                    class="bg-olive text-white p-2 rounded-lg hover:bg-opacity-90 transition-colors focus-visible"
+                    aria-label="अपॉइंटमेंट बुक करा" title="अपॉइंटमेंट बुक करा">
                     <i class="fas fa-calendar-alt"></i>
                 </a>
-                <a href="/important_links/index.html" 
-                   class="bg-blue-600 text-white p-2 rounded-lg hover:bg-blue-700 transition-colors focus-visible"
-                   aria-label="उपयुक्त लिंक्स"
-                   title="उपयुक्त लिंक्स">
+                <a href="/important_links/index.html"
+                    class="bg-blue-600 text-white p-2 rounded-lg hover:bg-blue-700 transition-colors focus-visible"
+                    aria-label="उपयुक्त लिंक्स" title="उपयुक्त लिंक्स">
                     <i class="fas fa-external-link-alt"></i>
                 </a>
             </div>
-            
-            <button id="mobileMenuBtn" 
-                    class="text-2xl text-olive focus:outline-none mobile-menu-btn focus-visible p-2 rounded-lg hover:bg-gray-100"
-                    aria-label="मोबाईल मेनू उघडा"
-                    aria-expanded="false"
-                    aria-controls="mobileMenu">
+
+            <button id="mobileMenuBtn"
+                class="text-2xl text-olive focus:outline-none mobile-menu-btn focus-visible p-2 rounded-lg hover:bg-gray-100"
+                aria-label="मोबाईल मेनू उघडा" aria-expanded="false" aria-controls="mobileMenu">
                 <i class="fas fa-bars"></i>
             </button>
         </div>
@@ -1107,16 +577,13 @@ input:focus-visible {
     <div id="mobileMenuOverlay" class="mobile-menu-overlay" aria-hidden="true"></div>
 
     <!-- Mobile Menu -->
-    <div id="mobileMenu" 
-         class="mobile-menu fixed inset-y-0 left-0 z-50 bg-white w-80 max-w-full shadow-2xl p-6 overflow-y-auto"
-         aria-label="मोबाईल नेव्हिगेशन मेनू"
-         aria-hidden="true"
-         role="dialog">
+    <div id="mobileMenu"
+        class="mobile-menu fixed inset-y-0 left-0 z-50 bg-white w-80 max-w-full shadow-2xl p-6 overflow-y-auto"
+        aria-label="मोबाईल नेव्हिगेशन मेनू" aria-hidden="true" role="dialog">
         <div class="flex justify-between items-center mb-8">
             <div class="flex items-center space-x-3">
-                <img src="/assets/logo-image/WhatsApp Image 2025-12-19 at 23.56.47.jpeg" 
-                     alt="Logo" 
-                     class="h-10 w-auto rounded-lg border-2 border-olive p-1">
+                <img src="/assets/logo-image/WhatsApp Image 2025-12-19 at 23.56.47.jpeg" alt="Logo"
+                    class="h-10 w-auto rounded-lg border-2 border-olive p-1">
                 <div>
                     <p class="font-bold text-olive">भारसिंगी (सहजापूर) ग्रामपंचायत</p>
                     <p class="text-xs text-gray-500 flex items-center">
@@ -1124,9 +591,9 @@ input:focus-visible {
                     </p>
                 </div>
             </div>
-            <button id="closeMobileMenu" 
-                    class="text-2xl text-gray-500 hover:text-gray-700 focus:outline-none focus-visible p-2 rounded-lg"
-                    aria-label="मेनू बंद करा">
+            <button id="closeMobileMenu"
+                class="text-2xl text-gray-500 hover:text-gray-700 focus:outline-none focus-visible p-2 rounded-lg"
+                aria-label="मेनू बंद करा">
                 <i class="fas fa-times"></i>
             </button>
         </div>
@@ -1134,29 +601,23 @@ input:focus-visible {
         <!-- Search in Mobile Menu -->
         <div class="mb-6">
             <div class="relative">
-                <input type="search" 
-                       placeholder="सेवा शोधा..." 
-                       class="w-full px-4 py-3 pl-10 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-olive focus:border-transparent">
+                <input type="search" placeholder="सेवा शोधा..."
+                    class="w-full px-4 py-3 pl-10 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-olive focus:border-transparent">
                 <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
             </div>
         </div>
 
         <ul class="space-y-1" role="menubar">
             <li role="none">
-                <a href="/home.html" 
-                   class="focus-visible" 
-                   role="menuitem"
-                   aria-current="page">
+                <a href="/home.html" class="focus-visible" role="menuitem" aria-current="page">
                     <i class="fas fa-home"></i> मुख्यपृष्ठ
                 </a>
             </li>
-            
+
             <!-- About Us Mobile Dropdown - UPDATED -->
             <li role="none">
-                <button class="dropdown-toggle focus-visible" 
-                        role="menuitem" 
-                        aria-expanded="false"
-                        aria-controls="about-dropdown">
+                <button class="dropdown-toggle focus-visible" role="menuitem" aria-expanded="false"
+                    aria-controls="about-dropdown">
                     <div class="flex items-center">
                         <i class="fas fa-info-circle"></i> आमच्याविषयी
                     </div>
@@ -1180,13 +641,11 @@ input:focus-visible {
                     </a>
                 </div>
             </li>
-            
+
             <!-- Administration Mobile Dropdown -->
             <li role="none">
-                <button class="dropdown-toggle focus-visible" 
-                        role="menuitem" 
-                        aria-expanded="false"
-                        aria-controls="admin-dropdown">
+                <button class="dropdown-toggle focus-visible" role="menuitem" aria-expanded="false"
+                    aria-controls="admin-dropdown">
                     <div class="flex items-center">
                         <i class="fas fa-university"></i> प्रशासन
                     </div>
@@ -1204,13 +663,11 @@ input:focus-visible {
                     </a>
                 </div>
             </li>
-            
+
             <!-- Services Mobile Dropdown - UPDATED -->
             <li role="none">
-                <button class="dropdown-toggle focus-visible" 
-                        role="menuitem" 
-                        aria-expanded="false"
-                        aria-controls="services-dropdown">
+                <button class="dropdown-toggle focus-visible" role="menuitem" aria-expanded="false"
+                    aria-controls="services-dropdown">
                     <div class="flex items-center">
                         <i class="fas fa-hands-helping"></i> सेवा
                         <span class="notification-badge">5</span>
@@ -1236,7 +693,7 @@ input:focus-visible {
                     <a href="/form/index.html#caste-certificate" class="focus-visible" role="menuitem">
                         <i class="fas fa-users"></i> जाती दाखला
                     </a> -->
-                    
+
                     <div class="px-4 py-2 border-b border-gray-100 mt-2">
                         <p class="text-xs font-semibold text-olive">ऑनलाईन सेवा</p>
                     </div>
@@ -1257,13 +714,11 @@ input:focus-visible {
                     </a>
                 </div>
             </li>
-            
+
             <!-- Schemes Mobile Dropdown - UPDATED -->
             <li role="none">
-                <button class="dropdown-toggle focus-visible" 
-                        role="menuitem" 
-                        aria-expanded="false"
-                        aria-controls="schemes-dropdown">
+                <button class="dropdown-toggle focus-visible" role="menuitem" aria-expanded="false"
+                    aria-controls="schemes-dropdown">
                     <div class="flex items-center">
                         <i class="fas fa-list-alt"></i> योजना
                     </div>
@@ -1276,7 +731,7 @@ input:focus-visible {
                     <a href="/govet_schemes/index.html#ayushman" class="focus-visible" role="menuitem">
                         <i class="fas fa-heartbeat"></i> आयुष्मान भारत
                     </a>
-                    
+
                     <div class="px-4 py-2 border-b border-gray-100 mt-2">
                         <p class="text-xs font-semibold text-olive">महिला व बालकल्याण</p>
                     </div>
@@ -1286,7 +741,7 @@ input:focus-visible {
                     <a href="/govet_schemes/index.html#matru" class="focus-visible" role="menuitem">
                         <i class="fas fa-baby"></i> मातृ वंदना
                     </a>
-                    
+
                     <div class="px-4 py-2 border-b border-gray-100 mt-2">
                         <p class="text-xs font-semibold text-olive">पायाभूत सुविधा</p>
                     </div>
@@ -1296,7 +751,7 @@ input:focus-visible {
                     <a href="/govet_schemes/index.html#jaljeevan" class="focus-visible" role="menuitem">
                         <i class="fas fa-tint"></i> जलजीवन
                     </a>
-                    
+
                     <div class="px-4 py-2 border-b border-gray-100 mt-2">
                         <p class="text-xs font-semibold text-olive">आवास योजना</p>
                     </div>
@@ -1306,7 +761,7 @@ input:focus-visible {
                     <a href="/govet_schemes/index.html#shabari" class="focus-visible" role="menuitem">
                         <i class="fas fa-house-user"></i> शबरी आवास
                     </a>
-                    
+
                     <div class="px-4 py-2 border-b border-gray-100 mt-2">
                         <p class="text-xs font-semibold text-olive">आर्थिक योजना</p>
                     </div>
@@ -1318,48 +773,38 @@ input:focus-visible {
                     </a>
                 </div>
             </li>
-            
+
             <!-- Help Center -->
             <li role="none">
-                <a href="/help_center/index.html" 
-                   class="focus-visible" 
-                   role="menuitem">
+                <a href="/help_center/index.html" class="focus-visible" role="menuitem">
                     <i class="fas fa-headset"></i> हेल्प सेंटर
                 </a>
             </li>
-            
+
             <!-- Contact -->
             <li role="none">
-                <a href="/contact/index.html" 
-                   class="focus-visible" 
-                   role="menuitem">
+                <a href="/contact/index.html" class="focus-visible" role="menuitem">
                     <i class="fas fa-address-book"></i> संपर्क
                 </a>
             </li>
-            
+
             <!-- Facilities -->
             <li role="none">
-                <a href="/facilities/index.html" 
-                   class="focus-visible" 
-                   role="menuitem">
+                <a href="/facilities/index.html" class="focus-visible" role="menuitem">
                     <i class="fas fa-city"></i> सुविधा
                 </a>
             </li>
-            
+
             <!-- Gallery -->
             <li role="none">
-                <a href="/photo_gallery/index.html" 
-                   class="focus-visible" 
-                   role="menuitem">
+                <a href="/photo_gallery/index.html" class="focus-visible" role="menuitem">
                     <i class="fas fa-images"></i> गॅलरी
                 </a>
             </li>
 
             <!-- Quick Downloads -->
             <li role="none">
-                <a href="/documents/index.html" 
-                   class="focus-visible" 
-                   role="menuitem">
+                <a href="/documents/index.html" class="focus-visible" role="menuitem">
                     <i class="fas fa-file-pdf"></i> दस्तऐवज
                 </a>
             </li>
@@ -1369,25 +814,25 @@ input:focus-visible {
         <div class="mt-8 pt-8 border-t border-gray-200">
             <h4 class="font-bold text-olive mb-4 text-lg">द्रुत क्रिया</h4>
             <div class="grid grid-cols-2 gap-3">
-                <a href="/complaint/index.html" 
-                   class="text-center bg-orange-custom text-white hover:bg-opacity-90 py-3 rounded-lg text-sm font-medium flex items-center justify-center gap-2 focus-visible">
+                <a href="/complaint/index.html"
+                    class="text-center bg-orange-custom text-white hover:bg-opacity-90 py-3 rounded-lg text-sm font-medium flex items-center justify-center gap-2 focus-visible">
                     <i class="fas fa-comment-medical"></i> तक्रार नोंदवा
                 </a>
-                <a href="/appointemnet/index.html" 
-                   class="text-center bg-olive text-white hover:bg-opacity-90 py-3 rounded-lg text-sm font-medium flex items-center justify-center gap-2 focus-visible">
+                <a href="/appointemnet/index.html"
+                    class="text-center bg-olive text-white hover:bg-opacity-90 py-3 rounded-lg text-sm font-medium flex items-center justify-center gap-2 focus-visible">
                     <i class="fas fa-calendar-check"></i> अपॉइंटमेंट
                 </a>
-                <a href="/form/index.html" 
-                   class="text-center bg-blue-600 text-white hover:bg-blue-700 py-3 rounded-lg text-sm font-medium flex items-center justify-center gap-2 focus-visible">
+                <a href="/form/index.html"
+                    class="text-center bg-blue-600 text-white hover:bg-blue-700 py-3 rounded-lg text-sm font-medium flex items-center justify-center gap-2 focus-visible">
                     <i class="fas fa-file-certificate"></i> प्रमाणपत्रे
                 </a>
-                <a href="/online-payment.html" 
-                   class="text-center bg-green-custom text-white hover:bg-opacity-90 py-3 rounded-lg text-sm font-medium flex items-center justify-center gap-2 focus-visible">
+                <a href="/online-payment.html"
+                    class="text-center bg-green-custom text-white hover:bg-opacity-90 py-3 rounded-lg text-sm font-medium flex items-center justify-center gap-2 focus-visible">
                     <i class="fas fa-credit-card"></i> पेमेंट करा
                 </a>
             </div>
         </div>
-        
+
         <!-- Contact Info in Mobile Menu -->
         <div class="mt-8 pt-8 border-t border-gray-200">
             <h4 class="font-bold text-olive mb-4 text-lg">संपर्क माहिती</h4>
@@ -1414,19 +859,19 @@ input:focus-visible {
                     </div>
                 </div>
                 <div class="flex justify-center space-x-4 mt-4">
-                    <a href="https://www.facebook.com/profile.php?id=61584820430103" 
-                       class="text-gray-500 hover:text-blue-600 transition-colors text-xl focus-visible p-2 rounded-full hover:bg-blue-50"
-                       aria-label="Facebook">
+                    <a href="https://www.facebook.com/profile.php?id=61584820430103"
+                        class="text-gray-500 hover:text-blue-600 transition-colors text-xl focus-visible p-2 rounded-full hover:bg-blue-50"
+                        aria-label="Facebook">
                         <i class="fab fa-facebook-f"></i>
                     </a>
-                    <a href="https://www.instagram.com/gpbharsingi?igsh=MTEzZWZmaDl4ZWJrcQ==" 
-                       class="text-gray-500 hover:text-pink-600 transition-colors text-xl focus-visible p-2 rounded-full hover:bg-pink-50"
-                       aria-label="Instagram">
+                    <a href="https://www.instagram.com/gpbharsingi?igsh=MTEzZWZmaDl4ZWJrcQ=="
+                        class="text-gray-500 hover:text-pink-600 transition-colors text-xl focus-visible p-2 rounded-full hover:bg-pink-50"
+                        aria-label="Instagram">
                         <i class="fab fa-instagram"></i>
                     </a>
-                    <a href="https://wa.me/919607042806" 
-                       class="text-gray-500 hover:text-green-600 transition-colors text-xl focus-visible p-2 rounded-full hover:bg-green-50"
-                       aria-label="WhatsApp">
+                    <a href="https://wa.me/919607042806"
+                        class="text-gray-500 hover:text-green-600 transition-colors text-xl focus-visible p-2 rounded-full hover:bg-green-50"
+                        aria-label="WhatsApp">
                         <i class="fab fa-whatsapp"></i>
                     </a>
                 </div>
@@ -1441,140 +886,142 @@ input:focus-visible {
     </div>
 
     <div class="helpline-container">
-    <!-- HEADER -->
-    <div class="helpline-header">
-        <div class="header-content">
-            <div class="emergency-icon">
-                <i class="fas fa-phone-alt"></i>
-            </div>
-            <h1>महाराष्ट्र हेल्पलाइन डायरेक्टरी</h1>
-            <p>आपत्कालीन परिस्थितीत त्वरित मदतीसाठी महत्त्वाचे संपर्क क्रमांक. सर्व सेवा 24x7 उपलब्ध.</p>
-            <div class="emergency-notice">
-                <i class="fas fa-exclamation-circle"></i>
-                <span>आपत्कालीन सेवांसाठी 112 वर कॉल करा किंवा SMS पाठवा</span>
+        <!-- HEADER -->
+        <div class="helpline-header">
+            <div class="header-content">
+                <div class="emergency-icon">
+                    <i class="fas fa-phone-alt"></i>
+                </div>
+                <h1>महाराष्ट्र हेल्पलाइन डायरेक्टरी</h1>
+                <p>आपत्कालीन परिस्थितीत त्वरित मदतीसाठी महत्त्वाचे संपर्क क्रमांक. सर्व सेवा 24x7 उपलब्ध.</p>
+                <div class="emergency-notice">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>आपत्कालीन सेवांसाठी 112 वर कॉल करा किंवा SMS पाठवा</span>
+                </div>
             </div>
         </div>
-    </div>
 
-    <!-- CONTROLS BAR -->
-    <div class="controls-bar">
-        <div class="search-box">
-            <i class="fas fa-search"></i>
-            <input type="text" id="searchInput" placeholder="सेवा किंवा विभाग शोधा...">
-        </div>
-        <div class="category-filter">
-            <button class="filter-btn active" data-category="all">
-                <i class="fas fa-list"></i> सर्व
-            </button>
-            <button class="filter-btn" data-category="emergency">
-                <i class="fas fa-bell"></i> आपत्कालीन
-            </button>
-            <button class="filter-btn" data-category="health">
-                <i class="fas fa-heartbeat"></i> आरोग्य
-            </button>
-            <button class="filter-btn" data-category="women-child">
-                <i class="fas fa-female"></i> महिला-बाल
-            </button>
-            <button class="filter-btn" data-category="utility">
-                <i class="fas fa-bolt"></i> युटिलिटी
-            </button>
-        </div>
-    </div>
-
-    <!-- MAIN CONTENT -->
-    <div class="helpline-content">
-        <div class="stats-bar">
-            <div class="total-count">
-                एकूण हेल्पलाइन: <span id="totalCount">14</span>
+        <!-- CONTROLS BAR -->
+        <div class="controls-bar">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="सेवा किंवा विभाग शोधा...">
             </div>
-            <div class="quick-actions">
-                <button class="action-btn" id="copyAllBtn">
-                    <i class="far fa-copy"></i> सर्व क्रमांक कॉपी करा
+            <div class="category-filter">
+                <button class="filter-btn active" data-category="all">
+                    <i class="fas fa-list"></i> सर्व
                 </button>
-                <button class="action-btn" id="printBtn">
-                    <i class="fas fa-print"></i> प्रिंट करा
+                <button class="filter-btn" data-category="emergency">
+                    <i class="fas fa-bell"></i> आपत्कालीन
+                </button>
+                <button class="filter-btn" data-category="health">
+                    <i class="fas fa-heartbeat"></i> आरोग्य
+                </button>
+                <button class="filter-btn" data-category="women-child">
+                    <i class="fas fa-female"></i> महिला-बाल
+                </button>
+                <button class="filter-btn" data-category="utility">
+                    <i class="fas fa-bolt"></i> युटिलिटी
                 </button>
             </div>
         </div>
 
-        <!-- HELPLINE TABLE -->
-        <div class="helpline-table-container">
-            <table class="helpline-table">
-                <thead>
-                    <tr>
-                        <th><i class="fas fa-hands-helping"></i> सेवा / विभाग</th>
-                        <th><i class="fas fa-phone"></i> हेल्पलाइन क्रमांक</th>
-                        <th><i class="fas fa-cogs"></i> क्रिया</th>
-                    </tr>
-                </thead>
-                <tbody id="helplineTableBody">
-                    <!-- Table rows will be populated by JavaScript -->
-                </tbody>
-            </table>
-        </div>
-    </div>
+        <!-- MAIN CONTENT -->
+        <div class="helpline-content">
+            <div class="stats-bar">
+                <div class="total-count">
+                    एकूण हेल्पलाइन: <span id="totalCount">14</span>
+                </div>
+                <div class="quick-actions">
+                    <button class="action-btn" id="copyAllBtn">
+                        <i class="far fa-copy"></i> सर्व क्रमांक कॉपी करा
+                    </button>
+                    <button class="action-btn" id="printBtn">
+                        <i class="fas fa-print"></i> प्रिंट करा
+                    </button>
+                </div>
+            </div>
 
-    <!-- FOOTER -->
-    <div class="helpline-footer">
-        <div class="important-notice">
-            <i class="fas fa-info-circle"></i>
-            <div>
-                <strong>महत्त्वाचे सूचना:</strong> आपत्कालीन परिस्थितीत प्रथम 112 वर कॉल करा. तुमच्या जिल्ह्याचे स्थानिक हेल्पलाइन क्रमांक जिल्हा प्रशासन कार्यालयाकडून मिळवा.
+            <!-- HELPLINE TABLE -->
+            <div class="helpline-table-container">
+                <table class="helpline-table">
+                    <thead>
+                        <tr>
+                            <th><i class="fas fa-hands-helping"></i> सेवा / विभाग</th>
+                            <th><i class="fas fa-phone"></i> हेल्पलाइन क्रमांक</th>
+                            <th><i class="fas fa-cogs"></i> क्रिया</th>
+                        </tr>
+                    </thead>
+                    <tbody id="helplineTableBody">
+                        <!-- Table rows will be populated by JavaScript -->
+                    </tbody>
+                </table>
             </div>
         </div>
-        <div class="copyright">
-            <p>© 2023 महाराष्ट्र शासन, नागरीय आपत्ती व्यवस्थापन विभाग | 
-            <a href="#" id="refreshBtn"><i class="fas fa-sync-alt"></i> पृष्ठ रीफ्रेश करा</a></p>
-            <p style="margin-top: 5px; font-size: 12px; opacity: 0.7;">अद्यतनित: डिसेंबर २०२३</p>
+
+        <!-- FOOTER -->
+        <div class="helpline-footer">
+            <div class="important-notice">
+                <i class="fas fa-info-circle"></i>
+                <div>
+                    <strong>महत्त्वाचे सूचना:</strong> आपत्कालीन परिस्थितीत प्रथम 112 वर कॉल करा. तुमच्या जिल्ह्याचे
+                    स्थानिक हेल्पलाइन क्रमांक जिल्हा प्रशासन कार्यालयाकडून मिळवा.
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2023 महाराष्ट्र शासन, नागरीय आपत्ती व्यवस्थापन विभाग |
+                    <a href="#" id="refreshBtn"><i class="fas fa-sync-alt"></i> पृष्ठ रीफ्रेश करा</a>
+                </p>
+                <p style="margin-top: 5px; font-size: 12px; opacity: 0.7;">अद्यतनित: डिसेंबर २०२३</p>
+            </div>
         </div>
     </div>
-</div>
 
-    
+
     <script>
         /* ================= HELPLINE DATA ================= */
-const helplineData = [
-    { id: 1, name: "आपत्कालीन सेवा (ईआरएसएस)", number: "112", category: "emergency", icon: "🚨", description: "एकीकृत आपत्कालीन प्रतिसाद समर्थन प्रणाली", emergency: true },
-    { id: 2, name: "पोलिस मदत", number: "100", category: "emergency", icon: "👮", description: "पोलिस मदत, तक्रार किंवा तातडीची मदत", emergency: true },
-    { id: 3, name: "अग्निशमन दल", number: "101", category: "emergency", icon: "🔥", description: "आग, प्राणघातक अपघात किंवा उच्छाटनासाठी", emergency: true },
-    { id: 4, name: "रुग्णवाहिका सेवा", number: "108", category: "health", icon: "🚑", description: "विनामूल्य रुग्णवाहिका सेवा", emergency: true },
-    { id: 5, name: "आरोग्य सल्ला सेवा", number: "104", category: "health", icon: "🏥", description: "वैद्यकीय सल्ला आणि माहितीसाठी", emergency: false },
-    { id: 6, name: "महिला हेल्पलाइन", number: "181", category: "women-child", icon: "👩", description: "महिलांसाठी संरक्षण आणि मदत", emergency: false },
-    { id: 7, name: "बाल संरक्षण (Childline)", number: "1098", category: "women-child", icon: "🧒", description: "बालकांसाठी संरक्षण आणि मदत", emergency: false },
-    { id: 8, name: "अन्न व औषध प्रशासन", number: "1800 222 365", category: "utility", icon: "🍽️", description: "अन्न किंवा औषध दुरुपयोगाची तक्रार", emergency: false },
-    { id: 9, name: "महावितरण (MSEDCL)", number: "1912 / 1800 102 3435", category: "utility", icon: "⚡", description: "वीज तक्रार किंवा आपत्कालीन सेवा", emergency: false },
-    { id: 10, name: "एमटीएनएल दुरध्वनी सेवा", number: "1800 22 1500", category: "utility", icon: "☎️", description: "दूरसंचार सेवा तक्रार", emergency: false },
-    { id: 11, name: "राज्य आपत्ती व्यवस्थापन", number: "1077", category: "emergency", icon: "🌪️", description: "नैसर्गिक आपत्ती मदत", emergency: true },
-    { id: 12, name: "एमएचआरटीसी (परिवहन)", number: "1800 22 0110", category: "utility", icon: "🚌", description: "राज्य परिवहन तक्रार आणि माहिती", emergency: false },
-    { id: 13, name: "मानसिक आरोग्य सहाय्य", number: "1800 599 0019", category: "health", icon: "🧠", description: "मानसिक आरोग्य सल्ला आणि समर्थन", emergency: false },
-    { id: 14, name: "वृद्ध सेवा हेल्पलाइन", number: "14567", category: "health", icon: "👴", description: "वृद्ध नागरिकांसाठी मदत आणि सहाय्य", emergency: false }
-];
+        const helplineData = [
+            { id: 1, name: "आपत्कालीन सेवा (ईआरएसएस)", number: "112", category: "emergency", icon: "🚨", description: "एकीकृत आपत्कालीन प्रतिसाद समर्थन प्रणाली", emergency: true },
+            { id: 2, name: "पोलिस मदत", number: "100", category: "emergency", icon: "👮", description: "पोलिस मदत, तक्रार किंवा तातडीची मदत", emergency: true },
+            { id: 3, name: "अग्निशमन दल", number: "101", category: "emergency", icon: "🔥", description: "आग, प्राणघातक अपघात किंवा उच्छाटनासाठी", emergency: true },
+            { id: 4, name: "रुग्णवाहिका सेवा", number: "108", category: "health", icon: "🚑", description: "विनामूल्य रुग्णवाहिका सेवा", emergency: true },
+            { id: 5, name: "आरोग्य सल्ला सेवा", number: "104", category: "health", icon: "🏥", description: "वैद्यकीय सल्ला आणि माहितीसाठी", emergency: false },
+            { id: 6, name: "महिला हेल्पलाइन", number: "181", category: "women-child", icon: "👩", description: "महिलांसाठी संरक्षण आणि मदत", emergency: false },
+            { id: 7, name: "बाल संरक्षण (Childline)", number: "1098", category: "women-child", icon: "🧒", description: "बालकांसाठी संरक्षण आणि मदत", emergency: false },
+            { id: 8, name: "अन्न व औषध प्रशासन", number: "1800 222 365", category: "utility", icon: "🍽️", description: "अन्न किंवा औषध दुरुपयोगाची तक्रार", emergency: false },
+            { id: 9, name: "महावितरण (MSEDCL)", number: "1912 / 1800 102 3435", category: "utility", icon: "⚡", description: "वीज तक्रार किंवा आपत्कालीन सेवा", emergency: false },
+            { id: 10, name: "एमटीएनएल दुरध्वनी सेवा", number: "1800 22 1500", category: "utility", icon: "☎️", description: "दूरसंचार सेवा तक्रार", emergency: false },
+            { id: 11, name: "राज्य आपत्ती व्यवस्थापन", number: "1077", category: "emergency", icon: "🌪️", description: "नैसर्गिक आपत्ती मदत", emergency: true },
+            { id: 12, name: "एमएचआरटीसी (परिवहन)", number: "1800 22 0110", category: "utility", icon: "🚌", description: "राज्य परिवहन तक्रार आणि माहिती", emergency: false },
+            { id: 13, name: "मानसिक आरोग्य सहाय्य", number: "1800 599 0019", category: "health", icon: "🧠", description: "मानसिक आरोग्य सल्ला आणि समर्थन", emergency: false },
+            { id: 14, name: "वृद्ध सेवा हेल्पलाइन", number: "14567", category: "health", icon: "👴", description: "वृद्ध नागरिकांसाठी मदत आणि सहाय्य", emergency: false }
+        ];
 
-/* ================= STATE ================= */
-let currentCategory = "all";
-let searchTerm = "";
-let filteredData = [...helplineData];
+        /* ================= STATE ================= */
+        let currentCategory = "all";
+        let searchTerm = "";
+        let filteredData = [...helplineData];
 
-/* ================= DOM ================= */
-document.addEventListener("DOMContentLoaded", () => {
-    const tableBody = document.getElementById("helplineTableBody");
-    const searchInput = document.getElementById("searchInput");
-    const filterBtns = document.querySelectorAll(".filter-btn");
-    const totalCount = document.getElementById("totalCount");
-    const copyAllBtn = document.getElementById("copyAllBtn");
-    const printBtn = document.getElementById("printBtn");
-    const refreshBtn = document.getElementById("refreshBtn");
+        /* ================= DOM ================= */
+        document.addEventListener("DOMContentLoaded", () => {
+            const tableBody = document.getElementById("helplineTableBody");
+            const searchInput = document.getElementById("searchInput");
+            const filterBtns = document.querySelectorAll(".filter-btn");
+            const totalCount = document.getElementById("totalCount");
+            const copyAllBtn = document.getElementById("copyAllBtn");
+            const printBtn = document.getElementById("printBtn");
+            const refreshBtn = document.getElementById("refreshBtn");
 
-    /* -------- RENDER -------- */
-    function render(data) {
-        tableBody.innerHTML = "";
-        totalCount.textContent = data.length;
+            /* -------- RENDER -------- */
+            function render(data) {
+                tableBody.innerHTML = "";
+                totalCount.textContent = data.length;
 
-        data.forEach(item => {
-            const tr = document.createElement("tr");
-            if (item.emergency) tr.classList.add("emergency-row");
+                data.forEach(item => {
+                    const tr = document.createElement("tr");
+                    if (item.emergency) tr.classList.add("emergency-row");
 
-            tr.innerHTML = `
+                    tr.innerHTML = `
                 <td>
                     <div class="service-cell">
                         <div class="service-icon">${item.icon}</div>
@@ -1591,50 +1038,54 @@ document.addEventListener("DOMContentLoaded", () => {
                     <button class="info-btn" data-id="${item.id}"><i class="fas fa-info"></i></button>
                 </td>
             `;
-            tableBody.appendChild(tr);
+                    tableBody.appendChild(tr);
+                });
+            }
+
+            /* -------- FILTER LOGIC -------- */
+            function applyFilters() {
+                filteredData = helplineData.filter(item => {
+                    const matchCategory = currentCategory === "all" || item.category === currentCategory;
+                    const matchSearch =
+                        item.name.toLowerCase().includes(searchTerm) ||
+                        item.description.toLowerCase().includes(searchTerm) ||
+                        item.number.includes(searchTerm);
+                    return matchCategory && matchSearch;
+                });
+                render(filteredData);
+            }
+
+            /* -------- EVENTS -------- */
+            searchInput.addEventListener("input", e => {
+                searchTerm = e.target.value.toLowerCase().trim();
+                applyFilters();
+            });
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    filterBtns.forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    currentCategory = btn.dataset.category;
+                    applyFilters();
+                });
+            });
+
+            copyAllBtn.addEventListener("click", () => {
+                const text = filteredData.map(i => `${i.name}: ${i.number}`).join("\n");
+                navigator.clipboard.writeText(text);
+                alert("सर्व क्रमांक कॉपी झाले आहेत.");
+            });
+
+            printBtn.addEventListener("click", () => window.print());
+            refreshBtn.addEventListener("click", () => location.reload());
+
+            render(helplineData);
         });
-    }
-
-    /* -------- FILTER LOGIC -------- */
-    function applyFilters() {
-        filteredData = helplineData.filter(item => {
-            const matchCategory = currentCategory === "all" || item.category === currentCategory;
-            const matchSearch =
-                item.name.toLowerCase().includes(searchTerm) ||
-                item.description.toLowerCase().includes(searchTerm) ||
-                item.number.includes(searchTerm);
-            return matchCategory && matchSearch;
-        });
-        render(filteredData);
-    }
-
-    /* -------- EVENTS -------- */
-    searchInput.addEventListener("input", e => {
-        searchTerm = e.target.value.toLowerCase().trim();
-        applyFilters();
-    });
-
-    filterBtns.forEach(btn => {
-        btn.addEventListener("click", () => {
-            filterBtns.forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
-            currentCategory = btn.dataset.category;
-            applyFilters();
-        });
-    });
-
-    copyAllBtn.addEventListener("click", () => {
-        const text = filteredData.map(i => `${i.name}: ${i.number}`).join("\n");
-        navigator.clipboard.writeText(text);
-        alert("सर्व क्रमांक कॉपी झाले आहेत.");
-    });
-
-    printBtn.addEventListener("click", () => window.print());
-    refreshBtn.addEventListener("click", () => location.reload());
-
-    render(helplineData);
-});
 
     </script>
+
+    <script src="../utility/header_script.js"></script>
+
 </body>
+
 </html>
