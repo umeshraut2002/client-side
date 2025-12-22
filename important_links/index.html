@@ -1,0 +1,2675 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <title>महत्वाच्या लिंक्स | ग्रामपंचायत भारसिंगी</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/512/197/197560.png">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-olive: #51491E;
+      --accent-orange: #E67E22;
+      --bg-cream: #FDF7EB;
+      --success-green: #10b981;
+      --warning-yellow: #f59e0b;
+    }
+    
+    body {
+      font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+      background: linear-gradient(135deg, #fdf7eb 0%, #f5eed9 100%);
+      min-height: 100vh;
+    }
+
+    i/* ============================= */
+        /* ROOT VARIABLES (Header Uses) */
+        /* ============================= */
+        :root {
+            --primary-olive: #51491E;
+            --accent-orange: #E67E22;
+            --dark-cream: #F5EED9;
+            --light-olive: #6B6130;
+            --success-green: #10b981;
+        }
+
+        /* ============================= */
+        /* COMMON HEADER UTILITIES */
+        /* ============================= */
+        .text-olive { color: var(--primary-olive); }
+        .bg-olive { background-color: var(--primary-olive); }
+        .bg-orange-custom { background-color: var(--accent-orange); }
+        .bg-green-custom { background-color: var(--success-green); }
+
+        /* ============================= */
+        /* TOP HEADER BAR - ENHANCED */
+        /* ============================= */
+        .header-top {
+            background: linear-gradient(135deg, var(--primary-olive) 0%, #6b6130 100%);
+            border-bottom: none;
+            color: white;
+        }
+
+        .header-top a { color: rgba(255, 255, 255, 0.9); }
+        .header-top a:hover { color: white; }
+        .header-top i { color: var(--dark-cream); }
+        .header-top span { color: rgba(255, 255, 255, 0.9); }
+
+        /* Status Indicator */
+        .status-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            margin-right: 6px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* ============================= */
+        /* MAIN NAVIGATION - ENHANCED */
+        /* ============================= */
+        .nav-item {
+            position: relative;
+        }
+
+        /* Hover effect for all nav items */
+        .nav-item > a:hover {
+            color: var(--accent-orange);
+        }
+
+        /* ============================= */
+        /* DROPDOWN MENU (DESKTOP) - ENHANCED */
+        /* ============================= */
+        .nav-item.group:hover .dropdown-menu {
+            display: block;
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu {
+            display: none;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(15px);
+            position: absolute;
+            top: 100%;
+            left: -10px;
+            min-width: 300px;
+            background-color: #ffffff;
+            border-top: 3px solid var(--accent-orange);
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            padding: 14px 24px;
+            color: #374151;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .dropdown-menu a:hover {
+            background: linear-gradient(to right, rgba(230, 126, 34, 0.05), rgba(230, 126, 34, 0.1));
+            color: var(--primary-olive);
+            padding-left: 30px;
+        }
+
+        .dropdown-menu a:hover::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--accent-orange);
+            border-radius: 0 2px 2px 0;
+        }
+
+        .dropdown-menu a i {
+            margin-right: 12px;
+            color: var(--accent-orange);
+            width: 20px;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        /* Popular badge */
+        .popular-badge {
+            background: linear-gradient(135deg, var(--accent-orange), #e67e22);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            margin-left: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        /* ============================= */
+        /* MOBILE MENU - ENHANCED */
+        /* ============================= */
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+            box-shadow: 20px 0 40px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Overlay for mobile menu */
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 49;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ============================= */
+        /* MOBILE DROPDOWN STYLES - ENHANCED */
+        /* ============================= */
+        .mobile-dropdown {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            background: #ffffff;
+            border-radius: 10px;
+            margin: 8px 0;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .mobile-dropdown.open {
+            max-height: 1000px;
+        }
+
+        .mobile-dropdown a {
+            display: flex;
+            align-items: center;
+            padding: 14px 20px 14px 48px;
+            color: #4b5563;
+            text-decoration: none;
+            border-bottom: 1px solid #f3f4f6;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .mobile-dropdown a:hover {
+            background-color: #f9fafb;
+            color: var(--primary-olive);
+            padding-left: 52px;
+        }
+
+        .mobile-dropdown a:last-child {
+            border-bottom: none;
+        }
+
+        .mobile-dropdown a i {
+            margin-right: 12px;
+            color: var(--accent-orange);
+            width: 18px;
+            text-align: center;
+        }
+
+        .dropdown-toggle {
+            width: 100%;
+            text-align: left;
+            padding: 16px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            background: white;
+            border: 1px solid #e5e7eb;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #374151;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 8px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .dropdown-toggle:hover {
+            background: linear-gradient(to right, rgba(81, 73, 30, 0.05), rgba(81, 73, 30, 0.1));
+            border-color: var(--primary-olive);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(81, 73, 30, 0.1);
+        }
+
+        .dropdown-toggle.open {
+            background: linear-gradient(to right, rgba(230, 126, 34, 0.1), rgba(230, 126, 34, 0.05));
+            border-color: var(--accent-orange);
+            color: var(--primary-olive);
+        }
+
+        .dropdown-toggle i.fa-chevron-down {
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            font-size: 0.9rem;
+        }
+
+        .dropdown-toggle.open i.fa-chevron-down {
+            transform: rotate(180deg);
+            color: var(--accent-orange);
+        }
+
+        /* ============================= */
+        /* MOBILE MENU LINKS - ENHANCED */
+        /* ============================= */
+        .mobile-menu a:not(.dropdown-toggle) {
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            color: #374151;
+            padding: 16px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            background: white;
+            border: 1px solid #e5e7eb;
+            margin: 8px 0;
+            text-decoration: none;
+        }
+
+        .mobile-menu a:not(.dropdown-toggle):hover {
+            background: linear-gradient(to right, rgba(81, 73, 30, 0.05), rgba(81, 73, 30, 0.1));
+            border-color: var(--primary-olive);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(81, 73, 30, 0.1);
+        }
+
+        .mobile-menu a i {
+            color: var(--primary-olive);
+            margin-right: 16px;
+            width: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        /* ============================= */
+        /* BUTTONS IN HEADER - ENHANCED */
+        /* ============================= */
+        .complaint-btn {
+            background: linear-gradient(135deg, var(--accent-orange) 0%, #d35400 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            border: none;
+            box-shadow: 0 8px 20px rgba(230, 126, 34, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .complaint-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(230, 126, 34, 0.4);
+        }
+
+        .complaint-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .complaint-btn i {
+            margin-right: 8px;
+        }
+
+        /* ============================= */
+        /* ACTIVE NAVIGATION INDICATOR */
+        /* ============================= */
+        .nav-active {
+            color: var(--accent-orange) !important;
+            font-weight: 700;
+        }
+
+        .nav-active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(to right, var(--accent-orange), var(--primary-olive));
+            border-radius: 3px 3px 0 0;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { width: 0; }
+            to { width: 60%; }
+        }
+
+        /* ============================= */
+        /* STICKY HEADER EFFECT */
+        /* ============================= */
+        .sticky-header {
+            animation: slideDown 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        /* ============================= */
+        /* NOTIFICATION BADGE */
+        /* ============================= */
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 10px;
+            min-width: 18px;
+            text-align: center;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-5px);}
+            60% {transform: translateY(-3px);}
+        }
+
+        /* ============================= */
+        /* LOADING ANIMATION */
+        /* ============================= */
+        .loading-dots {
+            display: inline-flex;
+            gap: 4px;
+            margin-left: 8px;
+        }
+
+        .loading-dots span {
+            width: 6px;
+            height: 6px;
+            background: currentColor;
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+
+        .loading-dots span:nth-child(1) { animation-delay: -0.32s; }
+        .loading-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+        /* ============================= */
+        /* RESPONSIVE BREAKPOINTS */
+        /* ============================= */
+        @media (max-width: 1024px) {
+            .desktop-nav { display: none !important; }
+            .mobile-menu-btn { display: block !important; }
+            .header-top { display: none !important; }
+            .complaint-btn.lg-only { display: none !important; }
+        }
+
+        @media (min-width: 1025px) {
+            .mobile-menu-btn { display: none !important; }
+            .complaint-btn.mobile-only { display: none !important; }
+        }
+
+        @media (max-width: 640px) {
+            .header-top .flex { flex-direction: column; gap: 8px; }
+            .header-top .space-x-4 { justify-content: center; }
+        }
+
+        /* ============================= */
+        /* ACCESSIBILITY ENHANCEMENTS */
+        /* ============================= */
+        .focus-visible:focus-visible {
+            outline: 2px solid var(--accent-orange);
+            outline-offset: 2px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* ============================= */
+        /* DARK MODE SUPPORT */
+        /* ============================= */
+        @media (prefers-color-scheme: dark) {
+            .dark\:bg-gray-900 { background-color: #111827; }
+            .dark\:text-white { color: white; }
+            .dark\:border-gray-800 { border-color: #374151; }
+        }
+
+    .table-header {
+      background: linear-gradient(to right, #51491e, #6b6130);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .link-btn {
+      background: linear-gradient(135deg, var(--primary-olive), #6b6130);
+      color: white;
+      padding: 8px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(81, 73, 30, 0.2);
+    }
+
+    .link-btn:hover {
+      background: linear-gradient(135deg, var(--accent-orange), #e67e22);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);
+    }
+
+    .category-badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      display: inline-block;
+    }
+
+    .popular-badge {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: white;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 0.7rem;
+      margin-left: 8px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.8; }
+    }
+
+    .service-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 12px;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .search-box {
+      background: white;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 14px 20px;
+      width: 100%;
+      transition: all 0.3s ease;
+      font-family: inherit;
+    }
+
+    .search-box:focus {
+      outline: none;
+      border-color: var(--accent-orange);
+      box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.1);
+    }
+
+    .category-filter {
+      background: white;
+      border: 2px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 10px 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: inherit;
+    }
+
+    .category-filter:hover, .category-filter.active {
+      border-color: var(--accent-orange);
+      background: rgba(230, 126, 34, 0.05);
+    }
+
+    .qr-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .qr-modal.show {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .copy-notification {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, var(--success-green), #059669);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 10px;
+      z-index: 1000;
+      transform: translateY(100px);
+      transition: transform 0.3s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .copy-notification.show {
+      transform: translateY(0);
+    }
+
+    .link-row:hover {
+      background: rgba(81, 73, 30, 0.03);
+    }
+
+    .quick-action-btn {
+      background: white;
+      border: 2px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .quick-action-btn:hover {
+      border-color: var(--accent-orange);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .service-status {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 8px;
+      display: inline-block;
+    }
+
+    .service-status.active {
+      background-color: var(--success-green);
+      animation: blink 2s infinite;
+    }
+
+    .service-status.moderate {
+      background-color: var(--warning-yellow);
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .stats-card {
+      background: white;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      text-align: center;
+    }
+
+    .stats-number {
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--primary-olive);
+    }
+
+    .stats-label {
+      font-size: 0.875rem;
+      color: #6b7280;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Top Header Bar -->
+    <header class="header-top hidden md:block" aria-label="Top information bar">
+        <div class="max-w-7xl mx-auto px-6 py-3 flex flex-col md:flex-row justify-between items-center text-sm">
+            <div class="flex flex-wrap gap-4 md:gap-6 mb-2 md:mb-0">
+                <span class="flex items-center">
+                    <i class="fas fa-envelope mr-2"></i> 
+                    asskbharsingi@gmail.com
+                </span>
+                <span class="flex items-center">
+                    <i class="fas fa-clock mr-2"></i> 
+                    कार्यालयीन वेळ: सकाळी १० ते सायंकाळी ६:००
+                    <span class="status-indicator ml-2" title="कार्यालय सध्या उघडे आहे"></span>
+                </span>
+                <span class="flex items-center">
+                    <i class="fas fa-map-marker-alt mr-2"></i>
+                    नागपूर जिल्ह्यातील नरखेड तालुक
+                </span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <!-- <span class="flex items-center font-medium">
+                    <i class="fas fa-phone mr-2"></i> 
+                    +९१ ९६०७०४२८०६
+                </span -->
+                <div class="flex space-x-3">
+                    <a href="https://www.facebook.com/profile.php?id=61584820430103" class="hover:text-white transition-colors" aria-label="Facebook">
+                        <i class="fab fa-facebook-f text-lg"></i>
+                    </a>
+                    <a href="https://www.instagram.com/gpbharsingi?igsh=MTEzZWZmaDl4ZWJrcQ==" class="hover:text-white transition-colors" aria-label="Instagram">
+                        <i class="fab fa-instagram text-lg"></i>
+                    </a>
+                    <!-- <a href="https://wa.me/919607042806" class="hover:text-white transition-colors" aria-label="WhatsApp">
+                        <i class="fab fa-whatsapp text-lg"></i>
+                    </a> -->
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50 px-4 md:px-6 py-3 flex justify-between items-center" id="mainNav">
+        <div class="flex items-center space-x-3 md:space-x-4">
+            <img src="/assets/logo-image/WhatsApp Image 2025-12-19 at 23.56.47.jpeg" 
+                 alt="ग्रामपंचायत भारसिंगी (सहजापूर) चिन्ह" 
+                 class="h-10 md:h-12 w-auto rounded-lg border-2 border-olive p-1">
+            <div class="hidden lg:block border-l pl-3 md:pl-4 border-gray-300">
+                <p class="text-sm md:text-base font-bold text-olive uppercase tracking-wide">
+                    ग्रामपंचायत भारसिंगी (सहजापूर)
+                </p>
+                <p class="text-xs text-gray-500 flex items-center">
+                    <i class="fas fa-map-pin mr-1"></i> नागपूर जिल्हा
+                    <span class="ml-2 px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">
+                        <!-- <i class="fas fa-check-circle mr-1"></i> सक्रिय -->
+                    </span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <ul class="hidden lg:flex space-x-1 xl:space-x-2 font-medium text-gray-700 desktop-nav" aria-label="Main navigation">
+            <!-- Home -->
+            <li class="relative nav-item">
+                <a href="/home.html" 
+                   class="hover:text-olive py-4 px-3 xl:px-4 flex items-center nav-link focus-visible" 
+                   data-section="home"
+                   aria-current="page">
+                    <i class="fas fa-home mr-2"></i> मुख्यपृष्ठ
+                </a>
+            </li>
+
+            <!-- About Us - UPDATED -->
+            <li class="relative nav-item group">
+                <a href="/amchyavishai/index.html" 
+                   class="hover:text-olive py-4 px-3 xl:px-4 flex items-center focus-visible" 
+                   data-section="about"
+                   aria-haspopup="true" 
+                   aria-expanded="false">
+                    <i class="fas fa-info-circle mr-2"></i> आमच्याविषयी
+                    <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                </a>
+                <div class="dropdown-menu" aria-label="आमच्याविषयी उप-मेनू">
+                    <a href="/amchyabaddal/index.html" class="focus-visible">
+                        <i class="fas fa-info-circle"></i> आमच्याबद्दल
+                    </a>
+                    <a href="/padhadhikari/index.html" class="focus-visible">
+                        <i class="fas fa-user-tie"></i> अधिकारी/पदाधिकारी
+                    </a>
+                    <a href="/" class="focus-visible">
+                        <i class="fas fa-users-cog"></i> कार्यकारी मंडळ व समित्या
+                    </a>
+                    <a href="/photo_gallery/index.html" class="focus-visible">
+                        <i class="fas fa-images"></i> फोटो गॅलरी
+                    </a>
+                    <a href="/govet_schemes/index.html" class="focus-visible">
+                        <i class="fas fa-list-alt"></i> शासकीय योजना
+                    </a>
+                </div>
+            </li>
+
+            <!-- Administration -->
+            <li class="relative nav-item group">
+                <a href="#" 
+                   class="hover:text-olive py-4 px-3 xl:px-4 flex items-center focus-visible" 
+                   aria-haspopup="true" 
+                   aria-expanded="false">
+                    <i class="fas fa-university mr-2"></i> प्रशासन
+                    <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                </a>
+                <div class="dropdown-menu" aria-label="प्रशासन उप-मेनू">
+                    <a href="/management_team/index.html" class="focus-visible">
+                        <i class="fas fa-users-cog"></i> व्यवस्थापन समिती
+                    </a>
+                    <a href="/padhadhikari/index.html" class="focus-visible">
+                        <i class="fas fa-user-tie"></i> पदाधिकारी
+                    </a>
+                    <a href="/organizational-structure.html" class="focus-visible">
+                        <i class="fas fa-sitemap"></i> संघटनात्मक रचना
+                    </a>
+                </div>
+            </li>
+
+            <!-- Services - UPDATED WITH SUB-OPTIONS -->
+            <li class="relative nav-item group">
+                <a href="#services" 
+                   class="hover:text-olive py-4 px-3 xl:px-4 flex items-center focus-visible" 
+                   aria-haspopup="true" 
+                   aria-expanded="false">
+                    <i class="fas fa-hands-helping mr-2"></i> सेवा
+                    <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                    <span class="notification-badge">5</span>
+                </a>
+                <div class="dropdown-menu" style="min-width: 350px;" aria-label="सेवा उप-मेनू">
+                    <div class="px-4 py-3 border-b border-gray-100">
+                        <p class="text-sm font-semibold text-olive">सर्व सेवा</p>
+                        <p class="text-xs text-gray-500">ऑनलाईन सेवा आणि सुविधा</p>
+                    </div>
+                    <!-- Certificate Services -->
+                    <!-- <div class="px-4 py-2 mt-2">
+                        <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">प्रमाणपत्र सेवा</p>
+                    </div> -->
+                    <!-- <a href="/form/index.html#birth-certificate" class="focus-visible">
+                        <i class="fas fa-baby"></i> जन्म दाखला
+                    </a>
+                    <a href="/form/index.html#death-certificate" class="focus-visible">
+                        <i class="fas fa-cross"></i> मृत्यू दाखला
+                    </a>
+                    <a href="/form/index.html#income-certificate" class="focus-visible">
+                        <i class="fas fa-file-invoice-dollar"></i> उत्पन्न दाखला
+                    </a>
+                    <a href="/form/index.html#domicile-certificate" class="focus-visible">
+                        <i class="fas fa-house-user"></i> मूळ निवासी दाखला
+                    </a>
+                    <a href="/form/index.html#caste-certificate" class="focus-visible">
+                        <i class="fas fa-users"></i> जाती दाखला
+                    </a> -->
+                    
+                    <!-- Online Services -->
+                    <div class="px-4 py-2 mt-2">
+                        <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">ऑनलाईन सेवा</p>
+                    </div>
+                    <a href="/complaint/index.html" class="focus-visible">
+                        <i class="fas fa-comment-medical"></i> तक्रार नोंदवा
+                        <span class="popular-badge">नवीन</span>
+                    </a>
+                    <a href="/appointemnet/index.html" class="focus-visible">
+                        <i class="fas fa-calendar-check"></i> अपॉइंटमेंट बुक करा
+                    </a>
+                    <!-- <a href="/online-payment.html" class="focus-visible">
+                        <i class="fas fa-credit-card"></i> ऑनलाईन पेमेंट
+                    </a> -->
+                    <a href="/form/index.html" class="focus-visible">
+                        <i class="fas fa-download"></i> फॉर्म डाउनलोड
+                    </a>
+                    <a href="/important_links/index.html" class="focus-visible">
+                        <i class="fas fa-link"></i> जनसुविधा लिंक्स
+                    </a>
+                </div>
+            </li>
+
+            <!-- Schemes - UPDATED WITH SUB-OPTIONS -->
+            <li class="relative nav-item group">
+                <a href="/govet_schemes/index.html" 
+                   class="hover:text-olive py-4 px-3 xl:px-4 flex items-center focus-visible" 
+                   aria-haspopup="true" 
+                   aria-expanded="false">
+                    <i class="fas fa-list-alt mr-2"></i> योजना
+                    <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                </a>
+                <div class="dropdown-menu" style="min-width: 320px;" aria-label="योजना उप-मेनू">
+                    <div class="px-4 py-3 border-b border-gray-100">
+                        <p class="text-sm font-semibold text-olive">सर्व सरकारी योजना</p>
+                        <p class="text-xs text-gray-500">लाभार्थी माहिती आणि अर्ज</p>
+                    </div>
+                    
+                    <!-- Health Schemes -->
+                    <div class="px-4 py-2 mt-2">
+                        <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">आरोग्य योजना</p>
+                    </div>
+                    <a href="/govet_schemes/index.html#ayushman" class="focus-visible">
+                        <i class="fas fa-heartbeat"></i> आयुष्मान भारत योजना
+                        <span class="popular-badge">लोकप्रिय</span>
+                    </a>
+                    
+                    <!-- Women & Child Schemes -->
+                    <div class="px-4 py-2 mt-2">
+                        <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">महिला व बालकल्याण</p>
+                    </div>
+                    <a href="/govet_schemes/index.html#ladki" class="focus-visible">
+                        <i class="fas fa-heart"></i> लाडकी बहीण योजना
+                    </a>
+                    <a href="/govet_schemes/index.html#matru" class="focus-visible">
+                        <i class="fas fa-baby"></i> प्रधानमंत्री मातृ वंदना योजना
+                    </a>
+                    
+                    <!-- Infrastructure Schemes -->
+                    <div class="px-4 py-2 mt-2">
+                        <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">पायाभूत सुविधा</p>
+                    </div>
+                    <a href="/govet_schemes/index.html#swachh" class="focus-visible">
+                        <i class="fas fa-broom"></i> स्वच्छ भारत मिशन
+                    </a>
+                    <a href="/govet_schemes/index.html#jaljeevan" class="focus-visible">
+                        <i class="fas fa-tint"></i> जलजीवन मिशन
+                    </a>
+                    
+                    <!-- Housing Schemes -->
+                    <div class="px-4 py-2 mt-2">
+                        <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">आवास योजना</p>
+                    </div>
+                    <a href="/govet_schemes/index.html#ramai" class="focus-visible">
+                        <i class="fas fa-home"></i> रमाई आवास योजना
+                    </a>
+                    <a href="/govet_schemes/index.html#shabari" class="focus-visible">
+                        <i class="fas fa-house-user"></i> शबरी आवास योजना
+                    </a>
+                    
+                    <!-- Financial Schemes -->
+                    <div class="px-4 py-2 mt-2">
+                        <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">आर्थिक योजना</p>
+                    </div>
+                    <a href="/govet_schemes/index.html#pesa" class="focus-visible">
+                        <i class="fas fa-leaf"></i> पेसा ५% अबंध निधी योजना
+                    </a>
+                    <a href="/govet_schemes/index.html#finance" class="focus-visible">
+                        <i class="fas fa-coins"></i> १५वा वित्त आयोग
+                    </a>
+                </div>
+            </li>
+
+            <!-- Help Center -->
+            <li class="relative nav-item">
+                <a href="/help_center/index.html" 
+                   class="hover:text-olive py-4 px-3 xl:px-4 flex items-center nav-link focus-visible" 
+                   data-section="help">
+                    <i class="fas fa-headset mr-2"></i> हेल्प सेंटर
+                </a>
+            </li>
+
+            <!-- Contact -->
+            <li class="relative nav-item">
+                <a href="/contact/index.html" 
+                   class="hover:text-olive py-4 px-3 xl:px-4 flex items-center nav-link focus-visible" 
+                   data-section="contact">
+                    <i class="fas fa-address-book mr-2"></i> संपर्क
+                </a>
+            </li>
+        </ul>
+
+        <div class="flex items-center space-x-3 md:space-x-4">
+            <button class="complaint-btn lg-only hidden lg:block">
+                <a href="/complaint/index.html">
+                    <i class="fas fa-comment-medical mr-2"></i> तक्रार नोंदवा
+                </a>
+            </button>
+            
+            <!-- Quick Action Buttons -->
+            <div class="hidden lg:flex items-center space-x-2">
+                <a href="/appointemnet/index.html" 
+                   class="bg-olive text-white p-2 rounded-lg hover:bg-opacity-90 transition-colors focus-visible"
+                   aria-label="अपॉइंटमेंट बुक करा"
+                   title="अपॉइंटमेंट बुक करा">
+                    <i class="fas fa-calendar-alt"></i>
+                </a>
+                <a href="/important_links/index.html" 
+                   class="bg-blue-600 text-white p-2 rounded-lg hover:bg-blue-700 transition-colors focus-visible"
+                   aria-label="उपयुक्त लिंक्स"
+                   title="उपयुक्त लिंक्स">
+                    <i class="fas fa-external-link-alt"></i>
+                </a>
+            </div>
+            
+            <button id="mobileMenuBtn" 
+                    class="text-2xl text-olive focus:outline-none mobile-menu-btn focus-visible p-2 rounded-lg hover:bg-gray-100"
+                    aria-label="मोबाईल मेनू उघडा"
+                    aria-expanded="false"
+                    aria-controls="mobileMenu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileMenuOverlay" class="mobile-menu-overlay" aria-hidden="true"></div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" 
+         class="mobile-menu fixed inset-y-0 left-0 z-50 bg-white w-80 max-w-full shadow-2xl p-6 overflow-y-auto"
+         aria-label="मोबाईल नेव्हिगेशन मेनू"
+         aria-hidden="true"
+         role="dialog">
+        <div class="flex justify-between items-center mb-8">
+            <div class="flex items-center space-x-3">
+                <img src="/assets/logo-image/WhatsApp Image 2025-12-19 at 23.56.47.jpeg" 
+                     alt="Logo" 
+                     class="h-10 w-auto rounded-lg border-2 border-olive p-1">
+                <div>
+                    <p class="font-bold text-olive">भारसिंगी (सहजापूर) ग्रामपंचायत</p>
+                    <p class="text-xs text-gray-500 flex items-center">
+                        <i class="fas fa-map-marker-alt mr-1"></i> नागपूर जिल्हा
+                    </p>
+                </div>
+            </div>
+            <button id="closeMobileMenu" 
+                    class="text-2xl text-gray-500 hover:text-gray-700 focus:outline-none focus-visible p-2 rounded-lg"
+                    aria-label="मेनू बंद करा">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <!-- Search in Mobile Menu -->
+        <div class="mb-6">
+            <div class="relative">
+                <input type="search" 
+                       placeholder="सेवा शोधा..." 
+                       class="w-full px-4 py-3 pl-10 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-olive focus:border-transparent">
+                <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+            </div>
+        </div>
+
+        <ul class="space-y-1" role="menubar">
+            <li role="none">
+                <a href="/home.html" 
+                   class="focus-visible" 
+                   role="menuitem"
+                   aria-current="page">
+                    <i class="fas fa-home"></i> मुख्यपृष्ठ
+                </a>
+            </li>
+            
+            <!-- About Us Mobile Dropdown - UPDATED -->
+            <li role="none">
+                <button class="dropdown-toggle focus-visible" 
+                        role="menuitem" 
+                        aria-expanded="false"
+                        aria-controls="about-dropdown">
+                    <div class="flex items-center">
+                        <i class="fas fa-info-circle"></i> आमच्याविषयी
+                    </div>
+                    <i class="fas fa-chevron-down text-xs"></i>
+                </button>
+                <div id="about-dropdown" class="mobile-dropdown" role="menu">
+                    <a href="/amchyabaddal/index.html" class="focus-visible" role="menuitem">
+                        <i class="fas fa-info-circle"></i> आमच्याबद्दल
+                    </a>
+                    <a href="/padhadhikari/index.html" class="focus-visible" role="menuitem">
+                        <i class="fas fa-user-tie"></i> अधिकारी/पदाधिकारी
+                    </a>
+                    <a href="/samitya/index.html" class="focus-visible" role="menuitem">
+                        <i class="fas fa-users-cog"></i> कार्यकारी मंडळ व समित्या
+                    </a>
+                    <a href="/photo_gallery/index.html" class="focus-visible" role="menuitem">
+                        <i class="fas fa-images"></i> फोटो गॅलरी
+                    </a>
+                    <a href="/govet_schemes/index.html" class="focus-visible" role="menuitem">
+                        <i class="fas fa-list-alt"></i> शासकीय योजना
+                    </a>
+                </div>
+            </li>
+            
+            <!-- Administration Mobile Dropdown -->
+            <li role="none">
+                <button class="dropdown-toggle focus-visible" 
+                        role="menuitem" 
+                        aria-expanded="false"
+                        aria-controls="admin-dropdown">
+                    <div class="flex items-center">
+                        <i class="fas fa-university"></i> प्रशासन
+                    </div>
+                    <i class="fas fa-chevron-down text-xs"></i>
+                </button>
+                <div id="admin-dropdown" class="mobile-dropdown" role="menu">
+                    <a href="/management_team/index.html" class="focus-visible" role="menuitem">
+                        <i class="fas fa-users-cog"></i> व्यवस्थापन समिती
+                    </a>
+                    <a href="/padhadhikari/index.html" class="focus-visible" role="menuitem">
+                        <i class="fas fa-user-tie"></i> पदाधिकारी
+                    </a>
+                    <a href="/organizational-structure.html" class="focus-visible" role="menuitem">
+                        <i class="fas fa-sitemap"></i> संघटनात्मक रचना
+                    </a>
+                </div>
+            </li>
+            
+            <!-- Services Mobile Dropdown - UPDATED -->
+            <li role="none">
+                <button class="dropdown-toggle focus-visible" 
+                        role="menuitem" 
+                        aria-expanded="false"
+                        aria-controls="services-dropdown">
+                    <div class="flex items-center">
+                        <i class="fas fa-hands-helping"></i> सेवा
+                        <span class="notification-badge">5</span>
+                    </div>
+                    <i class="fas fa-chevron-down text-xs"></i>
+                </button>
+                <div id="services-dropdown" class="mobile-dropdown" role="menu">
+                    <!-- <div class="px-4 py-2 border-b border-gray-100">
+                        <p class="text-xs font-semibold text-olive">प्रमाणपत्र सेवा</p>
+                    </div>
+                    <a href="/form/index.html#birth-certificate" class="focus-visible" role="menuitem">
+                        <i class="fas fa-baby"></i> जन्म दाखला
+                    </a>
+                    <a href="/form/index.html#death-certificate" class="focus-visible" role="menuitem">
+                        <i class="fas fa-cross"></i> मृत्यू दाखला
+                    </a>
+                    <a href="/form/index.html#income-certificate" class="focus-visible" role="menuitem">
+                        <i class="fas fa-file-invoice-dollar"></i> उत्पन्न दाखला
+                    </a>
+                    <a href="/form/index.html#domicile-certificate" class="focus-visible" role="menuitem">
+                        <i class="fas fa-house-user"></i> मूळ निवासी दाखला
+                    </a>
+                    <a href="/form/index.html#caste-certificate" class="focus-visible" role="menuitem">
+                        <i class="fas fa-users"></i> जाती दाखला
+                    </a> -->
+                    
+                    <div class="px-4 py-2 border-b border-gray-100 mt-2">
+                        <p class="text-xs font-semibold text-olive">ऑनलाईन सेवा</p>
+                    </div>
+                    <a href="/complaint/index.html" class="focus-visible" role="menuitem">
+                        <i class="fas fa-comment-medical"></i> तक्रार नोंदवा
+                    </a>
+                    <a href="/appointemnet/index.html" class="focus-visible" role="menuitem">
+                        <i class="fas fa-calendar-check"></i> अपॉइंटमेंट बुक करा
+                    </a>
+                    <!-- <a href="/online-payment.html" class="focus-visible" role="menuitem">
+                        <i class="fas fa-credit-card"></i> ऑनलाईन पेमेंट
+                    </a> -->
+                    <a href="/form/index.html" class="focus-visible" role="menuitem">
+                        <i class="fas fa-download"></i> फॉर्म डाउनलोड
+                    </a>
+                    <a href="/important_links/index.html" class="focus-visible" role="menuitem">
+                        <i class="fas fa-link"></i> जनसुविधा लिंक्स
+                    </a>
+                </div>
+            </li>
+            
+            <!-- Schemes Mobile Dropdown - UPDATED -->
+            <li role="none">
+                <button class="dropdown-toggle focus-visible" 
+                        role="menuitem" 
+                        aria-expanded="false"
+                        aria-controls="schemes-dropdown">
+                    <div class="flex items-center">
+                        <i class="fas fa-list-alt"></i> योजना
+                    </div>
+                    <i class="fas fa-chevron-down text-xs"></i>
+                </button>
+                <div id="schemes-dropdown" class="mobile-dropdown" role="menu">
+                    <div class="px-4 py-2 border-b border-gray-100">
+                        <p class="text-xs font-semibold text-olive">आरोग्य योजना</p>
+                    </div>
+                    <a href="/govet_schemes/index.html#ayushman" class="focus-visible" role="menuitem">
+                        <i class="fas fa-heartbeat"></i> आयुष्मान भारत
+                    </a>
+                    
+                    <div class="px-4 py-2 border-b border-gray-100 mt-2">
+                        <p class="text-xs font-semibold text-olive">महिला व बालकल्याण</p>
+                    </div>
+                    <a href="/govet_schemes/index.html#ladki" class="focus-visible" role="menuitem">
+                        <i class="fas fa-heart"></i> लाडकी बहीण
+                    </a>
+                    <a href="/govet_schemes/index.html#matru" class="focus-visible" role="menuitem">
+                        <i class="fas fa-baby"></i> मातृ वंदना
+                    </a>
+                    
+                    <div class="px-4 py-2 border-b border-gray-100 mt-2">
+                        <p class="text-xs font-semibold text-olive">पायाभूत सुविधा</p>
+                    </div>
+                    <a href="/govet_schemes/index.html#swachh" class="focus-visible" role="menuitem">
+                        <i class="fas fa-broom"></i> स्वच्छ भारत
+                    </a>
+                    <a href="/govet_schemes/index.html#jaljeevan" class="focus-visible" role="menuitem">
+                        <i class="fas fa-tint"></i> जलजीवन
+                    </a>
+                    
+                    <div class="px-4 py-2 border-b border-gray-100 mt-2">
+                        <p class="text-xs font-semibold text-olive">आवास योजना</p>
+                    </div>
+                    <a href="/govet_schemes/index.html#ramai" class="focus-visible" role="menuitem">
+                        <i class="fas fa-home"></i> रमाई आवास
+                    </a>
+                    <a href="/govet_schemes/index.html#shabari" class="focus-visible" role="menuitem">
+                        <i class="fas fa-house-user"></i> शबरी आवास
+                    </a>
+                    
+                    <div class="px-4 py-2 border-b border-gray-100 mt-2">
+                        <p class="text-xs font-semibold text-olive">आर्थिक योजना</p>
+                    </div>
+                    <a href="/govet_schemes/index.html#pesa" class="focus-visible" role="menuitem">
+                        <i class="fas fa-leaf"></i> पेसा निधी
+                    </a>
+                    <a href="/govet_schemes/index.html#finance" class="focus-visible" role="menuitem">
+                        <i class="fas fa-coins"></i> वित्त आयोग
+                    </a>
+                </div>
+            </li>
+            
+            <!-- Help Center -->
+            <li role="none">
+                <a href="/help_center/index.html" 
+                   class="focus-visible" 
+                   role="menuitem">
+                    <i class="fas fa-headset"></i> हेल्प सेंटर
+                </a>
+            </li>
+            
+            <!-- Contact -->
+            <li role="none">
+                <a href="/contact/index.html" 
+                   class="focus-visible" 
+                   role="menuitem">
+                    <i class="fas fa-address-book"></i> संपर्क
+                </a>
+            </li>
+            
+            <!-- Facilities -->
+            <li role="none">
+                <a href="/facilities/index.html" 
+                   class="focus-visible" 
+                   role="menuitem">
+                    <i class="fas fa-city"></i> सुविधा
+                </a>
+            </li>
+            
+            <!-- Gallery -->
+            <li role="none">
+                <a href="/photo_gallery/index.html" 
+                   class="focus-visible" 
+                   role="menuitem">
+                    <i class="fas fa-images"></i> गॅलरी
+                </a>
+            </li>
+
+            <!-- Quick Downloads -->
+            <li role="none">
+                <a href="/documents/index.html" 
+                   class="focus-visible" 
+                   role="menuitem">
+                    <i class="fas fa-file-pdf"></i> दस्तऐवज
+                </a>
+            </li>
+        </ul>
+
+        <!-- Quick Action Buttons -->
+        <div class="mt-8 pt-8 border-t border-gray-200">
+            <h4 class="font-bold text-olive mb-4 text-lg">द्रुत क्रिया</h4>
+            <div class="grid grid-cols-2 gap-3">
+                <a href="/complaint/index.html" 
+                   class="text-center bg-orange-custom text-white hover:bg-opacity-90 py-3 rounded-lg text-sm font-medium flex items-center justify-center gap-2 focus-visible">
+                    <i class="fas fa-comment-medical"></i> तक्रार नोंदवा
+                </a>
+                <a href="/appointemnet/index.html" 
+                   class="text-center bg-olive text-white hover:bg-opacity-90 py-3 rounded-lg text-sm font-medium flex items-center justify-center gap-2 focus-visible">
+                    <i class="fas fa-calendar-check"></i> अपॉइंटमेंट
+                </a>
+                <a href="/form/index.html" 
+                   class="text-center bg-blue-600 text-white hover:bg-blue-700 py-3 rounded-lg text-sm font-medium flex items-center justify-center gap-2 focus-visible">
+                    <i class="fas fa-file-certificate"></i> प्रमाणपत्रे
+                </a>
+                <a href="/online-payment.html" 
+                   class="text-center bg-green-custom text-white hover:bg-opacity-90 py-3 rounded-lg text-sm font-medium flex items-center justify-center gap-2 focus-visible">
+                    <i class="fas fa-credit-card"></i> पेमेंट करा
+                </a>
+            </div>
+        </div>
+        
+        <!-- Contact Info in Mobile Menu -->
+        <div class="mt-8 pt-8 border-t border-gray-200">
+            <h4 class="font-bold text-olive mb-4 text-lg">संपर्क माहिती</h4>
+            <div class="space-y-4">
+                <div class="flex items-center text-gray-700 bg-gray-50 p-3 rounded-lg">
+                    <i class="fas fa-envelope text-olive mr-3 w-5"></i>
+                    <div>
+                        <p class="text-sm font-medium">ईमेल</p>
+                        <p class="text-sm">gpadachiwadi1819@gmail.com</p>
+                    </div>
+                </div>
+                <div class="flex items-center text-gray-700 bg-gray-50 p-3 rounded-lg">
+                    <i class="fas fa-phone text-olive mr-3 w-5"></i>
+                    <div>
+                        <p class="text-sm font-medium">दूरध्वनी</p>
+                        <p class="text-sm">+९१ ९६०७०४२८०६</p>
+                    </div>
+                </div>
+                <div class="flex items-center text-gray-700 bg-gray-50 p-3 rounded-lg">
+                    <i class="fas fa-clock text-olive mr-3 w-5"></i>
+                    <div>
+                        <p class="text-sm font-medium">कार्यालयीन वेळ</p>
+                        <p class="text-sm">सकाळी १० ते सायंकाळी ६:००</p>
+                    </div>
+                </div>
+                <div class="flex justify-center space-x-4 mt-4">
+                    <a href="https://www.facebook.com/profile.php?id=61584820430103" 
+                       class="text-gray-500 hover:text-blue-600 transition-colors text-xl focus-visible p-2 rounded-full hover:bg-blue-50"
+                       aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://www.instagram.com/gpbharsingi?igsh=MTEzZWZmaDl4ZWJrcQ==" 
+                       class="text-gray-500 hover:text-pink-600 transition-colors text-xl focus-visible p-2 rounded-full hover:bg-pink-50"
+                       aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://wa.me/919607042806" 
+                       class="text-gray-500 hover:text-green-600 transition-colors text-xl focus-visible p-2 rounded-full hover:bg-green-50"
+                       aria-label="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer in Mobile Menu -->
+        <div class="mt-8 pt-8 border-t border-gray-200 text-center">
+            <p class="text-xs text-gray-500">© 2024 ग्रामपंचायत भारसिंगी (सहजापूर)</p>
+            <p class="text-xs text-gray-400 mt-1">सर्व हक्क राखीव</p>
+        </div>
+    </div>
+
+  <!-- Copy Notification -->
+  <div id="copyNotification" class="copy-notification">
+    <div class="flex items-center gap-3">
+      <i class="fas fa-check-circle text-xl"></i>
+      <div>
+        <div class="font-bold">लिंक कॉपी केला!</div>
+        <div class="text-sm">आता तुम्ही ब्राउझर मध्ये पेस्ट करू शकता</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR Code Modal -->
+  <div id="qrModal" class="qr-modal">
+    <div class="bg-white rounded-2xl p-8 max-w-sm w-full mx-4 relative">
+      <button onclick="closeQRModal()" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700">
+        <i class="fas fa-times text-xl"></i>
+      </button>
+      <div class="text-center">
+        <div class="text-3xl mb-2" id="qrServiceIcon"></div>
+        <h3 class="text-xl font-bold mb-2" id="qrServiceName"></h3>
+        <p class="text-gray-600 mb-6">स्कॅन करा आणि थेट वेबसाईटवर जा</p>
+        <div class="bg-white p-4 inline-block rounded-lg border-2">
+          <canvas id="qrCanvas" class="mx-auto"></canvas>
+        </div>
+        <div class="mt-6">
+          <a id="qrDirectLink" class="link-btn inline-block" target="_blank">
+            <i class="fas fa-external-link-alt"></i> थेट जा
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="py-12">
+    <div class="max-w-7xl mx-auto px-4">
+
+      <!-- Header -->
+      <div class="text-center mb-10">
+        <h1 class="text-4xl font-bold text-gray-800 mb-3">
+          🔗 जनसुविधेसाठी 31+ महत्वाच्या लिंक्स
+        </h1>
+        <p class="text-gray-600 text-lg">
+          सर्व सरकारी सेवा, अर्ज व माहिती मिळवण्यासाठी एकाच ठिकाणी उपयुक्त लिंक्स
+        </p>
+        <div class="flex flex-wrap gap-2 justify-center mt-4">
+          <span class="text-sm text-gray-500 flex items-center">
+            <span class="service-status active mr-1"></span> सक्रिय सेवा
+          </span>
+          <span class="text-sm text-gray-500 flex items-center ml-4">
+            <span class="service-status moderate mr-1"></span> मध्यम ट्रॅफिक
+          </span>
+        </div>
+      </div>
+
+      <!-- Statistics -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+        <div class="stats-card">
+          <div class="stats-number" id="totalServices">31</div>
+          <div class="stats-label">एकूण सेवा</div>
+        </div>
+        <div class="stats-card">
+          <div class="stats-number" id="activeServices">28</div>
+          <div class="stats-label">सक्रिय सेवा</div>
+        </div>
+        <div class="stats-card">
+          <div class="stats-number">8</div>
+          <div class="stats-label">श्रेण्या</div>
+        </div>
+        <div class="stats-card">
+          <div class="stats-number" id="popularCount">12</div>
+          <div class="stats-label">लोकप्रिय सेवा</div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+        <div class="quick-action-btn" onclick="scrollToPopular()">
+          <div class="text-2xl text-orange-500">
+            <i class="fas fa-fire"></i>
+          </div>
+          <div>
+            <div class="font-bold">लोकप्रिय सेवा</div>
+            <div class="text-sm text-gray-500">सर्वात जास्त वापरल्या जाणार्या लिंक्स</div>
+          </div>
+        </div>
+        
+        <div class="quick-action-btn" onclick="showAllLinks()">
+          <div class="text-2xl text-green-500">
+            <i class="fas fa-list"></i>
+          </div>
+          <div>
+            <div class="font-bold">सर्व लिंक्स</div>
+            <div class="text-sm text-gray-500">एकूण <span id="totalLinks">31</span> उपयुक्त लिंक्स</div>
+          </div>
+        </div>
+        
+        <div class="quick-action-btn" onclick="printPage()">
+          <div class="text-2xl text-blue-500">
+            <i class="fas fa-print"></i>
+          </div>
+          <div>
+            <div class="font-bold">प्रिंट करा</div>
+            <div class="text-sm text-gray-500">या पृष्ठाची प्रिंट काढा</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search and Filter -->
+      <div class="bg-white p-6 rounded-2xl shadow-sm mb-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              <i class="fas fa-search mr-2"></i>सेवा शोधा
+            </label>
+            <input 
+              type="text" 
+              id="searchInput" 
+              placeholder="सेवेचे नाव, श्रेणी किंवा कीवर्ड टाइप करा..." 
+              class="search-box"
+              onkeyup="filterServices()"
+            >
+          </div>
+          
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              <i class="fas fa-filter mr-2"></i>श्रेणीनुसार फिल्टर करा
+            </label>
+            <div class="flex flex-wrap gap-2">
+              <button class="category-filter active" onclick="filterByCategory('all')">सर्व</button>
+              <button class="category-filter" onclick="filterByCategory('travel')">प्रवास</button>
+              <button class="category-filter" onclick="filterByCategory('document')">दस्तऐवज</button>
+              <button class="category-filter" onclick="filterByCategory('financial')">आर्थिक</button>
+              <button class="category-filter" onclick="filterByCategory('health')">आरोग्य</button>
+              <button class="category-filter" onclick="filterByCategory('education')">शिक्षण</button>
+              <button class="category-filter" onclick="filterByCategory('legal')">कायदेशीर</button>
+              <button class="category-filter" onclick="filterByCategory('employment')">रोजगार</button>
+              <button class="category-filter" onclick="filterByCategory('government')">सरकार</button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="mt-4 text-sm text-gray-500">
+          <i class="fas fa-info-circle mr-1"></i>
+          <span id="resultsCount">31</span> सेवा उपलब्ध आहेत
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="overflow-hidden bg-white rounded-2xl shadow-lg">
+        <div class="overflow-x-auto">
+          <table class="min-w-full border-collapse">
+            <thead class="table-header text-white">
+              <tr>
+                <th class="py-4 px-6 text-left font-semibold w-16">क्र.</th>
+                <th class="py-4 px-6 text-left font-semibold">सेवा</th>
+                <th class="py-4 px-6 text-left font-semibold">श्रेणी</th>
+                <th class="py-4 px-6 text-left font-semibold">स्थिती</th>
+                <th class="py-4 px-6 text-center font-semibold w-48">क्रिया</th>
+              </tr>
+            </thead>
+
+            <tbody class="text-gray-700" id="servicesTable">
+              <!-- Services will be populated by JavaScript -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- No Results Message -->
+        <div id="noResults" class="hidden text-center py-12">
+          <div class="text-5xl mb-4">🔍</div>
+          <h3 class="text-xl font-bold text-gray-700 mb-2">कोणतीही सेवा सापडली नाही</h3>
+          <p class="text-gray-500">तुमच्या शोधाशी जुळणारी सेवा आमच्या डेटाबेसमध्ये नाही</p>
+        </div>
+      </div>
+
+      <!-- Footer Notes -->
+      <div class="mt-8 bg-white p-6 rounded-2xl shadow-sm">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <h4 class="font-bold text-lg mb-3 text-orange-600">
+              <i class="fas fa-lightbulb mr-2"></i>सूचना
+            </h4>
+            <ul class="space-y-2 text-sm text-gray-600">
+              <li class="flex items-start gap-2">
+                <i class="fas fa-check text-green-500 mt-1"></i>
+                <span>सर्व लिंक्स सरकारी आहेत आणि सुरक्षित आहेत</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="fas fa-check text-green-500 mt-1"></i>
+                <span>कॉपी लिंक बटण वापरून लिंक शेअर करू शकता</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="fas fa-check text-green-500 mt-1"></i>
+                <span>QR कोड स्कॅन करून मोबाईलवर थेट जाऊ शकता</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="fas fa-check text-green-500 mt-1"></i>
+                <span>ही पेज ग्रामपंचायत भारसिंगीच्या वेबसाईटचा भाग आहे</span>
+              </li>
+            </ul>
+          </div>
+          
+          <div>
+            <h4 class="font-bold text-lg mb-3 text-blue-600">
+              <i class="fas fa-shield-alt mr-2"></i>सुरक्षा टिप्स
+            </h4>
+            <ul class="space-y-2 text-sm text-gray-600">
+              <li class="flex items-start gap-2">
+                <i class="fas fa-exclamation-triangle text-yellow-500 mt-1"></i>
+                <span>केवळ अधिकृत सरकारी वेबसाईटवरच लॉगिन करा</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="fas fa-exclamation-triangle text-yellow-500 mt-1"></i>
+                <span>कोणालाही तुमचा OTP किंवा पासवर्ड देऊ नका</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="fas fa-exclamation-triangle text-yellow-500 mt-1"></i>
+                <span>संशयास्पद ईमेल किंवा मेसेजवर क्लिक करू नका</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="mt-6 pt-6 border-t border-gray-200">
+          <div class="text-center text-sm text-gray-500">
+            <p>© 2024 ग्रामपंचायत भारसिंगी. सर्व हक्क राखीव.</p>
+            <p class="mt-1">ही सेवा नागरिकांना सरकारी सेवांपर्यंत सहज प्रवेश देण्यासाठी आहे.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- QR Code Library -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+
+  <script>
+
+    i/* ============================= */
+        /* ROOT VARIABLES (Header Uses) */
+        /* ============================= */
+        :root {
+            --primary-olive: #51491E;
+            --accent-orange: #E67E22;
+            --dark-cream: #F5EED9;
+            --light-olive: #6B6130;
+            --success-green: #10b981;
+        }
+
+        /* ============================= */
+        /* COMMON HEADER UTILITIES */
+        /* ============================= */
+        .text-olive { color: var(--primary-olive); }
+        .bg-olive { background-color: var(--primary-olive); }
+        .bg-orange-custom { background-color: var(--accent-orange); }
+        .bg-green-custom { background-color: var(--success-green); }
+
+        /* ============================= */
+        /* TOP HEADER BAR - ENHANCED */
+        /* ============================= */
+        .header-top {
+            background: linear-gradient(135deg, var(--primary-olive) 0%, #6b6130 100%);
+            border-bottom: none;
+            color: white;
+        }
+
+        .header-top a { color: rgba(255, 255, 255, 0.9); }
+        .header-top a:hover { color: white; }
+        .header-top i { color: var(--dark-cream); }
+        .header-top span { color: rgba(255, 255, 255, 0.9); }
+
+        /* Status Indicator */
+        .status-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            margin-right: 6px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* ============================= */
+        /* MAIN NAVIGATION - ENHANCED */
+        /* ============================= */
+        .nav-item {
+            position: relative;
+        }
+
+        /* Hover effect for all nav items */
+        .nav-item > a:hover {
+            color: var(--accent-orange);
+        }
+
+        /* ============================= */
+        /* DROPDOWN MENU (DESKTOP) - ENHANCED */
+        /* ============================= */
+        .nav-item.group:hover .dropdown-menu {
+            display: block;
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu {
+            display: none;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(15px);
+            position: absolute;
+            top: 100%;
+            left: -10px;
+            min-width: 300px;
+            background-color: #ffffff;
+            border-top: 3px solid var(--accent-orange);
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            padding: 14px 24px;
+            color: #374151;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .dropdown-menu a:hover {
+            background: linear-gradient(to right, rgba(230, 126, 34, 0.05), rgba(230, 126, 34, 0.1));
+            color: var(--primary-olive);
+            padding-left: 30px;
+        }
+
+        .dropdown-menu a:hover::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--accent-orange);
+            border-radius: 0 2px 2px 0;
+        }
+
+        .dropdown-menu a i {
+            margin-right: 12px;
+            color: var(--accent-orange);
+            width: 20px;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        /* Popular badge */
+        .popular-badge {
+            background: linear-gradient(135deg, var(--accent-orange), #e67e22);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            margin-left: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        /* ============================= */
+        /* MOBILE MENU - ENHANCED */
+        /* ============================= */
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+            box-shadow: 20px 0 40px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Overlay for mobile menu */
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 49;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ============================= */
+        /* MOBILE DROPDOWN STYLES - ENHANCED */
+        /* ============================= */
+        .mobile-dropdown {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            background: #ffffff;
+            border-radius: 10px;
+            margin: 8px 0;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .mobile-dropdown.open {
+            max-height: 1000px;
+        }
+
+        .mobile-dropdown a {
+            display: flex;
+            align-items: center;
+            padding: 14px 20px 14px 48px;
+            color: #4b5563;
+            text-decoration: none;
+            border-bottom: 1px solid #f3f4f6;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .mobile-dropdown a:hover {
+            background-color: #f9fafb;
+            color: var(--primary-olive);
+            padding-left: 52px;
+        }
+
+        .mobile-dropdown a:last-child {
+            border-bottom: none;
+        }
+
+        .mobile-dropdown a i {
+            margin-right: 12px;
+            color: var(--accent-orange);
+            width: 18px;
+            text-align: center;
+        }
+
+        .dropdown-toggle {
+            width: 100%;
+            text-align: left;
+            padding: 16px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            background: white;
+            border: 1px solid #e5e7eb;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #374151;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 8px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .dropdown-toggle:hover {
+            background: linear-gradient(to right, rgba(81, 73, 30, 0.05), rgba(81, 73, 30, 0.1));
+            border-color: var(--primary-olive);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(81, 73, 30, 0.1);
+        }
+
+        .dropdown-toggle.open {
+            background: linear-gradient(to right, rgba(230, 126, 34, 0.1), rgba(230, 126, 34, 0.05));
+            border-color: var(--accent-orange);
+            color: var(--primary-olive);
+        }
+
+        .dropdown-toggle i.fa-chevron-down {
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            font-size: 0.9rem;
+        }
+
+        .dropdown-toggle.open i.fa-chevron-down {
+            transform: rotate(180deg);
+            color: var(--accent-orange);
+        }
+
+        /* ============================= */
+        /* MOBILE MENU LINKS - ENHANCED */
+        /* ============================= */
+        .mobile-menu a:not(.dropdown-toggle) {
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            color: #374151;
+            padding: 16px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            background: white;
+            border: 1px solid #e5e7eb;
+            margin: 8px 0;
+            text-decoration: none;
+        }
+
+        .mobile-menu a:not(.dropdown-toggle):hover {
+            background: linear-gradient(to right, rgba(81, 73, 30, 0.05), rgba(81, 73, 30, 0.1));
+            border-color: var(--primary-olive);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(81, 73, 30, 0.1);
+        }
+
+        .mobile-menu a i {
+            color: var(--primary-olive);
+            margin-right: 16px;
+            width: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        /* ============================= */
+        /* BUTTONS IN HEADER - ENHANCED */
+        /* ============================= */
+        .complaint-btn {
+            background: linear-gradient(135deg, var(--accent-orange) 0%, #d35400 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            border: none;
+            box-shadow: 0 8px 20px rgba(230, 126, 34, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .complaint-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(230, 126, 34, 0.4);
+        }
+
+        .complaint-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .complaint-btn i {
+            margin-right: 8px;
+        }
+
+        /* ============================= */
+        /* ACTIVE NAVIGATION INDICATOR */
+        /* ============================= */
+        .nav-active {
+            color: var(--accent-orange) !important;
+            font-weight: 700;
+        }
+
+        .nav-active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(to right, var(--accent-orange), var(--primary-olive));
+            border-radius: 3px 3px 0 0;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { width: 0; }
+            to { width: 60%; }
+        }
+
+        /* ============================= */
+        /* STICKY HEADER EFFECT */
+        /* ============================= */
+        .sticky-header {
+            animation: slideDown 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        /* ============================= */
+        /* NOTIFICATION BADGE */
+        /* ============================= */
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 10px;
+            min-width: 18px;
+            text-align: center;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-5px);}
+            60% {transform: translateY(-3px);}
+        }
+
+        /* ============================= */
+        /* LOADING ANIMATION */
+        /* ============================= */
+        .loading-dots {
+            display: inline-flex;
+            gap: 4px;
+            margin-left: 8px;
+        }
+
+        .loading-dots span {
+            width: 6px;
+            height: 6px;
+            background: currentColor;
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+
+        .loading-dots span:nth-child(1) { animation-delay: -0.32s; }
+        .loading-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+        /* ============================= */
+        /* RESPONSIVE BREAKPOINTS */
+        /* ============================= */
+        @media (max-width: 1024px) {
+            .desktop-nav { display: none !important; }
+            .mobile-menu-btn { display: block !important; }
+            .header-top { display: none !important; }
+            .complaint-btn.lg-only { display: none !important; }
+        }
+
+        @media (min-width: 1025px) {
+            .mobile-menu-btn { display: none !important; }
+            .complaint-btn.mobile-only { display: none !important; }
+        }
+
+        @media (max-width: 640px) {
+            .header-top .flex { flex-direction: column; gap: 8px; }
+            .header-top .space-x-4 { justify-content: center; }
+        }
+
+        /* ============================= */
+        /* ACCESSIBILITY ENHANCEMENTS */
+        /* ============================= */
+        .focus-visible:focus-visible {
+            outline: 2px solid var(--accent-orange);
+            outline-offset: 2px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* ============================= */
+        /* DARK MODE SUPPORT */
+        /* ============================= */
+        @media (prefers-color-scheme: dark) {
+            .dark\:bg-gray-900 { background-color: #111827; }
+            .dark\:text-white { color: white; }
+            .dark\:border-gray-800 { border-color: #374151; }
+        }
+
+    // All 31 services data
+    const services = [
+      {
+        id: 1,
+        name: "रेल्वे तिकीट बुकिंग (IRCTC)",
+        url: "https://www.irctc.co.in/nget/train-search",
+        category: "travel",
+        icon: "fas fa-train",
+        iconColor: "#dc2626",
+        status: "active",
+        popular: true,
+        description: "रेल्वेचे ऑनलाईन तिकीट बुक करा"
+      },
+      {
+        id: 2,
+        name: "पासपोर्ट अर्ज",
+        url: "https://passportindia.gov.in",
+        category: "document",
+        icon: "fas fa-passport",
+        iconColor: "#059669",
+        status: "active",
+        popular: true,
+        description: "नवीन पासपोर्टसाठी अर्ज करा"
+      },
+      {
+        id: 3,
+        name: "ड्रायव्हिंग लायसन्स, वाहन RC, इ.",
+        url: "https://parivahan.gov.in",
+        category: "document",
+        icon: "fas fa-car",
+        iconColor: "#3b82f6",
+        status: "active",
+        popular: true,
+        description: "वाहन संबंधित सर्व सेवा"
+      },
+      {
+        id: 4,
+        name: "मतदार ओळखपत्र नोंदणी / दुरुस्ती",
+        url: "https://voterportal.eci.gov.in",
+        category: "document",
+        icon: "fas fa-id-card",
+        iconColor: "#ef4444",
+        status: "active",
+        popular: true,
+        description: "मतदार यादीतील नोंदणी व दुरुस्ती"
+      },
+      {
+        id: 5,
+        name: "डिजिटल लॉकर (DigiLocker)",
+        url: "https://digilocker.gov.in",
+        category: "document",
+        icon: "fas fa-lock",
+        iconColor: "#8b5cf6",
+        status: "active",
+        popular: true,
+        description: "सरकारी दस्तऐवज डिजिटल सुरक्षित ठेवा"
+      },
+      {
+        id: 6,
+        name: "कॉमन सर्व्हिस सेंटर पोर्टल",
+        url: "https://sewa.csc.gov.in",
+        category: "government",
+        icon: "fas fa-university",
+        iconColor: "#f59e0b",
+        status: "active",
+        popular: false,
+        description: "CSC द्वारे डिजिटल सेवा"
+      },
+      {
+        id: 7,
+        name: "PM-KISAN लाभार्थी यादी आणि स्थिती",
+        url: "https://pmkisan.gov.in",
+        category: "financial",
+        icon: "fas fa-rupee-sign",
+        iconColor: "#10b981",
+        status: "active",
+        popular: true,
+        description: "किसान सब्सिडी तपासा"
+      },
+      {
+        id: 8,
+        name: "DBT पेमेंट ट्रॅक करा",
+        url: "https://pfms.nic.in",
+        category: "financial",
+        icon: "fas fa-money-check-alt",
+        iconColor: "#6366f1",
+        status: "active",
+        popular: true,
+        description: "प्रत्यक्ष लाभ हस्तांतरण स्थिती"
+      },
+      {
+        id: 9,
+        name: "UPI, AePS आणि आर्थिक पायाभूत सुविधा",
+        url: "https://npci.org.in",
+        category: "financial",
+        icon: "fas fa-mobile-alt",
+        iconColor: "#8b5cf6",
+        status: "active",
+        popular: true,
+        description: "डिजिटल पेमेंट संस्था"
+      },
+      {
+        id: 10,
+        name: "विमा योजना: PMJJBY, PMSBY, APY",
+        url: "https://jansuraksha.gov.in",
+        category: "financial",
+        icon: "fas fa-shield-alt",
+        iconColor: "#3b82f6",
+        status: "active",
+        popular: true,
+        description: "जनसुरक्षा विमा योजना"
+      },
+      {
+        id: 11,
+        name: "राष्ट्रीय शिष्यवृत्ती पोर्टल (NSP)",
+        url: "https://scholarships.gov.in",
+        category: "education",
+        icon: "fas fa-graduation-cap",
+        iconColor: "#8b5cf6",
+        status: "active",
+        popular: true,
+        description: "सर्व शिष्यवृत्ती अर्ज"
+      },
+      {
+        id: 12,
+        name: "राष्ट्रीय परीक्षा संस्था (NEET, JEE, इ.)",
+        url: "https://nta.ac.in",
+        category: "education",
+        icon: "fas fa-file-alt",
+        iconColor: "#ef4444",
+        status: "active",
+        popular: true,
+        description: "राष्ट्रीय पातळीवरील परीक्षा"
+      },
+      {
+        id: 13,
+        name: "NCERT पाठ्यपुस्तके आणि अभ्यासक्रम",
+        url: "https://ncert.nic.in",
+        category: "education",
+        icon: "fas fa-book",
+        iconColor: "#10b981",
+        status: "active",
+        popular: false,
+        description: "शैक्षणिक संशोधन आणि प्रशिक्षण"
+      },
+      {
+        id: 14,
+        name: "विश्वविद्यालय अनुदान आयोग अद्यतने",
+        url: "https://ugc.ac.in",
+        category: "education",
+        icon: "fas fa-university",
+        iconColor: "#3b82f6",
+        status: "active",
+        popular: false,
+        description: "उच्च शिक्षण संस्था"
+      },
+      {
+        id: 15,
+        name: "CBSE बोर्ड परीक्षा माहिती आणि निकाल",
+        url: "https://cbse.gov.in",
+        category: "education",
+        icon: "fas fa-school",
+        iconColor: "#8b5cf6",
+        status: "active",
+        popular: true,
+        description: "केंद्रीय माध्यमिक शिक्षण मंडळ"
+      },
+      {
+        id: 16,
+        name: "आयुष्मान भारत (PM-JAY) आरोग्य कार्ड",
+        url: "https://ayushmanbharat.gov.in",
+        category: "health",
+        icon: "fas fa-heartbeat",
+        iconColor: "#ef4444",
+        status: "active",
+        popular: true,
+        description: "आरोग्य विमा योजना"
+      },
+      {
+        id: 17,
+        name: "आरोग्य मंत्रालय अद्यतने",
+        url: "https://mohfw.gov.in",
+        category: "health",
+        icon: "fas fa-stethoscope",
+        iconColor: "#dc2626",
+        status: "active",
+        popular: false,
+        description: "केंद्रीय आरोग्य मंत्रालय"
+      },
+      {
+        id: 18,
+        name: "सामाजिक कल्याण योजना आणि तपशील",
+        url: "https://socialjustice.gov.in",
+        category: "financial",
+        icon: "fas fa-hands-helping",
+        iconColor: "#f59e0b",
+        status: "active",
+        popular: false,
+        description: "सामाजिक न्याय आणि सक्षमीकरण"
+      },
+      {
+        id: 19,
+        name: "कोणत्याही सरकारी विभागात तक्रार नोंदवा",
+        url: "https://pgportal.gov.in",
+        category: "government",
+        icon: "fas fa-comments",
+        iconColor: "#10b981",
+        status: "active",
+        popular: true,
+        description: "सार्वजनिक ग्राहक तक्रार पोर्टल"
+      },
+      {
+        id: 20,
+        name: "RTI अर्ज ऑनलाईन दाखल करा",
+        url: "https://rtionline.gov.in",
+        category: "legal",
+        icon: "fas fa-gavel",
+        iconColor: "#6b7280",
+        status: "active",
+        popular: true,
+        description: "माहितीचा अधिकार अर्ज"
+      },
+      {
+        id: 21,
+        name: "भारतीय न्यायालयातील केस स्थिती",
+        url: "https://ecourts.gov.in",
+        category: "legal",
+        icon: "fas fa-balance-scale",
+        iconColor: "#51491e",
+        status: "active",
+        popular: false,
+        description: "इलेक्ट्रॉनिक कोर्ट केस स्थिती"
+      },
+      {
+        id: 22,
+        name: "ग्राहक तक्रार",
+        url: "https://consumerhelpline.gov.in",
+        category: "legal",
+        icon: "fas fa-user-shield",
+        iconColor: "#3b82f6",
+        status: "active",
+        popular: true,
+        description: "राष्ट्रीय ग्राहक हेल्पलाइन"
+      },
+      {
+        id: 23,
+        name: "भारताचा राष्ट्रीय पोर्टल",
+        url: "https://india.gov.in",
+        category: "government",
+        icon: "fas fa-flag",
+        iconColor: "#ff6b6b",
+        status: "active",
+        popular: true,
+        description: "सर्व सरकारी सेवांचा एकत्रित पोर्टल"
+      },
+      {
+        id: 24,
+        name: "शासनासाठी नागरिक सहभाग प्लॅटफॉर्म",
+        url: "https://mygov.in",
+        category: "government",
+        icon: "fas fa-users",
+        iconColor: "#059669",
+        status: "active",
+        popular: false,
+        description: "लोकांची सरकाराशी जुळवणूक"
+      },
+      {
+        id: 25,
+        name: "आधार कार्ड सेवा",
+        url: "https://uidai.gov.in",
+        category: "document",
+        icon: "fas fa-fingerprint",
+        iconColor: "#8b5cf6",
+        status: "active",
+        popular: true,
+        description: "आधार संख्या प्राधिकरण"
+      },
+      {
+        id: 26,
+        name: "पंतप्रधानांची अधिकृत वेबसाईट आणि अद्यतने",
+        url: "https://pmindia.gov.in",
+        category: "government",
+        icon: "fas fa-user-tie",
+        iconColor: "#3b82f6",
+        status: "active",
+        popular: true,
+        description: "पंतप्रधान कार्यालय"
+      },
+      {
+        id: 27,
+        name: "MGNREGA नोकरी कार्ड आणि योजना माहिती",
+        url: "https://nrega.nic.in",
+        category: "employment",
+        icon: "fas fa-briefcase",
+        iconColor: "#f59e0b",
+        status: "active",
+        popular: true,
+        description: "ग्रामीण रोजगार हमी योजना"
+      },
+      {
+        id: 28,
+        name: "इन्कम टॅक्स भरणे आणि PAN सेवा",
+        url: "https://incometax.gov.in",
+        category: "financial",
+        icon: "fas fa-file-invoice-dollar",
+        iconColor: "#10b981",
+        status: "active",
+        popular: true,
+        description: "आयकर विभाग"
+      },
+      {
+        id: 29,
+        name: "प्रोव्हिडेंट फंड आणि UAN माहिती",
+        url: "https://epfindia.gov.in",
+        category: "financial",
+        icon: "fas fa-piggy-bank",
+        iconColor: "#3b82f6",
+        status: "active",
+        popular: true,
+        description: "कर्मचारी भविष्य निर्वाह निधी"
+      },
+      {
+        id: 30,
+        name: "असंघटित कामगारांसाठी e-SHRAM कार्ड",
+        url: "https://eshram.gov.in",
+        category: "employment",
+        icon: "fas fa-id-badge",
+        iconColor: "#ef4444",
+        status: "active",
+        popular: true,
+        description: "असंघटित कामगार नोंदणी"
+      },
+      {
+        id: 31,
+        name: "PAN सेवा आणि TDS संबंधित माहिती",
+        url: "https://nsdl.co.in",
+        category: "financial",
+        icon: "fas fa-address-card",
+        iconColor: "#51491e",
+        status: "moderate",
+        popular: true,
+        description: "राष्ट्रीय प्रतिभूति डिपॉझिटरी"
+      }
+    ];
+
+    // Category mapping
+    const categoryNames = {
+      travel: { name: "प्रवास", color: "#3b82f6" },
+      document: { name: "दस्तऐवज", color: "#10b981" },
+      financial: { name: "आर्थिक", color: "#f59e0b" },
+      health: { name: "आरोग्य", color: "#ef4444" },
+      education: { name: "शिक्षण", color: "#8b5cf6" },
+      legal: { name: "कायदेशीर", color: "#6b7280" },
+      employment: { name: "रोजगार", color: "#f59e0b" },
+      government: { name: "सरकार", color: "#059669" }
+    };
+
+    let currentCategory = 'all';
+    let currentSearch = '';
+
+    // Initialize table
+    document.addEventListener('DOMContentLoaded', () => {
+      renderServices(services);
+      updateResultsCount();
+      updateStatistics();
+    });
+
+    function renderServices(serviceList) {
+      const tableBody = document.getElementById('servicesTable');
+      tableBody.innerHTML = '';
+      
+      if (serviceList.length === 0) {
+        document.getElementById('noResults').classList.remove('hidden');
+        return;
+      }
+      
+      document.getElementById('noResults').classList.add('hidden');
+      
+      serviceList.forEach(service => {
+        const category = categoryNames[service.category];
+        const row = document.createElement('tr');
+        row.className = 'border-b hover:bg-gray-50 transition-colors link-row';
+        row.dataset.category = service.category;
+        
+        row.innerHTML = `
+          <td class="py-4 px-6 font-medium">${service.id}</td>
+          <td class="py-4 px-6">
+            <div class="flex items-center">
+              <div class="service-icon" style="background: ${service.iconColor}">
+                <i class="${service.icon}"></i>
+              </div>
+              <div>
+                <div class="font-medium flex items-center">
+                  ${service.name}
+                  ${service.popular ? '<span class="popular-badge">लोकप्रिय</span>' : ''}
+                </div>
+                <div class="text-sm text-gray-500 mt-1">${service.description}</div>
+              </div>
+            </div>
+          </td>
+          <td class="py-4 px-6">
+            <span class="category-badge" style="background: ${category.color}20; color: ${category.color}; border: 1px solid ${category.color}40;">
+              ${category.name}
+            </span>
+          </td>
+          <td class="py-4 px-6">
+            <div class="flex items-center">
+              <span class="service-status ${service.status}"></span>
+              <span>${service.status === 'active' ? 'सक्रिय' : 'मध्यम'}</span>
+            </div>
+          </td>
+          <td class="py-4 px-6 text-center">
+            <div class="flex justify-center gap-2">
+              <button onclick="visitLink('${service.url}', '${service.name}')" class="link-btn">
+                <i class="fas fa-external-link-alt"></i> भेट द्या
+              </button>
+              <button onclick="copyLink('${service.url}', '${service.name}')" class="link-btn" style="background: #6b7280;">
+                <i class="fas fa-copy"></i> कॉपी
+              </button>
+              <button onclick="showQRCode('${service.url}', '${service.name}', '${service.icon}')" class="link-btn" style="background: #8b5cf6;">
+                <i class="fas fa-qrcode"></i> QR
+              </button>
+            </div>
+          </td>
+        `;
+        
+        tableBody.appendChild(row);
+      });
+      
+      document.getElementById('totalLinks').textContent = serviceList.length;
+      updateStatistics();
+    }
+
+    function updateStatistics() {
+      const activeServices = services.filter(s => s.status === 'active').length;
+      const popularServices = services.filter(s => s.popular).length;
+      
+      document.getElementById('totalServices').textContent = services.length;
+      document.getElementById('activeServices').textContent = activeServices;
+      document.getElementById('popularCount').textContent = popularServices;
+    }
+
+    function filterServices() {
+      currentSearch = document.getElementById('searchInput').value.toLowerCase();
+      applyFilters();
+    }
+
+    function filterByCategory(category) {
+      currentCategory = category;
+      
+      // Update active button
+      document.querySelectorAll('.category-filter').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+      
+      applyFilters();
+    }
+
+    function applyFilters() {
+      let filtered = services;
+      
+      // Apply category filter
+      if (currentCategory !== 'all') {
+        filtered = filtered.filter(service => service.category === currentCategory);
+      }
+      
+      // Apply search filter
+      if (currentSearch) {
+        filtered = filtered.filter(service => 
+          service.name.toLowerCase().includes(currentSearch) ||
+          service.description.toLowerCase().includes(currentSearch) ||
+          categoryNames[service.category].name.toLowerCase().includes(currentSearch)
+        );
+      }
+      
+      renderServices(filtered);
+      updateResultsCount();
+    }
+
+    function updateResultsCount() {
+      const tableBody = document.getElementById('servicesTable');
+      const visibleCount = tableBody.children.length;
+      document.getElementById('resultsCount').textContent = visibleCount;
+    }
+
+    function visitLink(url, name) {
+      // Add click tracking
+      trackLinkClick(name);
+      window.open(url, '_blank');
+    }
+
+    function copyLink(url, name) {
+      navigator.clipboard.writeText(url).then(() => {
+        showCopyNotification();
+        trackLinkClick(name + ' (Copied)');
+      }).catch(err => {
+        console.error('Failed to copy: ', err);
+      });
+    }
+
+    function showCopyNotification() {
+      const notification = document.getElementById('copyNotification');
+      notification.classList.add('show');
+      
+      setTimeout(() => {
+        notification.classList.remove('show');
+      }, 3000);
+    }
+
+    function showQRCode(url, name, icon) {
+      const modal = document.getElementById('qrModal');
+      const canvas = document.getElementById('qrCanvas');
+      const serviceName = document.getElementById('qrServiceName');
+      const serviceIcon = document.getElementById('qrServiceIcon');
+      const directLink = document.getElementById('qrDirectLink');
+      
+      serviceName.textContent = name;
+      serviceIcon.className = icon + ' text-4xl';
+      directLink.href = url;
+      
+      // Generate QR code
+      QRCode.toCanvas(canvas, url, {
+        width: 200,
+        margin: 2,
+        color: {
+          dark: '#51491E',
+          light: '#FFFFFF'
+        }
+      }, function(error) {
+        if (error) console.error(error);
+      });
+      
+      modal.classList.add('show');
+      trackLinkClick(name + ' (QR)');
+    }
+
+    function closeQRModal() {
+      document.getElementById('qrModal').classList.remove('show');
+    }
+
+    function scrollToPopular() {
+      const popularServices = services.filter(s => s.popular);
+      renderServices(popularServices);
+      document.getElementById('searchInput').value = '';
+      currentSearch = '';
+      updateResultsCount();
+      
+      // Show message
+      showNotification('लोकप्रिय सेवा दाखविल्या जात आहेत', 'info');
+    }
+
+    function showAllLinks() {
+      renderServices(services);
+      document.getElementById('searchInput').value = '';
+      currentSearch = '';
+      currentCategory = 'all';
+      
+      // Reset category buttons
+      document.querySelectorAll('.category-filter').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      document.querySelector('.category-filter').classList.add('active');
+      
+      updateResultsCount();
+      showNotification('सर्व 31 सेवा दाखविल्या जात आहेत', 'info');
+    }
+
+    function printPage() {
+      window.print();
+    }
+
+    function trackLinkClick(serviceName) {
+      // In a real app, you would send this to analytics
+      console.log(`Service clicked: ${serviceName}`);
+      
+      // Store in localStorage for basic tracking
+      const clicks = JSON.parse(localStorage.getItem('linkClicks') || '{}');
+      clicks[serviceName] = (clicks[serviceName] || 0) + 1;
+      localStorage.setItem('linkClicks', JSON.stringify(clicks));
+      
+      // Update popular services based on clicks
+      updatePopularity();
+    }
+
+    function updatePopularity() {
+      const clicks = JSON.parse(localStorage.getItem('linkClicks') || '{}');
+      // In a real app, you would update service popularity based on click counts
+    }
+
+    function showNotification(message, type = 'info') {
+      // Create temporary notification
+      const notification = document.createElement('div');
+      notification.className = `fixed top-4 right-4 p-4 rounded-lg text-white z-50 shadow-lg transform translate-x-full transition-transform ${
+        type === 'info' ? 'bg-blue-500' : 
+        type === 'success' ? 'bg-green-500' : 'bg-yellow-500'
+      }`;
+      notification.innerHTML = `
+        <div class="flex items-center gap-3">
+          <i class="fas fa-${type === 'success' ? 'check-circle' : 'info-circle'} text-xl"></i>
+          <div>${message}</div>
+        </div>
+      `;
+      
+      document.body.appendChild(notification);
+      
+      // Animate in
+      setTimeout(() => {
+        notification.style.transform = 'translateX(0)';
+      }, 10);
+      
+      // Remove after 3 seconds
+      setTimeout(() => {
+        notification.style.transform = 'translateX(100%)';
+        setTimeout(() => {
+          notification.remove();
+        }, 300);
+      }, 3000);
+    }
+
+    // Close QR modal on ESC key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeQRModal();
+      }
+    });
+
+    // Close QR modal on outside click
+    document.getElementById('qrModal').addEventListener('click', (e) => {
+      if (e.target.id === 'qrModal') {
+        closeQRModal();
+      }
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      // Ctrl+F to focus search
+      if (e.ctrlKey && e.key === 'f') {
+        e.preventDefault();
+        document.getElementById('searchInput').focus();
+      }
+      
+      // Ctrl+P to print
+      if (e.ctrlKey && e.key === 'p') {
+        e.preventDefault();
+        printPage();
+      }
+    });
+
+    // Initialize service usage tracking
+    function initializeUsageTracking() {
+      if (!localStorage.getItem('firstVisit')) {
+        localStorage.setItem('firstVisit', new Date().toISOString());
+        showNotification('31 उपयुक्त सरकारी सेवा लिंक्स स्वागत आहे!', 'success');
+      }
+    }
+
+    // Initialize on load
+    initializeUsageTracking();
+  </script>
+</body>
+</html>
