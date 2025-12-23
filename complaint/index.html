@@ -16,7 +16,7 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="../amchyabaddal/style.css">
+    <link rel="stylesheet" href="../utility/style.css">
   </head>
 
   <style>
@@ -469,6 +469,215 @@
             .dark\:text-white { color: white; }
             .dark\:border-gray-800 { border-color: #374151; }
         }
+
+        :root {
+      --primary: #51491e;
+      --accent: #e67e22;
+      --light-bg: #f9f9f9;
+      --border: #ddd;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: var(--light-bg);
+    }
+
+    .complaint-container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    /* Header */
+    .complaint-header {
+      background: linear-gradient(135deg, var(--primary), #6b6130);
+      color: #fff;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    .complaint-icon {
+      font-size: 40px;
+      margin-bottom: 10px;
+      color: var(--accent);
+    }
+
+    .complaint-header h1 {
+      margin: 5px 0;
+      font-size: 26px;
+    }
+
+    .complaint-header p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    /* Progress */
+    .progress-steps {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      padding: 25px 30px;
+    }
+
+    .progress-line {
+      position: absolute;
+      top: 50%;
+      left: 30px;
+      right: 30px;
+      height: 3px;
+      background: #eee;
+      transform: translateY(-50%);
+    }
+
+    .progress-fill {
+      position: absolute;
+      top: 50%;
+      left: 30px;
+      height: 3px;
+      background: var(--accent);
+      width: 0%;
+      transform: translateY(-50%);
+      transition: width 0.3s ease;
+    }
+
+    .step {
+      position: relative;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .step-number {
+      width: 32px;
+      height: 32px;
+      line-height: 32px;
+      border-radius: 50%;
+      background: #ccc;
+      color: #fff;
+      font-weight: bold;
+      margin: 0 auto 5px;
+    }
+
+    .step.active .step-number {
+      background: var(--accent);
+    }
+
+    .step-label {
+      font-size: 11px;
+    }
+
+    /* Form */
+    .form-container {
+      padding: 30px;
+    }
+
+    .step-content {
+      display: none;
+    }
+
+    .step-content.active {
+      display: block;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .form-group {
+      flex: 1;
+      margin-bottom: 15px;
+    }
+
+    .form-label {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent);
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+    }
+
+    .radio-option input {
+      margin-right: 5px;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #ccc;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Success */
+    .success-container {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .success-icon {
+      font-size: 60px;
+      color: #10b981;
+      margin-bottom: 15px;
+    }
+
+    /* Footer */
+    .complaint-footer {
+      padding: 15px;
+      text-align: center;
+      font-size: 12px;
+      color: #777;
+      border-top: 1px solid #eee;
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        flex-direction: column;
+      }
+    }
   </style>
   
   <body>
@@ -1507,6 +1716,25 @@
         document.querySelector(".complaint-header").style.display = "none";
         document.getElementById("step3").style.display = "block";
       }
+
+       function nextStep(step) {
+    document.querySelectorAll(".step-content").forEach(s => s.classList.remove("active"));
+    document.querySelectorAll(".step").forEach(s => s.classList.remove("active"));
+
+    document.getElementById("step" + step).classList.add("active");
+    document.querySelectorAll(".step")[step - 1].classList.add("active");
+
+    document.getElementById("progressFill").style.width =
+      step === 1 ? "0%" : step === 2 ? "50%" : "100%";
+  }
+
+  function submitForm() {
+    document.querySelectorAll(".step-content").forEach(s => s.style.display = "none");
+    document.getElementById("step3").style.display = "block";
+    document.getElementById("progressFill").style.width = "100%";
+    document.getElementById("displayId").innerText =
+      "तक्रार क्रमांक: GP-" + Math.floor(Math.random() * 90000 + 10000);
+  }
     </script>
   </body>
 </html>
